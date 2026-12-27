@@ -214,6 +214,103 @@ nav button{min-width:56px;padding:2px 0}
 .stage .stageInitial{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:64px;font-weight:900;text-shadow:0 3px 14px rgba(0,0,0,.3)}
 .classBar{flex-wrap:wrap}.leaveClass{min-width:150px}
 @media(max-width:360px){.tiles.cols4{grid-template-columns:1fr 1fr 1fr}.roomCard img.bg{height:168px}h1{font-size:23px}}
+
+/* ===== rapih premium v2 (28 Des, perintah Heri: download terlalu besar, semua kurang rapih) ===== */
+:root{--line:#ece7e0;--mut:#8b857c;--shadow:0 4px 16px rgba(24,18,10,.06)}
+body{background:#e8e3db}
+#phone{background:#fbf9f6}
+header{padding:14px 16px 4px}
+.logo{font-size:19px}.logoMark{width:24px;height:24px;border-radius:7px;font-size:13px}
+.iconBtn{width:36px;height:36px}
+main{padding:2px 16px 92px}
+main>p:first-child{margin-top:6px!important;font-size:13px!important}
+h1{font-size:24px;letter-spacing:-.5px;margin:1px 0 3px}
+.sub{font-size:13.5px;margin:0 0 12px}
+.search{gap:8px}
+.search input{height:46px;padding:0 14px;border-radius:14px;font-size:13.5px}
+.filterBtn{flex:0 0 46px;height:46px;border-radius:14px}
+.chips{gap:7px;margin:12px 0 2px;padding-bottom:2px}
+.chip{padding:8px 13px;font-size:12.5px}
+.primary{padding:13px;font-size:14.5px;border-radius:14px}
+.secHead{margin:18px 0 10px}
+.secHead h2{font-size:16px}
+.secHead a{font-size:12.5px}
+.onlineRow{gap:13px}
+.person .wrap,.person img,.moreBubble{width:52px;height:52px}
+.person p{max-width:56px;font-size:11px}
+.roomCard{min-height:168px;border-radius:18px;margin-bottom:11px}
+.roomCard img.bg{height:168px}
+.roomCard.small{min-height:132px}.roomCard.small img.bg{height:132px}
+.roomMeta{left:13px;right:13px;bottom:11px;padding-right:64px}
+.roomMeta h3{font-size:15.5px}
+.roomMeta p{font-size:11.5px}
+.grid2{gap:10px}
+.grid2 .roomMeta{padding-right:0}
+.grid2 .roomMeta h3{font-size:12.5px}
+.sched{padding:12px 13px;border-radius:16px;margin-bottom:8px;gap:11px}
+.sched .ic{width:40px;height:40px;border-radius:11px;flex:0 0 auto}
+.sched h4{font-size:13.5px}.sched p{font-size:11.5px}
+.postCard{padding:13px;border-radius:18px;margin-bottom:11px}
+.postText{font-size:14px}
+.noteCard{padding:13px;border-radius:16px;margin-top:11px}
+.addNote{padding:11px;border-radius:13px;font-size:13.5px}
+nav{padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav button{min-width:52px;font-size:10px;gap:2px}
+.plusBtn{width:44px;height:44px;margin-top:-15px}
+/* Download Aplikasi: strip ringkas satu baris, tidak mendominasi */
+.dlCard{display:flex;align-items:center;gap:10px;background:#1b1b1f;color:#fff;border-radius:15px;padding:9px 10px 9px 13px;margin-top:10px;box-shadow:var(--shadow)}
+.dlTxt{flex:1;min-width:0;line-height:1.25}
+.dlTxt b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlTxt span{display:block;font-size:11px;color:#bdb8b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlRow{display:flex;gap:6px;flex:0 0 auto}
+.dlRow button,.dlRow a{flex:none;border:none;border-radius:999px;padding:8px 13px;font-weight:800;font-size:12px;cursor:pointer;text-decoration:none;line-height:1}
+.dlMain{background:var(--or);color:#fff}
+.dlAlt{background:rgba(255,255,255,.14);color:#fff}
+/* profil */
+#profilScr main>div:first-child{padding:10px 0 12px!important}
+#profilAvatar{width:76px;height:76px}
+#profilName{font-size:20px!important;margin-top:8px}
+/* live & kelas */
+.liveHead{padding:13px 12px 8px;gap:9px}
+.liveHead h2{font-size:15.5px}
+.tiles{gap:7px;padding:0 10px}
+.tile{border-radius:14px}
+.partBar{margin:10px 10px 8px;padding:9px 12px;font-size:12.5px;border-radius:14px}
+.chatBox{margin:11px 10px 0;padding:11px 13px;border-radius:16px;font-size:13px}
+.chatRow{margin:8px 10px 0}
+.chatRow input{padding:11px 13px;border-radius:12px}
+.controls{padding:14px 6px 4px}
+.ctl .ci{width:50px;height:50px}
+.leaveBtn{padding:14px 54px;font-size:15px;margin:12px auto 24px}
+.stage{border-radius:16px}
+.stage img,.stage video{height:205px}
+.tabs button{padding:11px;font-size:13.5px}
+.classBar{padding:12px 0 22px;gap:8px}
+.leaveClass{padding:13px;border-radius:24px}
+/* sheet */
+.sheet{padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet h2{font-size:19px}
+.field{padding:13px;font-size:14.5px;margin-bottom:10px}
+.menuChoice{padding:14px;font-size:14.5px;margin-bottom:9px}
+#postList .adCard{border-radius:16px;padding:11px;margin-bottom:11px}
+.adCard img.adImg{height:96px;max-height:96px}
+.adCard h3{font-size:15px}
+.adCard p{font-size:13px;margin-bottom:9px}
+
+/* perbaikan tumpang tindih kartu kecil + chip muat */
+.chips{gap:6px}.chip{padding:8px 10px;font-size:12px}.chip svg{width:13px;height:13px}
+.grid2 .roomMeta{padding-right:56px}
+.grid2 .roomMeta p{font-size:10.5px}
+
+/* Jelajah: daftar pengguna terdaftar */
+.userRow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 13px;margin-bottom:9px;cursor:pointer;box-shadow:var(--shadow)}
+.userRow .uWrap{position:relative;flex:0 0 auto}
+.userRow img,.userRow .initial{width:48px;height:48px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#fff1e6;color:var(--or);font-weight:900;font-size:18px}
+.userRow .dot{right:0;bottom:1px}
+.userRow b{font-size:14.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.userRow p{margin:2px 0 0;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.userRow .uBtn{margin-left:auto;flex:0 0 auto;border:none;border-radius:999px;padding:8px 14px;font-weight:800;font-size:12px;cursor:pointer;background:#f0eeea;color:#161616}
+.userRow .uBtn.live{background:var(--or);color:#fff}
 </style></head>
 <body><div id="phone">
 
@@ -230,10 +327,9 @@ nav button{min-width:56px;padding:2px 0}
 <button class="filterBtn" onclick="cycleFilter()" aria-label="Filter"><span class="icSvg" data-ic="sliders"></span></button></div>
 <div class="chips" id="chips"></div>
 <button class="primary" style="margin-top:12px" onclick="startClassNow()">Mulai Kelas Live Sekarang — Tanpa Jadwal</button>
-<div class="dlCard" style="margin-top:14px"><h3>Download Aplikasi Kopdar.id</h3>
-<p>Pasang di HP supaya tinggal ketuk ikon Kopdar.id. Gratis.</p>
-<div class="dlRow"><button class="dlMain" onclick="installApp()">Pasang Aplikasi</button>
-<a class="dlAlt" href="kopdar.apk" download>Unduh APK</a></div></div>
+<div class="dlCard"><div class="dlTxt"><b>Aplikasi Kopdar.id</b><span>Pasang di HP, gratis</span></div>
+<div class="dlRow"><button class="dlMain" onclick="installApp()">Pasang</button>
+<a class="dlAlt" href="kopdar.apk" download>APK</a></div></div>
 <div class="secHead"><h2>Sedang Online</h2><a onclick="openOnlineList()">Lihat Semua</a></div>
 <div class="onlineRow" id="onlineRow"><div class="empty">Memuat orang online…</div></div>
 <div class="secHead"><h2>Live Rooms Populer</h2><a onclick="setFilter('Semua')">Lihat Semua ›</a></div>
@@ -246,6 +342,15 @@ nav button{min-width:56px;padding:2px 0}
 <div class="grid2" id="videoGrid"></div>
 </main>
 </section>
+
+
+<!-- JELAJAH: pengguna terdaftar -->
+<section class="screen" id="jelajahScr"><header><div class="logo"><div class="logoMark">K<span>›</span></div>Jelajah</div></header>
+<main><h1 style="font-size:22px">Pengguna Terdaftar</h1>
+<p class="sub" id="jelajahSub">Orang-orang yang sudah bergabung di Kopdar.id. Ketuk untuk lihat profil atau masuk live-nya.</p>
+<div class="search"><input id="jelajahQ" placeholder="Cari nama pengguna..." oninput="renderJelajah()"></div>
+<div id="jelajahList" style="margin-top:14px"><div class="empty">Memuat pengguna terdaftar…</div></div>
+</main></section>
 
 <!-- JADWAL -->
 <section class="screen" id="jadwalScr"><header><div class="logo"><div class="logoMark">K<span>›</span></div>Jadwal</div></header>
@@ -264,10 +369,9 @@ nav button{min-width:56px;padding:2px 0}
 <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="uploadProfilePhoto(this)"></div>
 <button class="primary" onclick="openAuth()">Masuk / Daftar — Gratis</button>
 <div class="noteCard"><b>Tentang Kopdar.id</b><p style="font-size:13.5px;color:#555;line-height:1.6">Media sosial live, rapat, dan pembelajaran. Temu. Belajar. Bertumbuh Bersama. Semua fitur gratis, tanpa kunci premium.</p></div>
-<div class="dlCard"><h3>Download Aplikasi Kopdar.id</h3>
-<p>Pasang Kopdar.id di HP seperti aplikasi asli, atau unduh APK-nya. Gratis, semua fitur tetap terbuka.</p>
-<div class="dlRow"><button class="dlMain" onclick="installApp()">Pasang Aplikasi</button>
-<a class="dlAlt" href="kopdar.apk" download>Unduh APK</a></div></div>
+<div class="dlCard"><div class="dlTxt"><b>Aplikasi Kopdar.id</b><span>Pasang di HP, gratis</span></div>
+<div class="dlRow"><button class="dlMain" onclick="installApp()">Pasang</button>
+<a class="dlAlt" href="kopdar.apk" download>APK</a></div></div>
 <button class="addNote" onclick="openAdsAdmin()">Kelola Iklan Feed (Admin)</button>
 <button class="addNote" onclick="logout()">Keluar Akun</button></main></section>
 
@@ -348,7 +452,7 @@ nav button{min-width:56px;padding:2px 0}
 
 <nav id="mainNav">
 <button class="on" data-scr="homeScr" onclick="showScr('homeScr')"><span class="ni"><span class="icSvg" data-ic="home"></span></span>Beranda</button>
-<button onclick="setFilter('Semua');showScr('homeScr')"><span class="ni"><span class="icSvg" data-ic="compass"></span></span>Jelajahi</button>
+<button data-scr="jelajahScr" onclick="openJelajah()"><span class="ni"><span class="icSvg" data-ic="compass"></span></span>Jelajah</button>
 <button class="plusBtn" onclick="openCreate()" aria-label="Buat postingan atau room">+</button>
 <button data-scr="jadwalScr" onclick="showScr('jadwalScr')"><span class="ni"><span class="icSvg" data-ic="grid"></span></span>Jadwal</button>
 <button data-scr="profilScr" onclick="showScr('profilScr')"><span class="ni"><span class="icSvg" data-ic="user"></span></span>Profil</button>
@@ -502,7 +606,7 @@ async function api(path,body){try{const r=await fetch(API_BASE+path,body?{method
 async function heartbeat(){await api('/api/presence',{id:ME_ID,name:me.name,picture:me.picture||'',room:curRoom?curRoom.id:null,hand,cam:!!camStream&&camOn,mic:micOn});
 const st=await api('/api/state?room='+(curRoom?curRoom.id:'')+'&since='+Math.min(lastChat,lastSignal||lastChat)+'&me='+ME_ID);
 if(!st)return;onlineCache=st.online||[];participantsCache=st.participants||[];hostId=st.hostId||null;roomCounts=st.roomCounts||{};
-if(st.rooms){serverRooms=st.rooms;for(const r of serverRooms)if(!ROOMS.some(x=>x.id===r.id))ROOMS.unshift({...r,viewers:'0'})}renderOnline();renderRooms();if($('partWrap').classList.contains('on'))renderParticipantList();
+if(st.rooms){serverRooms=st.rooms;for(const r of serverRooms)if(!ROOMS.some(x=>x.id===r.id))ROOMS.unshift({...r,viewers:'0'})}renderOnline();renderRooms();if($('jelajahScr').classList.contains('on'))renderJelajah();if($('partWrap').classList.contains('on'))renderParticipantList();
 if(curRoom){const inRoom=participantsCache.length?participantsCache:onlineCache.filter(p=>p.room===curRoom.id);
 const pcnt=st.participantCount||inRoom.length;$('liveViewers').innerHTML=ic('eye')+' '+pcnt;$('partCount').textContent='Peserta ('+pcnt+')';connectPeers(inRoom);
 renderTiles(inRoom);renderClass(inRoom);
@@ -831,6 +935,32 @@ function openNotif(){const rooms=ROOMS.slice(0,6);
  openInfo('Notifikasi','Room live dan kelas yang bisa kamu masuki sekarang — gratis.',
  rooms.map(r=>`<div class="sched" onclick="closeInfo();joinRoomById('${r.id}')"><div class="ic">${ic(r.cat==='Pembelajaran'?'cap':r.cat==='Rapat'?'briefcase':'users')}</div>
  <div style="flex:1;min-width:0"><h4>${esc(r.title)}</h4><p>${esc(r.sub)} • ${roomCounts[r.id]||0} peserta</p></div><span style="color:#bbb">›</span></div>`).join(''))}
+
+/* Jelajah: pengguna terdaftar asli dari server */
+let jelajahUsers=[];
+async function openJelajah(){showScr('jelajahScr');
+ const d=await api('/api/users?limit=100');
+ if(d&&d.users){jelajahUsers=d.users;$('jelajahSub').textContent=d.total+' pengguna terdaftar di Kopdar.id. Ketuk untuk lihat profil atau masuk live-nya.'}
+ renderJelajah()}
+function userStatus(u){const on=onlineCache.find(p=>p.name===u.name);
+ if(on&&on.room){const r=ROOMS.find(x=>x.id===on.room);return{live:true,room:on.room,label:'Sedang live'+(r?' • '+r.title:'')}}
+ if(on)return{online:true,label:'Sedang online'};
+ return{label:'Pengguna terdaftar'}}
+function renderJelajah(){const el=$('jelajahList');if(!el)return;
+ const q=($('jelajahQ').value||'').toLowerCase();
+ const list=jelajahUsers.filter(u=>u.name.toLowerCase().includes(q));
+ el.innerHTML=list.length?list.map(u=>{const st=userStatus(u);return `<div class="userRow" onclick="openUserProfile('${u.uid}')">
+ <div class="uWrap">${u.picture?`<img src="${esc(u.picture)}" alt="" onerror="this.outerHTML='<div class=\'initial\'>${initialOf(u.name)}</div>'">`:`<div class="initial">${initialOf(u.name)}</div>`}${st.live||st.online?'<span class="dot"></span>':''}</div>
+ <div style="flex:1;min-width:0"><b>${esc(u.name)}</b><p>${esc(st.label)}</p></div>
+ <button class="uBtn ${st.live?'live':''}">${st.live?'Gabung':'Lihat'}</button></div>`}).join('')
+ :'<div class="empty">Belum ada pengguna terdaftar yang cocok. Ajak teman daftar Kopdar.id, gratis.</div>'}
+function openUserProfile(uid){const u=jelajahUsers.find(x=>x.uid===uid);if(!u)return;const st=userStatus(u);
+ openInfo(u.name,st.label,`<div style="text-align:center;padding:6px 0 14px">
+ ${u.picture?`<img class="avatar" width="84" height="84" src="${esc(u.picture)}" alt="" onerror="this.remove()">`:`<div class="initial" style="width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#fff1e6;color:var(--or);font-weight:900;font-size:34px;margin:0 auto">${initialOf(u.name)}</div>`}
+ <p style="color:#555;font-size:13.5px;line-height:1.6;margin:12px 0 0">Pengguna terdaftar Kopdar.id. ${st.live?'Sedang live sekarang, kamu bisa langsung bergabung.':st.online?'Sedang online di Kopdar.id.':'Belum online saat ini.'}</p></div>
+ ${st.live?`<button class="primary" onclick="closeInfo();joinRoomById('${st.room}')">Masuk Live ${esc(u.name)}</button>`
+ :`<button class="primary" onclick="closeInfo();startClassNow()">Mulai Live Sendiri — Gratis</button>`}`)}
+
 function openOnlineList(){const real=onlineCache.filter(p=>p.id!==ME_ID);
  openInfo('Sedang Online ('+real.length+')','Ketuk nama untuk masuk room yang sama.',
  real.length?real.map(p=>`<div class="partRow" onclick="closeInfo();joinRoomById('${p.room||ROOMS[0].id}')" style="cursor:pointer">
@@ -871,6 +1001,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:')
  navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 renderChips();loadPosts();setInterval(loadPosts,30000);renderRooms();renderSched('schedList');renderSched('schedList2');renderSched('schedList3');
-saveMe(me.name,me.email);renderOnline();heartbeat();setInterval(()=>{if(!document.hidden||curRoom)heartbeat()},4000);
+saveMe(me.name,me.email);if(me.email)api('/api/users/register',{name:me.name,email:me.email,picture:me.picture||''});renderOnline();heartbeat();setInterval(()=>{if(!document.hidden||curRoom)heartbeat()},4000);
 window.addEventListener('beforeunload',()=>{navigator.sendBeacon&&navigator.sendBeacon(API_BASE+'/api/presence',JSON.stringify({id:ME_ID,leave:true}))});
 </script></body></html>
