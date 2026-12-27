@@ -136,12 +136,15 @@ nav button.on{color:var(--or)}
 .icSvg{display:inline-flex;align-items:center;justify-content:center;line-height:0}.icSvg svg{width:20px;height:20px}
 .ctl .ci svg{width:23px;height:23px}nav .ni svg{width:22px;height:22px}.tile .nm svg{width:13px;height:13px}.tile .crown svg{width:16px;height:16px;color:#facc15}.viewers svg,.pillView svg{width:13px;height:13px;vertical-align:-2px}.chip svg{width:15px;height:15px;vertical-align:-3px}.sched .ic svg{width:21px;height:21px;color:var(--or)}.handTag svg{width:11px;height:11px;vertical-align:-1px}.hostTag svg,.hostName svg{width:13px;height:13px;vertical-align:-2px}.leaveBtn svg{width:18px;height:18px;vertical-align:-3px;margin-right:8px}.iconBtn svg{width:19px;height:19px}.filterBtn svg{width:20px;height:20px}.liveBadge svg{width:11px;height:11px;vertical-align:-1px}
 
-/* feed iklan: kartu Bersponsor rapi di feed, tidak menutupi live/video/menu */
-.adCard{background:#fff;border:1.5px solid #f3d9c2;border-radius:18px;padding:14px;margin-bottom:12px;position:relative}
+/* ATURAN KERAS Heri: iklan HANYA di dalam feed Postingan Publik (#postList).
+   Tidak boleh popup, layar penuh, fixed/absolute, atau muncul di live/kelas/profil/login.
+   Kartu mengalir biasa mengikuti scroll feed dan tidak menutupi menu/konten. */
+.adCard{display:none}
+#postList .adCard{display:block;position:static!important;z-index:auto!important;width:auto;max-width:100%;height:auto;max-height:none;overflow:hidden;clear:both;background:#fff;border:1.5px solid #f3d9c2;border-radius:18px;padding:12px;margin-bottom:12px}
 .adHead{display:flex;align-items:center;gap:8px;margin-bottom:9px}
 .adPill{background:#fff1e6;color:var(--or);font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:11px;letter-spacing:.4px;text-transform:uppercase}
 .adHead small{color:var(--mut);font-size:11.5px}
-.adCard img.adImg{width:100%;height:170px;object-fit:cover;border-radius:13px;display:block;margin-bottom:10px}
+.adCard img.adImg{width:100%;height:110px;max-height:110px;object-fit:cover;border-radius:13px;display:block;margin-bottom:9px;position:static}
 .adCard h3{margin:0 0 4px;font-size:16px;letter-spacing:-.3px}
 .adCard p{margin:0 0 11px;color:#555;font-size:13.5px;line-height:1.55}
 .adCta{display:inline-flex;align-items:center;gap:7px;background:#161616;color:#fff;border:none;border-radius:22px;padding:10px 18px;font-weight:800;font-size:13.5px;cursor:pointer}
@@ -188,9 +191,11 @@ nav button.on{color:var(--or)}
 <!-- PROFIL -->
 <section class="screen" id="profilScr"><header><div class="logo"><div class="logoMark">K<span>›</span></div>Profil</div></header>
 <main><div style="text-align:center;padding:14px 0">
-<img class="avatar" width="86" height="86" src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+<img class="avatar" id="profilAvatar" width="86" height="86" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto profil">
 <h1 id="profilName" style="font-size:21px">Teman Kopdar</h1>
-<p class="sub" id="profilEmail">Belum masuk akun</p></div>
+<p class="sub" id="profilEmail">Belum masuk akun</p>
+<button class="addNote" style="max-width:280px;margin:10px auto 0" onclick="document.getElementById('photoInput').click()">Ganti Foto Profil</button>
+<input type="file" id="photoInput" accept="image/*" style="display:none" onchange="uploadProfilePhoto(this)"></div>
 <button class="primary" onclick="openAuth()">Masuk / Daftar — Gratis</button>
 <div class="noteCard"><b>Tentang Kopdar.id</b><p style="font-size:13.5px;color:#555;line-height:1.6">Media sosial live, rapat, dan pembelajaran. Temu. Belajar. Bertumbuh Bersama. Semua fitur gratis, tanpa kunci premium.</p></div>
 <button class="addNote" onclick="openAdsAdmin()">Kelola Iklan Feed (Admin)</button>
@@ -500,7 +505,25 @@ function closeAuth(){$('authWrap').classList.remove('on')}
 function showForgot(){$('authMain').style.display='none';$('authForgot').style.display='block';$('authTitle').textContent='Lupa Kata Sandi'}
 function backAuth(){$('authMain').style.display='block';$('authForgot').style.display='none';$('authTitle').textContent='Masuk Kopdar.id'}
 function saveMe(name,email,picture){me={name,email,picture:picture||me.picture||''};localStorage.setItem('kopdar_me',JSON.stringify(me));
-$('greetName').textContent=name+'';if(me.picture){$('meAvatar').src=me.picture}$('profilName').textContent=name;$('profilEmail').textContent=email||'Masuk sebagai tamu';heartbeat()}
+$('greetName').textContent=name+'';const av=me.picture||'https://randomuser.me/api/portraits/men/32.jpg';$('meAvatar').src=av;const pa=$('profilAvatar');if(pa)pa.src=av;$('profilName').textContent=name;$('profilEmail').textContent=email||'Masuk sebagai tamu';heartbeat();syncProfilePhoto()}
+let syncPhotoKey='';
+async function syncProfilePhoto(){const key=(me.email||me.name||'');if(!key||key===syncPhotoKey)return;syncPhotoKey=key;
+ try{const d=await api('/api/profile?email='+encodeURIComponent(me.email||'')+'&name='+encodeURIComponent(me.name||''));
+  if(d&&d.profile&&d.profile.picture&&d.profile.picture!==me.picture){me.picture=d.profile.picture;localStorage.setItem('kopdar_me',JSON.stringify(me));
+   $('meAvatar').src=me.picture;const pa=$('profilAvatar');if(pa)pa.src=me.picture;heartbeat();loadPosts(true)}}catch(e){}}
+async function uploadProfilePhoto(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+ if(!/^image\//.test(f.type))return toast('Pilih file gambar dari galeri');
+ toast('Mengupload foto profil...');
+ try{const bmp=await createImageBitmap(f);const sc=Math.min(1,512/Math.max(bmp.width,bmp.height));
+  const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(bmp.width*sc));cv.height=Math.max(1,Math.round(bmp.height*sc));
+  cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.85));if(!blob)throw new Error('foto gagal diproses');
+  const fd=new FormData();fd.append('name',me.name);fd.append('email',me.email||'');fd.append('photo',blob,'profil.jpg');
+  const r=await fetch(API_BASE+'/api/profile/photo',{method:'POST',body:fd});const d=await r.json();
+  if(!r.ok||!d.ok)throw new Error(d.error||'gagal');
+  syncPhotoKey=(me.email||me.name||'');saveMe(me.name,me.email,d.picture);loadPosts(true);
+  toast('Foto profil tersimpan, terlihat semua orang');
+ }catch(e){toast('Gagal ganti foto: '+e.message)}}
 function emailAuth(){const email=$('authEmail').value.trim(),pass=$('authPass').value,name=$('authName').value.trim();
 if(!email.includes('@'))return toast('Isi email yang benar');
 if(pass.length<4)return toast('Kata sandi minimal 4 karakter');
@@ -658,7 +681,7 @@ function postFilePicked(){const f=$('postVideo').files[0];if(!f)return;
 async function publishPost(){const text=$('postText').value.trim(),f=$('postVideo').files[0];
  if(!text&&!f)return toast('Tulis sesuatu atau pilih video dulu');
  const btn=$('postBtn');btn.disabled=true;btn.textContent='Mengupload...';
- try{const fd=new FormData();fd.append('name',me.name);fd.append('text',text);if(f)fd.append('video',f);
+ try{const fd=new FormData();fd.append('name',me.name);fd.append('email',me.email||'');fd.append('picture',me.picture||'');fd.append('text',text);if(f)fd.append('video',f);
   const r=await fetch(API_BASE+'/api/posts',{method:'POST',body:fd});const d=await r.json();
   if(!r.ok||!d.ok)throw new Error(d.error||'gagal');
   $('postText').value='';$('postVideo').value='';$('postPreview').style.display='none';
@@ -670,7 +693,7 @@ async function sendComment(postId){const inp=$('comment-'+postId);if(!inp)return
 if(!text)return toast('Tulis komentar dulu');
 inp.disabled=true;
 try{const r=await fetch(API_BASE+'/api/posts/'+postId+'/comments',{method:'POST',headers:{'Content-Type':'application/json'},
-body:JSON.stringify({name:me.name,picture:me.picture||'',text})});const d=await r.json();
+body:JSON.stringify({name:me.name,email:me.email||'',picture:me.picture||'',text})});const d=await r.json();
 if(!r.ok||!d.ok)throw new Error(d.error||'gagal');
 inp.value='';await loadPosts(true);toast('Komentar tampil untuk semua orang');
 }catch(e){toast('Gagal komentar: '+e.message)}
@@ -680,7 +703,7 @@ if(typing&&!force)return;
 try{const d=await api('/api/posts');const list=(d&&d.posts)||[];
  if(!ADS_LOADED)await loadAds();
  $('postList').innerHTML=list.length?feedWithAds(list.map(p=>{const comments=p.comments||[];return `<div class="postCard">
-  <div class="postHead"><div class="initial" style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff1e6;color:var(--or);font-weight:900">${initialOf(p.name)}</div>
+  <div class="postHead">${p.picture?`<img class="avatar" width="38" height="38" src="${esc(p.picture)}" alt="">`:`<div class="initial" style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff1e6;color:var(--or);font-weight:900">${initialOf(p.name)}</div>`}
   <div><b>${esc(p.name)}</b><p>${new Date(p.ts).toLocaleString('id-ID')} • Publik • Gratis</p></div></div>
   ${p.text?`<div class="postText">${esc(p.text)}</div>`:''}
   ${p.video?`<video controls playsinline preload="metadata" src="${API_BASE}/api/posts/${p.id}/video"></video>`:''}
