@@ -114,20 +114,23 @@ nav button.on{color:var(--or)}
 .otpShow{font-size:30px;font-weight:900;letter-spacing:7px;text-align:center;color:var(--or);margin:12px 0}
 .toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#161616;color:#fff;padding:12px 19px;border-radius:26px;font-size:13.5px;z-index:80;display:none;max-width:90%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .empty{color:var(--mut);font-size:13px;text-align:center;padding:14px}
+.postCard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}.postCard video{width:100%;border-radius:13px;max-height:420px;background:#000}.postHead{display:flex;gap:10px;align-items:center;margin-bottom:9px}.postHead b{font-size:14px}.postHead p{margin:0;color:var(--mut);font-size:11.5px}.postText{font-size:14.5px;line-height:1.55;margin:6px 0 10px;white-space:pre-wrap;word-break:break-word}.menuChoice{width:100%;text-align:left;background:#fff;border:1.5px solid #e7e7e7;border-radius:14px;padding:16px;font-size:15px;font-weight:700;margin-bottom:11px;cursor:pointer}.menuChoice small{display:block;color:var(--mut);font-weight:500;margin-top:3px;font-size:12.5px}
+.icSvg{display:inline-flex;align-items:center;justify-content:center;line-height:0}.icSvg svg{width:20px;height:20px}
+.ctl .ci svg{width:23px;height:23px}nav .ni svg{width:22px;height:22px}.tile .nm svg{width:13px;height:13px}.tile .crown svg{width:16px;height:16px;color:#facc15}.viewers svg,.pillView svg{width:13px;height:13px;vertical-align:-2px}.chip svg{width:15px;height:15px;vertical-align:-3px}.sched .ic svg{width:21px;height:21px;color:var(--or)}.handTag svg{width:11px;height:11px;vertical-align:-1px}.hostTag svg,.hostName svg{width:13px;height:13px;vertical-align:-2px}.leaveBtn svg{width:18px;height:18px;vertical-align:-3px;margin-right:8px}.iconBtn svg{width:19px;height:19px}.filterBtn svg{width:20px;height:20px}.liveBadge svg{width:11px;height:11px;vertical-align:-1px}
 </style></head>
 <body><div id="phone">
 
 <!-- BERANDA -->
 <section class="screen on" id="homeScr">
 <header><div class="logo"><div class="logoMark">K<span>›</span></div>Kopdar<b>.id</b></div>
-<div style="display:flex;gap:9px;align-items:center"><button class="iconBtn" onclick="toast('Tidak ada notifikasi baru')" aria-label="Notifikasi">🔔</button>
+<div style="display:flex;gap:9px;align-items:center"><button class="iconBtn" onclick="toast('Tidak ada notifikasi baru')" aria-label="Notifikasi"><span class="icSvg" data-ic="bell"></span></button>
 <img class="avatar" id="meAvatar" width="38" height="38" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profil" onclick="openAuth()"></div></header>
 <main>
 <p style="margin:8px 0 0;color:#666;font-size:14px">Selamat datang,</p>
-<h1 id="greetName">Teman Kopdar 👋</h1>
+<h1 id="greetName">Teman Kopdar</h1>
 <p class="sub">Mau kopdar dan belajar apa hari ini? <b style="color:#22c55e">Semua fitur Gratis</b></p>
 <div class="search"><input id="searchInp" placeholder="Cari room, kelas, atau orang..." oninput="renderRooms()">
-<button class="filterBtn" onclick="toast('Filter: Semua kategori')" aria-label="Filter">⚙</button></div>
+<button class="filterBtn" onclick="toast('Filter: Semua kategori')" aria-label="Filter"><span class="icSvg" data-ic="sliders"></span></button></div>
 <div class="chips" id="chips"></div>
 <div class="secHead"><h2>Sedang Online</h2><a onclick="toast('Semua orang online tampil di sini')">Lihat Semua</a></div>
 <div class="onlineRow" id="onlineRow"><div class="empty">Memuat orang online…</div></div>
@@ -135,6 +138,8 @@ nav button.on{color:var(--or)}
 <div id="roomList"></div>
 <div class="secHead"><h2>Jadwal Berikutnya</h2><a onclick="showScr('jadwalScr')">Lihat Semua ›</a></div>
 <div id="schedList"></div>
+<div class="secHead"><h2>Postingan Publik</h2><a onclick="openPost()">+ Buat Postingan</a></div>
+<div id="postList"><div class="empty">Memuat postingan…</div></div>
 <div class="secHead"><h2>Video Terbaru</h2></div>
 <div class="grid2" id="videoGrid"></div>
 </main>
@@ -143,7 +148,8 @@ nav button.on{color:var(--or)}
 <!-- JADWAL -->
 <section class="screen" id="jadwalScr"><header><div class="logo"><div class="logoMark">K<span>›</span></div>Jadwal</div></header>
 <main><p class="sub">Rapat dan kelas pembelajaran berikutnya — gratis.</p><div id="schedList2"></div>
-<button class="primary" onclick="createRoomPrompt()">+ Buat Jadwal / Room Baru</button></main></section>
+<button class="primary" onclick="createRoomPrompt()">+ Buat Jadwal / Room Baru</button>
+<button class="addNote" onclick="openPost()">+ Buat Postingan Publik</button></main></section>
 
 <!-- PROFIL -->
 <section class="screen" id="profilScr"><header><div class="logo"><div class="logoMark">K<span>›</span></div>Profil</div></header>
@@ -159,29 +165,29 @@ nav button.on{color:var(--or)}
 <section class="screen" id="liveScr">
 <div class="liveHead"><button class="backBtn" onclick="leaveRoom()">‹</button>
 <div style="flex:1"><h2 id="liveTitle">Ngobrol Santai</h2><p id="liveSub">Cafe Kopi Senja</p></div>
-<span class="pillLive">● LIVE</span><span class="pillView" id="liveViewers">👁 0</span></div>
+<span class="pillLive">● LIVE</span><span class="pillView" id="liveViewers"><span class="icSvg" data-ic="eye"></span> 0</span></div>
 <div class="tiles" id="tiles"></div>
-<div class="chatBox" id="chatBox"><p style="color:#999">Chat ruangan — sapa peserta lain 👋</p></div>
+<div class="chatBox" id="chatBox"><p style="color:#999">Chat ruangan — sapa peserta lain</p></div>
 <div class="chatRow"><input id="chatInp" placeholder="Tulis pesan..." onkeydown="if(event.key==='Enter')sendChat()">
 <button onclick="sendChat()">Kirim</button></div>
 <div class="controls">
-<button class="ctl on" id="micBtn" onclick="toggleMic()"><span class="ci">🎙</span>Mic</button>
-<button class="ctl" id="camBtn" onclick="toggleCam()"><span class="ci">📹</span>Kamera</button>
-<button class="ctl" onclick="document.getElementById('chatInp').focus()"><span class="ci">💬</span>Chat</button>
-<button class="ctl" id="handBtn" onclick="toggleHand()"><span class="ci">✋</span>Angkat Tangan</button>
-<button class="ctl" onclick="toast('Berbagi layar & catatan: gratis, segera di HP asli')"><span class="ci">•••</span>Lainnya</button>
+<button class="ctl on" id="micBtn" onclick="toggleMic()"><span class="ci"><span class="icSvg" data-ic="mic"></span></span>Mic</button>
+<button class="ctl" id="camBtn" onclick="toggleCam()"><span class="ci"><span class="icSvg" data-ic="video"></span></span>Kamera</button>
+<button class="ctl" onclick="document.getElementById('chatInp').focus()"><span class="ci"><span class="icSvg" data-ic="chat"></span></span>Chat</button>
+<button class="ctl" id="handBtn" onclick="toggleHand()"><span class="ci"><span class="icSvg" data-ic="hand"></span></span>Angkat Tangan</button>
+<button class="ctl" onclick="toast('Berbagi layar & catatan: gratis, segera di HP asli')"><span class="ci"><span class="icSvg" data-ic="dots"></span></span>Lainnya</button>
 </div>
-<button class="leaveBtn" onclick="leaveRoom()">📞 Keluar</button>
+<button class="leaveBtn" onclick="leaveRoom()"><span class="icSvg" data-ic="phone"></span> Keluar</button>
 </section>
 
 <!-- KELAS -->
 <section class="screen" id="classScr">
 <div class="liveHead" style="color:var(--ink)"><button class="backBtn" style="background:#f0eeea;color:#111" onclick="leaveRoom()">‹</button>
 <div style="flex:1"><h2>Kelas Live</h2><p>Desain UI/UX untuk Pemula</p></div>
-<span class="pillLive">● LIVE</span><span class="pillView" style="background:#f0eeea;color:#333" id="classViewers">👁 248</span></div>
+<span class="pillLive">● LIVE</span><span class="pillView" style="background:#f0eeea;color:#333" id="classViewers"><span class="icSvg" data-ic="eye"></span> 248</span></div>
 <main style="padding-bottom:20px">
 <div class="stage"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="Pengajar">
-<span class="hostTag">👑 Host</span><span class="hostName">🎙 Bu. Maya — Pengajar</span></div>
+<span class="hostTag"><span class="icSvg" data-ic="crown"></span> Host</span><span class="hostName"><span class="icSvg" data-ic="mic"></span> Bu. Maya — Pengajar</span></div>
 <div class="secHead"><h2 id="classParts">Peserta (248)</h2><a onclick="joinRoom(ROOMS[2])">Lihat Semua ›</a></div>
 <div class="onlineRow" id="classRow"></div>
 <div class="tabs"><button class="on" id="tabNote" onclick="classTab(true)">Catatan</button>
@@ -194,19 +200,19 @@ nav button.on{color:var(--or)}
 <div class="secHead"><h2>Jadwal Berikutnya</h2><a onclick="showScr('jadwalScr')">Lihat Semua ›</a></div>
 <div id="schedList3"></div>
 <div class="classBar">
-<button class="iconBtn" onclick="toggleMic();toast('Mic diubah')">🎙</button>
-<button class="iconBtn" onclick="joinRoom(ROOMS[2])">📹</button>
-<button class="iconBtn" onclick="toggleHand()">✋</button>
-<button class="iconBtn" onclick="joinRoom(ROOMS[2])">💬</button>
+<button class="iconBtn" onclick="toggleMic();toast('Mic diubah')"><span class="icSvg" data-ic="mic"></span></button>
+<button class="iconBtn" onclick="joinRoom(ROOMS[2])"><span class="icSvg" data-ic="video"></span></button>
+<button class="iconBtn" onclick="toggleHand()"><span class="icSvg" data-ic="hand"></span></button>
+<button class="iconBtn" onclick="joinRoom(ROOMS[2])"><span class="icSvg" data-ic="chat"></span></button>
 <button class="leaveClass" onclick="leaveRoom()">Keluar Kelas</button></div>
 </main></section>
 
 <nav id="mainNav">
-<button class="on" data-scr="homeScr" onclick="showScr('homeScr')"><span class="ni">⌂</span>Beranda</button>
-<button onclick="setFilter('Semua');showScr('homeScr')"><span class="ni">◎</span>Jelajahi</button>
-<button class="plusBtn" onclick="createRoomPrompt()" aria-label="Buat room">+</button>
-<button data-scr="jadwalScr" onclick="showScr('jadwalScr')"><span class="ni">▦</span>Jadwal</button>
-<button data-scr="profilScr" onclick="showScr('profilScr')"><span class="ni">◉</span>Profil</button>
+<button class="on" data-scr="homeScr" onclick="showScr('homeScr')"><span class="ni"><span class="icSvg" data-ic="home"></span></span>Beranda</button>
+<button onclick="setFilter('Semua');showScr('homeScr')"><span class="ni"><span class="icSvg" data-ic="compass"></span></span>Jelajahi</button>
+<button class="plusBtn" onclick="openCreate()" aria-label="Buat postingan atau room">+</button>
+<button data-scr="jadwalScr" onclick="showScr('jadwalScr')"><span class="ni"><span class="icSvg" data-ic="grid"></span></span>Jadwal</button>
+<button data-scr="profilScr" onclick="showScr('profilScr')"><span class="ni"><span class="icSvg" data-ic="user"></span></span>Profil</button>
 </nav>
 
 <!-- AUTH -->
@@ -215,7 +221,7 @@ nav button.on{color:var(--or)}
 <h2 id="authTitle">Masuk Kopdar.id</h2>
 <p class="tagline">Temu. Belajar. Bertumbuh Bersama. Semua fitur gratis.</p>
 <div id="authMain">
-<button class="gBtn" onclick="googleSim()"><span style="font-weight:900"><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></span> Lanjutkan dengan Google</button>
+<div id="gbtnWrap" style="display:flex;justify-content:center;min-height:44px"></div><div id="gNote" style="color:#999;font-size:12.5px;text-align:center;margin-top:8px"></div>
 <div class="orRow">atau dengan email</div>
 <input class="field" id="authName" placeholder="Nama (untuk daftar baru)" autocomplete="name">
 <input class="field" id="authEmail" type="email" placeholder="Email" autocomplete="email">
@@ -234,13 +240,57 @@ nav button.on{color:var(--or)}
 <button class="primary" onclick="resetPass()">Ganti Kata Sandi</button></div>
 <div class="linkRow"><a onclick="backAuth()">‹ Kembali masuk</a></div>
 </div>
-<div class="simNote">Catatan jujur: masuk Google &amp; OTP email di versi ini masih <b>simulasi di dalam aplikasi</b> untuk pengujian — kode OTP ditampilkan di layar, belum terkirim ke email asli. Jangan pakai kata sandi penting.</div>
+<div class="simNote">Masuk Google memakai akun Google aslimu dan diverifikasi server Kopdar.id. OTP email masih <b>simulasi</b> (ditunda) — kode tampil di layar, jangan pakai kata sandi penting untuk akun email.</div>
+</div></div>
+
+<!-- BUAT -->
+<div class="sheetWrap" id="createWrap"><div class="sheet">
+<div class="logo"><div class="logoMark">K<span>›</span></div>Kopdar<b>.id</b></div>
+<h2>Buat Apa?</h2><p class="tagline">Semua gratis, tampil publik untuk semua orang.</p>
+<button class="menuChoice" onclick="closeCreate();openPost()">Buat Postingan Publik<small>Upload video dan/atau tulis tulisan, tampil di Beranda semua orang</small></button>
+<button class="menuChoice" onclick="closeCreate();createRoomPrompt()">Buat Room Live<small>Sosial, rapat, atau pembelajaran — semua orang online bisa masuk</small></button>
+<div class="linkRow"><a onclick="closeCreate()">Batal</a></div>
+</div></div>
+<!-- POSTINGAN -->
+<div class="sheetWrap" id="postWrap"><div class="sheet">
+<div class="logo"><div class="logoMark">K<span>›</span></div>Kopdar<b>.id</b></div>
+<h2>Buat Postingan Publik</h2><p class="tagline">Video dan tulisanmu tampil di Beranda untuk semua orang. Gratis.</p>
+<textarea class="field" id="postText" rows="4" placeholder="Tulis sesuatu untuk semua orang..."></textarea>
+<label class="menuChoice" style="display:block">Pilih Video<small id="postFileName">Ketuk untuk upload video (maksimal 25 MB)</small>
+<input type="file" id="postVideo" accept="video/*" style="display:none" onchange="postFilePicked()"></label>
+<video id="postPreview" controls playsinline style="display:none;width:100%;border-radius:13px;max-height:300px;background:#000;margin-bottom:11px"></video>
+<button class="primary" id="postBtn" onclick="publishPost()">Posting Sekarang — Publik</button>
+<div class="linkRow"><a onclick="closePost()">Batal</a></div>
 </div></div>
 <div class="toast" id="toast"></div>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
+/* ikon garis modern (SVG), tanpa emoji */
+const P={bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/>',
+eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+mic:'<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>',
+micOff:'<path d="M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V4a3 3 0 0 0-5.9-.7"/><path d="M19 10v2a7 7 0 0 1-.1 1.2M5 10v2a7 7 0 0 0 12 5M12 19v4M8 23h8"/><path d="M2 2l20 20"/>',
+video:'<path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>',
+chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+hand:'<path d="M18 11V6.5a1.5 1.5 0 0 0-3 0V11m0-5.5v-2a1.5 1.5 0 0 0-3 0V11m0-7.5a1.5 1.5 0 0 0-3 0V12m6-1a1.5 1.5 0 0 1 3 0v3c0 4-2.5 7-6.5 7S6 18.5 4.6 15l-1.7-4.2c-.3-.8.7-1.5 1.4-1L6 11V5.5a1.5 1.5 0 0 1 3 0"/>',
+dots:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',
+phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9z"/>',
+crown:'<path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/>',
+users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+cap:'<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5M22 10v6"/>',
+coffee:'<path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path d="M6 1v3M10 1v3M14 1v3"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+compass:'<circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
+user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+play:'<path d="M6 4l14 8-14 8z" fill="currentColor"/>'};
+function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[n]||'')+'</svg>'}
+document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic));
+
 const ME_ID='u'+Math.random().toString(36).slice(2,10);
 let me=JSON.parse(localStorage.getItem('kopdar_me')||'null')||{name:'Teman Kopdar',email:''};
 let filter='Semua',curRoom=null,hand=false,micOn=true,camStream=null,lastChat=0,onlineCache=[];
@@ -257,9 +307,9 @@ const ROOMS=[
 {id:'belajar-uiux',title:'Belajar UI/UX Dasar',sub:'Pembelajaran • Live',cat:'Pembelajaran',viewers:'856',img:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=80',host:'Bu. Maya'},
 {id:'kopdar-komunitas',title:'Kopdar Komunitas Kreatif',sub:'Sosial • Live',cat:'Sosial',viewers:'428',img:'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900&q=80',host:'Nadia'}];
 const SCHED=[
-{ic:'🎓',t:'Figma Prototype Lanjutan',p:'Besok • 19.00 – 20.30 WIB',room:2},
-{ic:'▦',t:'Diskusi Portofolio',p:'Jumat • 15.00 WIB',room:2},
-{ic:'☕',t:'Ngobrol Santai Anak Jakarta',p:'Malam ini • 20.00 WIB',room:0}];
+{ic:'cap',t:'Figma Prototype Lanjutan',p:'Besok • 19.00 – 20.30 WIB',room:2},
+{ic:'grid',t:'Diskusi Portofolio',p:'Jumat • 15.00 WIB',room:2},
+{ic:'coffee',t:'Ngobrol Santai Anak Jakarta',p:'Malam ini • 20.00 WIB',room:0}];
 const VIDEOS=[
 {t:'Tips Presentasi Percaya Diri',img:'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=700&q=80'},
 {t:'Belajar Bareng: Dasar Desain',img:'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80'}];
@@ -269,16 +319,16 @@ $('mainNav').style.display=(id==='liveScr'||id==='classScr')?'none':'flex';
 document.querySelectorAll('nav button[data-scr]').forEach(b=>b.classList.toggle('on',b.dataset.scr===id));window.scrollTo(0,0)}
 function setFilter(f){filter=f;renderChips();renderRooms()}
 function renderChips(){$('chips').innerHTML=['Semua','Sosial','Rapat','Pembelajaran'].map(c=>
-`<button class="chip ${filter===c?'on':''}" onclick="setFilter('${c}')">${c==='Semua'?'▦':c==='Sosial'?'👥':c==='Rapat'?'💼':'🎓'} ${c}</button>`).join('')}
+`<button class="chip ${filter===c?'on':''}" onclick="setFilter('${c}')">${ic(c==='Semua'?'grid':c==='Sosial'?'users':c==='Rapat'?'briefcase':'cap')} ${c}</button>`).join('')}
 function roomCard(r,small){return `<div class="roomCard ${small?'small':''}" onclick="joinRoomById('${r.id}')">
-<img class="bg" src="${r.img}" alt=""><span class="liveBadge">● LIVE</span><span class="viewers">👁 ${r.viewers}</span>
+<img class="bg" src="${r.img}" alt=""><span class="liveBadge">● LIVE</span><span class="viewers">${ic('eye')} ${r.viewers}</span>
 <div class="roomMeta"><h3>${r.title}</h3><p>${r.sub}</p></div><span class="freeTag">GRATIS</span></div>`}
 function renderRooms(){const q=($('searchInp').value||'').toLowerCase();
 const list=ROOMS.filter(r=>(filter==='Semua'||r.cat===filter)&&(r.title+r.sub).toLowerCase().includes(q));
 $('roomList').innerHTML=list.length?roomCard(list[0])+'<div class="grid2">'+list.slice(1).map(r=>roomCard(r,true)).join('')+'</div>'
 :'<div class="empty">Tidak ada room untuk pencarian ini.</div>'}
 function renderSched(el){$(el).innerHTML=SCHED.map(s=>`<div class="sched" onclick="joinRoom(ROOMS[${s.room}])">
-<div class="ic">${s.ic}</div><div style="flex:1"><h4>${s.t}</h4><p>${s.p}</p></div><span style="color:#bbb">›</span></div>`).join('')}
+<div class="ic">${ic(s.ic)}</div><div style="flex:1"><h4>${s.t}</h4><p>${s.p}</p></div><span style="color:#bbb">›</span></div>`).join('')}
 function renderOnline(){const real=onlineCache.filter(p=>p.id!==ME_ID);
 const demo=PEOPLE.map((p,i)=>({...p,room:ROOMS[i%ROOMS.length].id}));
 const all=[...real.map(p=>({name:p.name,img:'https://randomuser.me/api/portraits/lego/1.jpg',room:p.room||ROOMS[0].id})),...demo];
@@ -290,49 +340,49 @@ $('classRow').innerHTML=PEOPLE.slice(0,4).map(p=>`<div class="person" onclick="j
 +`<div class="person"><div class="moreBubble">+244</div><p>lainnya</p></div>`}
 const API_BASE='https://kopdar.temandekat62.workers.dev';
 async function api(path,body){try{const r=await fetch(API_BASE+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});return await r.json()}catch(e){return null}}
-async function heartbeat(){await api('/api/presence',{id:ME_ID,name:me.name,room:curRoom?curRoom.id:null,hand});
-const st=await api('/api/state?room='+(curRoom?curRoom.id:'')+'&since='+lastChat+'&me='+ME_ID);
+async function heartbeat(){await api('/api/presence',{id:ME_ID,name:me.name,room:curRoom?curRoom.id:null,hand,cam:!!camStream,mic:micOn});
+const st=await api('/api/state?room='+(curRoom?curRoom.id:'')+'&since='+Math.min(lastChat,lastSignal||lastChat)+'&me='+ME_ID);
 if(!st)return;onlineCache=st.online||[];renderOnline();
 if(curRoom){const inRoom=onlineCache.filter(p=>p.room===curRoom.id);
-$('liveViewers').textContent='👁 '+(inRoom.length+parseInt(curRoom.viewers)||inRoom.length);
+$('liveViewers').innerHTML=ic('eye')+' '+inRoom.length;connectPeers(inRoom);
 renderTiles(inRoom);
-(st.chats||[]).forEach(c=>{lastChat=Math.max(lastChat,c.ts);addChat(c.name,c.text)})}}
+(st.chats||[]).filter(c=>c.ts>lastChat).forEach(c=>{lastChat=Math.max(lastChat,c.ts);addChat(c.name,c.text)});(st.signals||[]).filter(x=>x.ts>lastSignal).forEach(x=>{lastSignal=Math.max(lastSignal,x.ts);handleSignal(x)})}}
 function joinRoomById(id){joinRoom(ROOMS.find(r=>r.id===id)||ROOMS[0])}
 function joinRoom(r){curRoom=r;lastChat=0;$('liveTitle').textContent=r.title;$('liveSub').textContent=r.sub;
-$('chatBox').innerHTML='<p style="color:#999">Kamu masuk ruangan '+r.title+' — sapa peserta lain 👋</p>';
-showScr(r.cat==='Pembelajaran'&&r.id==='belajar-uiux'?'classScr':'liveScr');heartbeat();toast('Masuk live: '+r.title)}
+$('chatBox').innerHTML='<p style="color:#999">Kamu masuk ruangan '+r.title+' — sapa peserta lain</p>';
+showScr(r.cat==='Pembelajaran'&&r.id==='belajar-uiux'?'classScr':'liveScr');lastSignal=Date.now()-5000;heartbeat();toast('Masuk live: '+r.title);ensureStream().then(()=>{tileSig='';heartbeat()}).catch(()=>toast('Kamera/mic belum diizinkan — izinkan supaya bisa live'))}
 function leaveRoom(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
-curRoom=null;hand=false;$('handBtn').classList.remove('on');heartbeat();showScr('homeScr')}
-function renderTiles(inRoom){const demo=PEOPLE.map((p,i)=>({name:p.name+(i===0?' (Host)':''),img:p.img,mic:i%2===0,crown:i===0||i===2,hand:false}));
-const real=inRoom.filter(p=>p.id!==ME_ID).map(p=>({name:p.name,img:'https://randomuser.me/api/portraits/lego/1.jpg',mic:true,hand:p.hand}));
+closePeers();curRoom=null;hand=false;$('handBtn').classList.remove('on');heartbeat();showScr('homeScr')}
+function renderTiles(inRoom){const sig=inRoom.map(p=>p.id+p.hand+p.mic+p.cam).join(',')+'|'+micOn+hand+!!camStream+Object.keys(remoteStreams).join(',');if(sig===tileSig)return;tileSig=sig;const demo=PEOPLE.map((p,i)=>({name:p.name+(i===0?' (Host)':''),img:p.img,mic:i%2===0,crown:i===0||i===2,hand:false}));
+const real=inRoom.filter(p=>p.id!==ME_ID).map(p=>({name:p.name,img:'https://randomuser.me/api/portraits/lego/1.jpg',mic:p.mic!==false,hand:p.hand,peer:p.id}));
 const meTile={name:me.name+' (Kamu)',img:'https://randomuser.me/api/portraits/men/32.jpg',mic:micOn,hand,me:true};
 $('tiles').innerHTML=[meTile,...real,...demo].slice(0,6).map(t=>`<div class="tile">
-${t.me&&camStream?'<video id="myVideo" autoplay muted playsinline></video>':`<img src="${t.img}" alt="">`}
-${t.crown?'<span class="crown">👑</span>':''}${t.hand?'<span class="handTag">✋ Tangan</span>':''}
-<span class="nm"><span class="${t.mic?'':'micOff'}">${t.mic?'🎙':'🔇'}</span>${t.name}</span></div>`).join('');
-if(camStream){const v=$('myVideo');if(v)v.srcObject=camStream}}
+${t.me&&camStream?'<video id="myVideo" autoplay muted playsinline></video>':(t.peer&&remoteStreams[t.peer]?'<video data-peer="'+t.peer+'" autoplay playsinline></video>':`<img src="${t.img}" alt="">`)}
+${t.crown?'<span class="crown">'+ic('crown')+'</span>':''}${t.hand?'<span class="handTag">'+ic('hand')+' Tangan</span>':''}
+<span class="nm"><span class="${t.mic?'':'micOff'}">${t.mic?ic('mic'):ic('micOff')}</span>${t.name}</span></div>`).join('');
+if(camStream){const v=$('myVideo');if(v&&v.srcObject!==camStream)v.srcObject=camStream}
+ document.querySelectorAll('video[data-peer]').forEach(v=>{const rs=remoteStreams[v.dataset.peer];if(rs&&v.srcObject!==rs)v.srcObject=rs})}
 function addChat(name,text){const b=$('chatBox');b.innerHTML+=`<p><b>${name}:</b> ${text.replace(/</g,'&lt;')}</p>`;b.scrollTop=b.scrollHeight}
 async function sendChat(){const inp=$('chatInp'),text=inp.value.trim();if(!text||!curRoom)return;inp.value='';
 addChat(me.name,text);await api('/api/chat',{room:curRoom.id,name:me.name,text})}
-function toggleMic(){micOn=!micOn;$('micBtn').className='ctl '+(micOn?'on':'off');toast(micOn?'Mic menyala':'Mic mati');heartbeat()}
-async function toggleCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;$('camBtn').classList.remove('on');heartbeat();return}
-try{camStream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});$('camBtn').classList.add('on');toast('Kamera menyala');heartbeat()}
+async function toggleMic(){micOn=!micOn;if(micOn&&curRoom&&!camStream){try{await ensureStream()}catch(e){toast('Izin mic/kamera ditolak')}}if(camStream)camStream.getAudioTracks().forEach(t=>t.enabled=micOn);$('micBtn').className='ctl '+(micOn?'on':'off');tileSig='';toast(micOn?'Mic menyala':'Mic mati');heartbeat()}
+async function toggleCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;$('camBtn').classList.remove('on');closePeers();tileSig='';heartbeat();return}
+try{await ensureStream();Object.values(peers).forEach(pc=>{if(!pc.getSenders().length)camStream.getTracks().forEach(t=>pc.addTrack(t,camStream))});tileSig='';toast('Kamera menyala');heartbeat()}
 catch(e){toast('Izin kamera ditolak di browser ini')}}
-function toggleHand(){hand=!hand;$('handBtn').classList.toggle('on',hand);toast(hand?'Tangan diangkat ✋':'Tangan diturunkan');heartbeat()}
+function toggleHand(){hand=!hand;$('handBtn').classList.toggle('on',hand);toast(hand?'Tangan diangkat <span class="icSvg" data-ic="hand"></span>':'Tangan diturunkan');heartbeat()}
 function classTab(note){$('tabNote').classList.toggle('on',note);$('tabMat').classList.toggle('on',!note);
 $('notePane').style.display=note?'block':'none';$('matPane').style.display=note?'none':'block'}
 function addNote(){const t=prompt('Tulis catatan kelas:');if(!t)return;const li=document.createElement('li');li.textContent=t;$('noteList').appendChild(li);toast('Catatan tersimpan')}
 function createRoomPrompt(){const t=prompt('Nama room baru (gratis):','Kopdar Bareng Teman');if(!t)return;
 const r={id:'room-'+Date.now(),title:t,sub:'Sosial • Live',cat:'Sosial',viewers:'1',img:ROOMS[3].img,host:me.name};
 ROOMS.unshift(r);renderRooms();joinRoom(r)}
-/* auth (simulasi jujur) */
-function openAuth(){$('authWrap').classList.add('on')}
+/* auth: Google asli, email/OTP simulasi ditunda */
+function openAuth(){$('authWrap').classList.add('on');initGoogle()}
 function closeAuth(){$('authWrap').classList.remove('on')}
 function showForgot(){$('authMain').style.display='none';$('authForgot').style.display='block';$('authTitle').textContent='Lupa Kata Sandi'}
 function backAuth(){$('authMain').style.display='block';$('authForgot').style.display='none';$('authTitle').textContent='Masuk Kopdar.id'}
 function saveMe(name,email){me={name,email};localStorage.setItem('kopdar_me',JSON.stringify(me));
-$('greetName').textContent=name+' 👋';$('profilName').textContent=name;$('profilEmail').textContent=email||'Masuk sebagai tamu';heartbeat()}
-function googleSim(){saveMe('Teman Kopdar','google@kopdar.id');closeAuth();toast('Masuk dengan Google (simulasi) berhasil')}
+$('greetName').textContent=name+'';$('profilName').textContent=name;$('profilEmail').textContent=email||'Masuk sebagai tamu';heartbeat()}
 function emailAuth(){const email=$('authEmail').value.trim(),pass=$('authPass').value,name=$('authName').value.trim();
 if(!email.includes('@'))return toast('Isi email yang benar');
 if(pass.length<4)return toast('Kata sandi minimal 4 karakter');
@@ -352,11 +402,92 @@ const users=JSON.parse(localStorage.getItem('kopdar_users')||'{}');
 users[email]={pass:np,name:users[email]?.name||email.split('@')[0]};
 localStorage.setItem('kopdar_users',JSON.stringify(users));
 saveMe(users[email].name,email);closeAuth();backAuth();toast('Kata sandi diganti, berhasil masuk')}
-function logout(){saveMe('Teman Kopdar','');toast('Sudah keluar akun')}
+function logout(){localStorage.removeItem('kopdar_token');me={name:'Teman Kopdar',email:'',picture:''};saveMe(me.name,'');toast('Sudah keluar akun')}
 $('videoGrid').innerHTML=VIDEOS.map(v=>`<div class="roomCard small" onclick="joinRoom(ROOMS[0])">
-<img class="bg" src="${v.img}" alt=""><span class="liveBadge">▶ VIDEO</span>
+<img class="bg" src="${v.img}" alt=""><span class="liveBadge">${ic('play')} VIDEO</span>
 <div class="roomMeta"><h3>${v.t}</h3></div><span class="freeTag">GRATIS</span></div>`).join('');
-renderChips();renderRooms();renderSched('schedList');renderSched('schedList2');renderSched('schedList3');
+
+/* live WebRTC antar peserta: semua yang online bisa ikut live */
+let peers={},remoteStreams={},pendingIce={},lastSignal=0,tileSig='';
+async function ensureStream(){if(camStream)return camStream;
+ camStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+ camStream.getAudioTracks().forEach(t=>t.enabled=micOn);
+ $('camBtn').classList.add('on');return camStream}
+function pcFor(peerId){if(peers[peerId])return peers[peerId];
+ const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443'],username:'openrelayproject',credential:'openrelayproject'}]});
+ peers[peerId]=pc;
+ if(camStream)camStream.getTracks().forEach(t=>pc.addTrack(t,camStream));
+ pc.onicecandidate=e=>{if(e.candidate&&curRoom)api('/api/signal',{room:curRoom.id,from:ME_ID,to:peerId,data:{ice:e.candidate}})};
+ pc.ontrack=e=>{remoteStreams[peerId]=e.streams[0];tileSig='';heartbeat()};
+ pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState)){delete remoteStreams[peerId]}};
+ return pc}
+async function connectPeers(inRoom){if(!curRoom)return;
+ for(const p of inRoom){if(p.id===ME_ID)continue;
+  if(ME_ID<p.id&&!peers[p.id]){try{await ensureStream()}catch(e){}
+   const pc=pcFor(p.id);const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+   api('/api/signal',{room:curRoom.id,from:ME_ID,to:p.id,data:{sdp:pc.localDescription}})}}}
+async function handleSignal(s){const pc=pcFor(s.from);const d=s.data||{};
+ try{if(d.sdp&&d.sdp.type==='offer'){try{await ensureStream()}catch(e){}
+   if(!pc.getSenders().length&&camStream)camStream.getTracks().forEach(t=>pc.addTrack(t,camStream));
+   await pc.setRemoteDescription(d.sdp);for(const c of (pendingIce[s.from]||[]))await pc.addIceCandidate(c).catch(()=>{});pendingIce[s.from]=[];const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
+   api('/api/signal',{room:curRoom.id,from:ME_ID,to:s.from,data:{sdp:pc.localDescription}})}
+  else if(d.sdp&&d.sdp.type==='answer'){await pc.setRemoteDescription(d.sdp);for(const c of (pendingIce[s.from]||[]))await pc.addIceCandidate(c).catch(()=>{});pendingIce[s.from]=[]}
+  else if(d.ice){if(pc.remoteDescription)await pc.addIceCandidate(d.ice);else(pendingIce[s.from]=pendingIce[s.from]||[]).push(d.ice)}}catch(e){}}
+function closePeers(){Object.values(peers).forEach(pc=>{try{pc.close()}catch(e){}});peers={};remoteStreams={};tileSig=''}
+
+/* masuk Google ASLI (pola Cgife: GIS redirect + verifikasi server) */
+let authCfg=null;
+function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector('script[src="'+src+'"]'))return res();
+const sc=document.createElement('script');sc.src=src;sc.async=true;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+async function initGoogle(){const wrap=$('gbtnWrap'),note=$('gNote');if(!wrap)return;
+try{if(!authCfg)authCfg=await api('/api/auth/config')}catch(e){}
+if(authCfg&&authCfg.google&&authCfg.google.configured){
+ try{await loadScript('https://accounts.google.com/gsi/client');
+  const ret=location.hostname.includes('github.io')?'github':'workers';
+  google.accounts.id.initialize({client_id:authCfg.google.client_id,ux_mode:'redirect',
+   login_uri:API_BASE+'/api/auth/google/redirect/'+ret,auto_select:false,cancel_on_tap_outside:true});
+  wrap.innerHTML='';google.accounts.id.renderButton(wrap,{theme:'outline',size:'large',shape:'pill',text:'continue_with',locale:'id',width:300});
+  note.textContent='Membuka pemilih akun Google asli, lalu kembali ke Kopdar.id.';
+ }catch(e){note.textContent='Tombol Google gagal dimuat, cek koneksi.'}
+}else{wrap.innerHTML='<button class="gBtn" onclick="toast(\'Masuk Google menunggu Client ID Kopdar dipasang\')"><span style="font-weight:900"><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></span> Lanjutkan dengan Google</button>';
+ note.textContent='Masuk Google aktif setelah Client ID resmi Kopdar dipasang.'}}
+(function(){const h=location.hash||'';
+ if(h.startsWith('#kopdar_auth=')){try{const d=JSON.parse(atob(h.slice(13).replace(/-/g,'+').replace(/_/g,'/')));
+  if(d&&d.user){localStorage.setItem('kopdar_token',d.token||'');saveMe(d.user.name,d.user.email,d.user.picture);
+  setTimeout(()=>toast('Selamat datang di Kopdar.id, '+d.user.name),300)}}catch(e){}
+  history.replaceState(null,'',location.pathname)}
+ if(h.startsWith('#kopdar_auth_error=')){setTimeout(()=>toast(decodeURIComponent(h.slice(19))),300);
+  history.replaceState(null,'',location.pathname)}})();
+
+/* postingan publik: video + tulisan untuk semua orang */
+function openCreate(){$('createWrap').classList.add('on')}
+function closeCreate(){$('createWrap').classList.remove('on')}
+function openPost(){$('postWrap').classList.add('on')}
+function closePost(){$('postWrap').classList.remove('on')}
+function postFilePicked(){const f=$('postVideo').files[0];if(!f)return;
+ if(f.size>25*1024*1024){toast('Video maksimal 25 MB');$('postVideo').value='';return}
+ $('postFileName').textContent=f.name+' ('+(f.size/1048576).toFixed(1)+' MB)';
+ const v=$('postPreview');v.src=URL.createObjectURL(f);v.style.display='block'}
+async function publishPost(){const text=$('postText').value.trim(),f=$('postVideo').files[0];
+ if(!text&&!f)return toast('Tulis sesuatu atau pilih video dulu');
+ const btn=$('postBtn');btn.disabled=true;btn.textContent='Mengupload...';
+ try{const fd=new FormData();fd.append('name',me.name);fd.append('text',text);if(f)fd.append('video',f);
+  const r=await fetch(API_BASE+'/api/posts',{method:'POST',body:fd});const d=await r.json();
+  if(!r.ok||!d.ok)throw new Error(d.error||'gagal');
+  $('postText').value='';$('postVideo').value='';$('postPreview').style.display='none';
+  $('postFileName').textContent='Ketuk untuk upload video (maksimal 25 MB)';
+  closePost();showScr('homeScr');await loadPosts();toast('Postingan publik tayang di Beranda');
+ }catch(e){toast('Gagal posting: '+e.message)}
+ btn.disabled=false;btn.textContent='Posting Sekarang — Publik'}
+async function loadPosts(){try{const d=await api('/api/posts');const list=(d&&d.posts)||[];
+ $('postList').innerHTML=list.length?list.map(p=>`<div class="postCard">
+  <div class="postHead"><img class="avatar" width="38" height="38" src="https://randomuser.me/api/portraits/lego/1.jpg" alt="">
+  <div><b>${String(p.name).replace(/</g,'&lt;')}</b><p>${new Date(p.ts).toLocaleString('id-ID')} • Publik • Gratis</p></div></div>
+  ${p.text?`<div class="postText">${String(p.text).replace(/</g,'&lt;')}</div>`:''}
+  ${p.video?`<video controls playsinline preload="metadata" src="${API_BASE}/api/posts/${p.id}/video"></video>`:''}
+ </div>`).join(''):'<div class="empty">Belum ada postingan. Jadi yang pertama, gratis.</div>';
+}catch(e){$('postList').innerHTML='<div class="empty">Postingan gagal dimuat, cek koneksi.</div>'}}
+renderChips();loadPosts();setInterval(loadPosts,30000);renderRooms();renderSched('schedList');renderSched('schedList2');renderSched('schedList3');
 saveMe(me.name,me.email);renderOnline();heartbeat();setInterval(heartbeat,4000);
 window.addEventListener('beforeunload',()=>{navigator.sendBeacon&&navigator.sendBeacon(API_BASE+'/api/presence',JSON.stringify({id:ME_ID,leave:true}))});
 </script></body></html>
