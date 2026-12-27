@@ -311,6 +311,15 @@ nav button{min-width:52px;font-size:10px;gap:2px}
 .userRow p{margin:2px 0 0;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .userRow .uBtn{margin-left:auto;flex:0 0 auto;border:none;border-radius:999px;padding:8px 14px;font-weight:800;font-size:12px;cursor:pointer;background:#f0eeea;color:#161616}
 .userRow .uBtn.live{background:var(--or);color:#fff}
+.lockBadge{position:absolute;top:12px;left:92px;background:rgba(0,0,0,.62);color:#fff;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:20px;backdrop-filter:blur(4px)}
+.lockBadge svg{width:12px;height:12px;vertical-align:-2px}
+.catTag{display:inline-flex;align-items:center;gap:4px;background:#fff1e6;color:#c2410c;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;margin-bottom:5px}
+.catTag svg{width:12px;height:12px}
+select.field{appearance:none;background:#fff}
+.lockRow{display:flex;gap:10px;align-items:flex-start;background:#fff8f2;border:1.5px solid #f3d9c2;border-radius:14px;padding:13px;margin-bottom:11px}
+.lockRow input{width:20px;height:20px;margin-top:2px;accent-color:#f97316}
+.lockRow b{font-size:14.5px}.lockRow p{margin:3px 0 0;color:#666;font-size:12.5px;line-height:1.5}
+.codeShow{background:#161616;color:#fff;border-radius:14px;padding:14px;text-align:center;font-size:20px;font-weight:900;letter-spacing:2px;margin:10px 0}
 </style></head>
 <body><div id="phone">
 
@@ -399,7 +408,7 @@ nav button{min-width:52px;font-size:10px;gap:2px}
 <div class="liveHead"><button class="backBtn" onclick="leaveRoom()">‹</button>
 <div style="flex:1"><h2 id="liveTitle">Ngobrol Santai</h2><p id="liveSub">Cafe Kopi Senja</p></div>
 <span class="pillLive">● LIVE</span><span class="pillView" id="liveViewers"><span class="icSvg" data-ic="eye"></span> 0</span></div>
-<div class="partBar"><span id="partCount">Peserta (0)</span><button onclick="openParticipants()">Lihat Semua Peserta</button></div>
+<div class="partBar"><span id="partCount">Peserta (0)</span><span><button id="manageRoomBtn" style="display:none" onclick="openRoomManage()">Kelola Room</button> <button onclick="openParticipants()">Lihat Semua Peserta</button></span></div>
 <div class="tiles" id="tiles"></div>
 <div class="pager" id="tilePager"><button id="pagePrev" onclick="tilePageMove(-1)" aria-label="Peserta sebelumnya">‹</button><span id="pageInfo">1 / 1</span><button id="pageNext" onclick="tilePageMove(1)" aria-label="Peserta berikutnya">›</button></div>
 <p class="meshNote" id="meshNote">Video tampil untuk 12 peserta pertama. Semua peserta tetap tercatat, bisa chat dan angkat tangan.</p>
@@ -446,6 +455,7 @@ nav button{min-width:52px;font-size:10px;gap:2px}
 <button class="iconBtn" id="classCamBtn" onclick="toggleCam()" aria-label="Kamera"><span class="icSvg" data-ic="video"></span></button>
 <button class="iconBtn" onclick="toggleHand()" aria-label="Angkat tangan"><span class="icSvg" data-ic="hand"></span></button>
 <button class="iconBtn" onclick="document.getElementById('classChatInp').focus()" aria-label="Chat kelas"><span class="icSvg" data-ic="chat"></span></button>
+<button class="iconBtn" id="classManageBtn" style="display:none" onclick="openRoomManage()" aria-label="Kelola room"><span class="icSvg" data-ic="lock"></span></button>
 <button class="iconBtn" onclick="openParticipants()" aria-label="Peserta"><span class="icSvg" data-ic="users"></span></button>
 <button class="leaveClass" onclick="leaveRoom()">Keluar Kelas</button></div>
 </main></section>
@@ -506,8 +516,20 @@ nav button{min-width:52px;font-size:10px;gap:2px}
 <h2>Buat Apa?</h2><p class="tagline">Semua gratis, tampil publik untuk semua orang.</p>
 <button class="menuChoice" onclick="closeCreate();openPost()">Buat Postingan Publik<small>Upload video dan/atau tulis tulisan, tampil di Beranda semua orang</small></button>
 <button class="menuChoice" onclick="closeCreate();startClassNow()">Mulai Kelas Live Sekarang<small>Langsung live sebagai pengajar, tanpa jadwal — peserta bisa bergabung</small></button>
-<button class="menuChoice" onclick="closeCreate();createRoomPrompt()">Buat Room Live<small>Sosial, rapat, atau pembelajaran — semua orang online bisa masuk</small></button>
+<button class="menuChoice" onclick="closeCreate();createRoomPrompt()">Buat Room Live<small>Gamers, nyanyi, musik, olahraga, masak, dan lainnya — publik atau terkunci kode undangan</small></button>
 <div class="linkRow"><a onclick="closeCreate()">Batal</a></div>
+</div></div>
+<!-- BUAT ROOM -->
+<div class="sheetWrap" id="roomWrap"><div class="sheet">
+<div class="logo"><div class="logoMark">K<span>›</span></div>Kopdar<b>.id</b></div>
+<h2>Buat Room Live</h2><p class="tagline">Pilih kategori live. Room publik bisa dimasuki semua orang, room terkunci hanya untuk yang kamu undang.</p>
+<input class="field" id="roomTitle" placeholder="Judul room, mis. Mabar Ranked Malam Ini" maxlength="80">
+<select class="field" id="roomCat"></select>
+<label class="lockRow"><input type="checkbox" id="roomLocked" onchange="document.getElementById('roomCode').style.display=this.checked?'block':'none'">
+<span><b>Kunci room ini</b><p>Hanya orang dengan kode undangan dari kamu yang bisa masuk. Orang lain ditolak server.</p></span></label>
+<input class="field" id="roomCode" placeholder="Kode undangan buatanmu (boleh kosong, dibuatkan otomatis)" style="display:none" autocomplete="off">
+<button class="primary" id="roomCreateBtn" onclick="submitCreateRoom()">Buat Room dan Mulai Live — Gratis</button>
+<div class="linkRow"><a onclick="closeRoomSheet()">Batal</a></div>
 </div></div>
 <!-- POSTINGAN -->
 <div class="sheetWrap" id="postWrap"><div class="sheet">
@@ -545,13 +567,58 @@ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7
 home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
 compass:'<circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
 user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
-play:'<path d="M6 4l14 8-14 8z" fill="currentColor"/>'};
+play:'<path d="M6 4l14 8-14 8z" fill="currentColor"/>',
+lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/>',
+unlock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.7-1.5"/>',
+gamepad:'<path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z"/><path d="M7 12v3M5.5 13.5h3"/><circle cx="16" cy="12" r=".8" fill="currentColor"/><circle cx="18.5" cy="14.5" r=".8" fill="currentColor"/>',
+music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+utensils:'<path d="M7 2v20M7 2v6a2 2 0 0 0 2-2V2M7 8a2 2 0 0 1-2-2V2"/><path d="M17 2c-1.7 1.5-2.5 4-2.5 7 0 2.5 1 4 2.5 4v9"/>',
+globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+trending:'<path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/>',
+smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="9" r=".8" fill="currentColor"/><circle cx="15" cy="9" r=".8" fill="currentColor"/>',
+sparkles:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/>' };
 function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[n]||'')+'</svg>'}
 document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic));
 
-const ME_ID='u'+Math.random().toString(36).slice(2,10);
-let me=JSON.parse(localStorage.getItem('kopdar_me')||'null')||{name:'Teman Kopdar',email:''};
+const ME_ID=localStorage.getItem('kopdar_uid')||('u'+Math.random().toString(36).slice(2,10));localStorage.setItem('kopdar_uid',ME_ID);
+function safeParse(x,d){try{return JSON.parse(x)||d}catch(e){return d}}
+let savedSession=safeParse(localStorage.getItem('kopdar_session'),null);
+let me=(savedSession&&savedSession.user)||safeParse(localStorage.getItem('kopdar_me'),null)||{name:'Teman Kopdar',email:''};
+function persistStorage(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
+function idbSession(mode,value){return new Promise(res=>{try{
+ const rq=indexedDB.open('kopdar',1);
+ rq.onupgradeneeded=()=>rq.result.createObjectStore('kv');
+ rq.onerror=()=>res(null);
+ rq.onsuccess=()=>{const db=rq.result;const tx=db.transaction('kv',mode==='put'||mode==='del'?'readwrite':'readonly');
+  const st=tx.objectStore('kv');const r=mode==='put'?st.put(value,'session'):mode==='del'?st.delete('session'):st.get('session');
+  r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)}}catch(e){res(null)}})}
+function saveSession(user,token,provider){
+ savedSession={user:{name:user.name,email:user.email||'',picture:user.picture||''},
+  token:token||(savedSession&&savedSession.token)||'',provider:provider||(savedSession&&savedSession.provider)||'email',
+  savedAt:Date.now()};
+ try{localStorage.setItem('kopdar_session',JSON.stringify(savedSession));
+ localStorage.setItem('kopdar_me',JSON.stringify(savedSession.user));
+ if(savedSession.token)localStorage.setItem('kopdar_token',savedSession.token)}catch(e){}
+ idbSession('put',savedSession);persistStorage();return savedSession}
+async function restoreSession(){
+ if(!savedSession||!savedSession.user||!savedSession.user.email){
+  const backup=await idbSession('get');
+  if(backup&&backup.user&&backup.user.email){savedSession=backup;me=backup.user;
+   try{localStorage.setItem('kopdar_session',JSON.stringify(backup));localStorage.setItem('kopdar_me',JSON.stringify(backup.user))}catch(e){}
+   applyMe()}}
+ if(savedSession&&savedSession.provider==='google'){
+  try{const r=await fetch(API_BASE+'/api/auth/session',{credentials:'include',
+   headers:savedSession.token?{Authorization:'Bearer '+savedSession.token}:{}});
+   if(r.ok){const d=await r.json();if(d&&d.user){me={...d.user,picture:me.picture||d.user.picture};
+    saveSession(me,savedSession.token,'google');applyMe()}}
+   else if(r.status===401){clearSession();toast('Sesi Google berakhir, masuk lagi ya')}}
+  catch(e){/* offline: tetap masuk dari sesi tersimpan, jangan keluar sendiri */}}
+ persistStorage()}
 let filter='Semua',curRoom=null,hand=false,micOn=true,camOn=true,camStream=null,lastChat=0,onlineCache=[],participantsCache=[],hostId=null,roomCounts={},tilePage=0,serverRooms=[];const TILE_PAGE_SIZE=12;
+const CATS=['Semua','Sosial','Rapat','Pembelajaran','Gamers','Nyanyi','Musik','Ngobrol','Olahraga','Masak','Belajar Bahasa','Bisnis','Komedi','Lainnya'];
+const CAT_ICON={'Semua':'grid','Sosial':'users','Rapat':'briefcase','Pembelajaran':'cap','Gamers':'gamepad','Nyanyi':'mic','Musik':'music','Ngobrol':'chat','Olahraga':'activity','Masak':'utensils','Belajar Bahasa':'globe','Bisnis':'trending','Komedi':'smile','Lainnya':'sparkles'};
+const catIcon=c=>CAT_ICON[c]||'sparkles';
 const PEOPLE=[
 {name:'Dinda',img:'https://randomuser.me/api/portraits/women/44.jpg'},
 {name:'Bagas',img:'https://randomuser.me/api/portraits/men/32.jpg'},
@@ -563,7 +630,15 @@ const ROOMS=[
 {id:'ngobrol-santai',title:'Ngobrol Santai Anak Jakarta',sub:'Cafe Kopi Senja • Sosial',cat:'Sosial',viewers:'1,2 rb',img:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80',host:'Raka'},
 {id:'rapat-marketing',title:'Rapat Tim Q3 Marketing',sub:'Rapat • 10.00 WIB',cat:'Rapat',viewers:'312',img:'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80',host:'Bagas'},
 {id:'belajar-uiux',title:'Belajar UI/UX Dasar',sub:'Pembelajaran • Live',cat:'Pembelajaran',viewers:'856',img:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=80',host:'Bu. Maya'},
-{id:'kopdar-komunitas',title:'Kopdar Komunitas Kreatif',sub:'Sosial • Live',cat:'Sosial',viewers:'428',img:'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900&q=80',host:'Nadia'}];
+{id:'kopdar-komunitas',title:'Kopdar Komunitas Kreatif',sub:'Sosial • Live',cat:'Sosial',viewers:'428',img:'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900&q=80',host:'Nadia'},
+{id:'mabar-gamers',title:'Mabar Gamers Indonesia',sub:'Gamers • Live',cat:'Gamers',viewers:'0',img:'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900&q=80',host:'Kopdar Gamers'},
+{id:'nyanyi-bareng',title:'Nyanyi Bareng Lagu Indonesia',sub:'Nyanyi • Live',cat:'Nyanyi',viewers:'0',img:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=900&q=80',host:'Kopdar Nyanyi'},
+{id:'musik-akustik',title:'Musik Akustik Santai',sub:'Musik • Live',cat:'Musik',viewers:'0',img:'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=900&q=80',host:'Kopdar Musik'},
+{id:'olahraga-pagi',title:'Olahraga dan Sehat Bareng',sub:'Olahraga • Live',cat:'Olahraga',viewers:'0',img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&q=80',host:'Kopdar Sehat'},
+{id:'masak-rumahan',title:'Masak Rumahan Bareng',sub:'Masak • Live',cat:'Masak',viewers:'0',img:'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=900&q=80',host:'Dapur Kopdar'},
+{id:'bahasa-inggris',title:'Belajar Bahasa Inggris Santai',sub:'Belajar Bahasa • Live',cat:'Belajar Bahasa',viewers:'0',img:'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80',host:'Kopdar Bahasa'},
+{id:'bisnis-umkm',title:'Ngobrol Bisnis dan UMKM',sub:'Bisnis • Live',cat:'Bisnis',viewers:'0',img:'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=900&q=80',host:'Kopdar Bisnis'},
+{id:'komedi-santai',title:'Komedi dan Cerita Lucu',sub:'Komedi • Live',cat:'Komedi',viewers:'0',img:'https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=900&q=80',host:'Kopdar Komedi'}];
 const SCHED=[
 {ic:'cap',t:'Figma Prototype Lanjutan',p:'Besok • 19.00 – 20.30 WIB',room:2},
 {ic:'grid',t:'Diskusi Portofolio',p:'Jumat • 15.00 WIB',room:2},
@@ -576,15 +651,15 @@ function showScr(id){document.querySelectorAll('.screen').forEach(s=>s.classList
 $('mainNav').style.display=(id==='liveScr'||id==='classScr')?'none':'flex';
 document.querySelectorAll('nav button[data-scr]').forEach(b=>b.classList.toggle('on',b.dataset.scr===id));window.scrollTo(0,0)}
 function setFilter(f){filter=f;renderChips();renderRooms()}
-function renderChips(){$('chips').innerHTML=['Semua','Sosial','Rapat','Pembelajaran'].map(c=>
-`<button class="chip ${filter===c?'on':''}" onclick="setFilter('${c}')">${ic(c==='Semua'?'grid':c==='Sosial'?'users':c==='Rapat'?'briefcase':'cap')} ${c}</button>`).join('')}
+function renderChips(){$('chips').innerHTML=CATS.map(c=>
+`<button class="chip ${filter===c?'on':''}" onclick="setFilter('${c}')">${ic(catIcon(c))} ${c}</button>`).join('')}
 function roomCard(r,small){return `<div class="roomCard ${small?'small':''}" onclick="joinRoomById('${r.id}')">
-<img class="bg" src="${r.img}" alt="" loading="lazy" onerror="this.remove()"><span class="liveBadge">● LIVE</span><span class="viewers">${ic('eye')} ${roomCounts[r.id]||0} peserta</span>
-<div class="roomMeta"><h3>${r.title}</h3><p>${r.sub}</p></div><span class="freeTag">GRATIS</span></div>`}
+<img class="bg" src="${esc(r.img||'')}" alt="" loading="lazy" onerror="this.remove()"><span class="liveBadge">● LIVE</span>${r.locked?`<span class="lockBadge">${ic('lock')} Terkunci</span>`:''}<span class="viewers">${ic('eye')} ${roomCounts[r.id]||0} peserta</span>
+<div class="roomMeta"><span class="catTag">${ic(catIcon(r.cat))} ${esc(r.cat||'Sosial')}</span><h3>${esc(r.title)}</h3><p>${esc(r.sub)}${r.host?' • Host: '+esc(r.host):''}</p></div><span class="freeTag">GRATIS</span></div>`}
 function renderRooms(){if(!$('searchInp'))return;const q=($('searchInp').value||'').toLowerCase();
-const list=ROOMS.filter(r=>(filter==='Semua'||r.cat===filter)&&(r.title+r.sub).toLowerCase().includes(q));
+const list=ROOMS.filter(r=>(filter==='Semua'||r.cat===filter)&&((r.title||'')+(r.sub||'')+(r.cat||'')+(r.host||'')).toLowerCase().includes(q));
 $('roomList').innerHTML=list.length?roomCard(list[0])+'<div class="grid2">'+list.slice(1).map(r=>roomCard(r,true)).join('')+'</div>'
-:'<div class="empty">Tidak ada room untuk pencarian ini.</div>'}
+:'<div class="empty">Belum ada room kategori ini. Ketuk + lalu Buat Room Live, gratis.</div>'}
 function renderSched(el){$(el).innerHTML=SCHED.map(s=>`<div class="sched" onclick="joinRoom(ROOMS[${s.room}])">
 <div class="ic">${ic(s.ic)}</div><div style="flex:1"><h4>${s.t}</h4><p>${s.p}</p></div><span style="color:#bbb">›</span></div>`).join('')}
 function esc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -602,20 +677,43 @@ $('classRow').innerHTML=cls.length?cls.slice(0,30).map(p=>`<div class="person" o
 +(cls.length>30?`<div class="person"><div class="moreBubble">+${cls.length-30}</div><p>lainnya</p></div>`:'')
 :'<div class="empty">Belum ada peserta kelas. Ketuk video untuk masuk live.</div>'}
 const API_BASE='https://kopdar.temandekat62.workers.dev';
-async function api(path,body){try{const r=await fetch(API_BASE+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});return await r.json()}catch(e){return null}}
-async function heartbeat(){await api('/api/presence',{id:ME_ID,name:me.name,picture:me.picture||'',room:curRoom?curRoom.id:null,hand,cam:!!camStream&&camOn,mic:micOn});
-const st=await api('/api/state?room='+(curRoom?curRoom.id:'')+'&since='+Math.min(lastChat,lastSignal||lastChat)+'&me='+ME_ID);
+async function api(path,body){try{const r=await fetch(API_BASE+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});const d=await r.json().catch(()=>null);if(d&&typeof d==='object')d._status=r.status;return d}catch(e){return null}}
+const joinTokens=safeParse(localStorage.getItem('kopdar_join_tokens'),{});
+const ownerRooms=safeParse(localStorage.getItem('kopdar_owner_rooms'),{});
+function saveJoinToken(id,t){if(t){joinTokens[id]=t;localStorage.setItem('kopdar_join_tokens',JSON.stringify(joinTokens))}}
+function saveOwnerRoom(id,data){ownerRooms[id]={...(ownerRooms[id]||{}),...data};localStorage.setItem('kopdar_owner_rooms',JSON.stringify(ownerRooms))}
+const roomToken=id=>joinTokens[id]||'';
+function updateHostButtons(){const own=!!(curRoom&&ownerRooms[curRoom.id]&&ownerRooms[curRoom.id].ownerToken);
+const a=$('manageRoomBtn');if(a)a.style.display=own?'':'none';const b=$('classManageBtn');if(b)b.style.display=own?'':'none'}
+async function heartbeat(){const pr=await api('/api/presence',{id:ME_ID,name:me.name,picture:me.picture||'',room:curRoom?curRoom.id:null,hand,cam:!!camStream&&camOn,mic:micOn,joinToken:curRoom?roomToken(curRoom.id):''});
+if(curRoom&&pr&&(pr.locked||pr.closed)){toast(pr.error||'Room terkunci');const r=curRoom;curRoom=null;closePeers();if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}showScr('homeScr');return}
+const st=await api('/api/state?room='+(curRoom?curRoom.id:'')+'&since='+Math.min(lastChat,lastSignal||lastChat)+'&me='+ME_ID+'&joinToken='+(curRoom?encodeURIComponent(roomToken(curRoom.id)):''));
 if(!st)return;onlineCache=st.online||[];participantsCache=st.participants||[];hostId=st.hostId||null;roomCounts=st.roomCounts||{};
-if(st.rooms){serverRooms=st.rooms;for(const r of serverRooms)if(!ROOMS.some(x=>x.id===r.id))ROOMS.unshift({...r,viewers:'0'})}renderOnline();renderRooms();if($('jelajahScr').classList.contains('on'))renderJelajah();if($('partWrap').classList.contains('on'))renderParticipantList();
+if(st.rooms){serverRooms=st.rooms;const sids=new Set(serverRooms.map(r=>r.id));
+for(let i=ROOMS.length-1;i>=0;i--)if(ROOMS[i]._server&&!sids.has(ROOMS[i].id))ROOMS.splice(i,1);
+for(const r of serverRooms){const ex=ROOMS.find(x=>x.id===r.id);if(ex)Object.assign(ex,r,{_server:true});else ROOMS.unshift({...r,viewers:'0',_server:true})}
+if(curRoom){const fresh=ROOMS.find(x=>x.id===curRoom.id);if(fresh)Object.assign(curRoom,fresh);updateHostButtons()}}renderOnline();renderRooms();if($('jelajahScr').classList.contains('on'))renderJelajah();if($('partWrap').classList.contains('on'))renderParticipantList();
 if(curRoom){const inRoom=participantsCache.length?participantsCache:onlineCache.filter(p=>p.room===curRoom.id);
 const pcnt=st.participantCount||inRoom.length;$('liveViewers').innerHTML=ic('eye')+' '+pcnt;$('partCount').textContent='Peserta ('+pcnt+')';connectPeers(inRoom);
 renderTiles(inRoom);renderClass(inRoom);
 (st.chats||[]).filter(c=>c.ts>lastChat).forEach(c=>{lastChat=Math.max(lastChat,c.ts);addChat(c.name,c.text);const b=$('classChatBox');if(b){b.innerHTML+=`<p><b>${esc(c.name)}:</b> ${esc(c.text)}</p>`;b.scrollTop=b.scrollHeight}});(st.signals||[]).filter(x=>x.ts>lastSignal).forEach(x=>{lastSignal=Math.max(lastSignal,x.ts);handleSignal(x)})}}
 function joinRoomById(id){joinRoom(ROOMS.find(r=>r.id===id)||ROOMS[0])}
-function joinRoom(r){curRoom=r;lastChat=0;tilePage=0;tileSig='';camOn=true;micOn=true;participantsCache=[{id:ME_ID,name:me.name,picture:me.picture||'',room:r.id,hand:false,cam:false,mic:true,joinedAt:Date.now()}];$('liveTitle').textContent=r.title;$('liveSub').textContent=r.sub;
-$('chatBox').innerHTML='<p style="color:#999">Kamu masuk ruangan '+r.title+' — sapa peserta lain</p>';
+async function ensureRoomAccess(r){
+ if(!r.locked)return true;
+ if(roomToken(r.id))return true;
+ const own=ownerRooms[r.id];
+ if(own&&own.ownerToken){const d=await api('/api/rooms/'+r.id+'/join',{userId:ME_ID,ownerToken:own.ownerToken});
+  if(d&&d.ok){saveJoinToken(r.id,d.joinToken);return true}}
+ const code=prompt('Room ini terkunci. Masukkan kode undangan dari host:');
+ if(!code)return false;
+ const d=await api('/api/rooms/'+r.id+'/join',{userId:ME_ID,code});
+ if(!d||!d.ok){toast((d&&d.error)||'Kode undangan salah');return false}
+ saveJoinToken(r.id,d.joinToken);toast('Kode benar, masuk live');return true}
+async function joinRoom(r){if(!await ensureRoomAccess(r))return;curRoom=r;updateHostButtons();lastChat=0;tilePage=0;tileSig='';camOn=true;micOn=true;participantsCache=[{id:ME_ID,name:me.name,picture:me.picture||'',room:r.id,hand:false,cam:false,mic:true,joinedAt:Date.now()}];$('liveTitle').textContent=r.title;$('liveSub').textContent=r.sub;
+$('chatBox').innerHTML='<p style="color:#999">Kamu masuk ruangan '+esc(r.title)+' — sapa peserta lain</p>';
 $('classChatBox').innerHTML='<p style="color:#999">Kamu masuk kelas '+esc(r.title)+' — sapa pengajar dan peserta</p>';showScr(r.cat==='Pembelajaran'?'classScr':'liveScr');renderTiles(participantsCache);renderClass(participantsCache);$('partCount').textContent='Peserta (1)';lastSignal=Date.now()-5000;heartbeat();toast('Masuk live: '+r.title);ensureStream().then(()=>{tileSig='';renderTiles(participantsCache);renderClass(participantsCache);heartbeat()}).catch(()=>toast('Kamera/mic belum diizinkan — izinkan supaya bisa live'))}
-function leaveRoom(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
+function leaveRoom(){const r=curRoom;if(r)api('/api/presence',{id:ME_ID,room:r.id,leave:true});
+if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
 closePeers();curRoom=null;hand=false;camOn=true;$('camBtn').classList.remove('on');$('handBtn').classList.remove('on');heartbeat();showScr('homeScr')}
 function tilePageMove(d){tilePage=Math.max(0,tilePage+d);tileSig='';renderTiles(participantsCache.length?participantsCache:onlineCache.filter(p=>curRoom&&p.room===curRoom.id))}
 function openParticipants(){renderParticipantList();$('partWrap').classList.add('on')}
@@ -664,7 +762,7 @@ function attachVideo(v,stream){if(v.srcObject!==stream){v.srcObject=stream;v.cla
   else if(tries>20)clearInterval(v._chk)},400)}
 function addChat(name,text){const b=$('chatBox');b.innerHTML+=`<p><b>${name}:</b> ${text.replace(/</g,'&lt;')}</p>`;b.scrollTop=b.scrollHeight}
 async function sendChat(){const inp=$('chatInp'),text=inp.value.trim();if(!text||!curRoom)return;inp.value='';
-addChat(me.name,text);await api('/api/chat',{room:curRoom.id,name:me.name,text})}
+addChat(me.name,text);await api('/api/chat',{room:curRoom.id,id:ME_ID,name:me.name,text,joinToken:roomToken(curRoom.id)})}
 async function toggleMic(){micOn=!micOn;if(micOn&&curRoom&&!camStream){try{await ensureStream()}catch(e){toast('Izin mic/kamera ditolak')}}if(camStream)camStream.getAudioTracks().forEach(t=>t.enabled=micOn);$('micBtn').className='ctl '+(micOn?'on':'off');tileSig='';toast(micOn?'Mic menyala':'Mic mati');heartbeat()}
 async function toggleCam(){
  if(camStream&&camOn){camOn=false;camStream.getVideoTracks().forEach(t=>t.enabled=false);
@@ -681,9 +779,17 @@ function toggleHand(){hand=!hand;$('handBtn').classList.toggle('on',hand);toast(
 function classTab(note){$('tabNote').classList.toggle('on',note);$('tabMat').classList.toggle('on',!note);
 $('notePane').style.display=note?'block':'none';$('matPane').style.display=note?'none':'block'}
 function addNote(){const t=prompt('Tulis catatan kelas:');if(!t)return;const li=document.createElement('li');li.textContent=t;$('noteList').appendChild(li);toast('Catatan tersimpan')}
-function startClassNow(){const t=prompt('Nama kelas live sekarang:','Kelas Live '+me.name);if(!t)return;
-const r={id:'kelas-'+Date.now().toString(36),title:t,sub:'Pembelajaran • Live sekarang • Pengajar: '+me.name,cat:'Pembelajaran',viewers:'1',img:ROOMS[2].img,host:me.name};
-ROOMS.unshift(r);api('/api/rooms',r);renderRooms();joinRoom(r);toast('Kelas live dimulai. Peserta bisa bergabung dari Beranda.')}
+async function createServerRoom(payload){
+ const d=await api('/api/rooms',{...payload,host:me.name,userId:ME_ID});
+ if(!d||!d.ok){toast((d&&d.error)||'Room gagal dibuat, cek koneksi');return null}
+ const r={...d.room,viewers:'1',_server:true};
+ saveOwnerRoom(r.id,{ownerToken:d.ownerToken,inviteCode:d.inviteCode||''});
+ saveJoinToken(r.id,d.joinToken);
+ const ex=ROOMS.find(x=>x.id===r.id);if(ex)Object.assign(ex,r);else ROOMS.unshift(r);
+ renderRooms();return {...r,inviteCode:d.inviteCode}}
+async function startClassNow(){const t=prompt('Nama kelas live sekarang:','Kelas Live '+me.name);if(!t)return;
+const r=await createServerRoom({title:t,sub:'Pembelajaran • Live sekarang • Pengajar: '+me.name,cat:'Pembelajaran',img:ROOMS[2].img,locked:false});
+if(!r)return;joinRoom(r);toast('Kelas live dimulai. Peserta bisa bergabung dari Beranda.')}
 function renderClass(inRoom){if(!curRoom||curRoom.cat!=='Pembelajaran')return;
 $('classTitle').textContent=curRoom.title;$('classSub').textContent=curRoom.sub;
 const host=inRoom.find(p=>p.id===hostId)||inRoom[0];
@@ -699,17 +805,64 @@ $('classParts').textContent='Peserta ('+inRoom.length+')';
 $('classViewers').innerHTML=ic('eye')+' '+inRoom.length}
 async function sendClassChat(){const inp=$('classChatInp'),text=inp.value.trim();if(!text||!curRoom)return;inp.value='';
 const b=$('classChatBox');b.innerHTML+=`<p><b>${esc(me.name)}:</b> ${esc(text)}</p>`;b.scrollTop=b.scrollHeight;
-await api('/api/chat',{room:curRoom.id,name:me.name,text})}
-function createRoomPrompt(){const t=prompt('Nama room baru (gratis):','Kopdar Bareng Teman');if(!t)return;
-const r={id:'room-'+Date.now(),title:t,sub:'Sosial • Live',cat:'Sosial',viewers:'1',img:ROOMS[3].img,host:me.name};
-ROOMS.unshift(r);api('/api/rooms',r);renderRooms();joinRoom(r)}
+await api('/api/chat',{room:curRoom.id,id:ME_ID,name:me.name,text,joinToken:roomToken(curRoom.id)})}
+function createRoomPrompt(){const sel=$('roomCat');
+sel.innerHTML=CATS.slice(1).map(c=>`<option value="${c}">${c}</option>`).join('');
+if(filter!=='Semua')sel.value=filter;
+$('roomWrap').classList.add('on')}
+function closeRoomSheet(){$('roomWrap').classList.remove('on')}
+const CAT_IMG={'Gamers':'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900&q=80','Nyanyi':'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=900&q=80','Musik':'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=900&q=80','Olahraga':'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&q=80','Masak':'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=900&q=80','Belajar Bahasa':'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80','Bisnis':'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=900&q=80','Komedi':'https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=900&q=80','Pembelajaran':'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=80','Rapat':'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80'};
+async function submitCreateRoom(){const title=$('roomTitle').value.trim();if(!title)return toast('Isi judul room dulu');
+const cat=$('roomCat').value,locked=$('roomLocked').checked,code=$('roomCode').value.trim();
+$('roomCreateBtn').disabled=true;
+const r=await createServerRoom({title,cat,locked,code,img:CAT_IMG[cat]||ROOMS[3].img});
+$('roomCreateBtn').disabled=false;if(!r)return;closeRoomSheet();
+if(locked)alert('Room terkunci dibuat. Kode undangan untuk dibagikan ke orang yang kamu undang:\n\n'+r.inviteCode+'\n\nTanpa kode ini orang tidak bisa masuk.');
+joinRoom(r);toast(locked?'Room terkunci dimulai':'Room publik dimulai')}
+function openRoomManage(){if(!curRoom)return;const own=ownerRooms[curRoom.id];
+if(!own||!own.ownerToken)return toast('Hanya host pembuat room yang bisa mengelola room ini');
+const code=own.inviteCode||'';
+openInfo('Kelola Room',curRoom.title+' • '+curRoom.cat+(curRoom.locked?' • Terkunci':' • Publik'),
+`${curRoom.locked?`<p style="font-size:13.5px;color:#555;margin:0">Kode undangan untuk orang yang kamu undang:</p><div class="codeShow">${esc(code||'—')}</div>
+<button class="menuChoice" onclick="shareInviteCode()">Bagikan Kode Undangan<small>Kirim kode ke teman yang kamu undang</small></button>
+<button class="menuChoice" onclick="manageRoom('setCode')">Ganti Kode Undangan<small>Kode lama langsung tidak berlaku</small></button>
+<button class="menuChoice" onclick="manageRoom('unlock')">Buka Kunci Room<small>Semua orang bisa masuk tanpa kode</small></button>`
+:`<button class="menuChoice" onclick="manageRoom('lock')">Kunci Room<small>Hanya yang punya kode undangan yang bisa masuk</small></button>`}
+<button class="menuChoice" onclick="manageRoom('close')">Tutup Room<small>Room hilang dari daftar dan peserta dikeluarkan</small></button>`)}
+async function shareInviteCode(){const own=curRoom&&ownerRooms[curRoom.id];const code=own&&own.inviteCode;if(!code)return;
+const text='Masuk room live Kopdar.id "'+curRoom.title+'" pakai kode undangan: '+code+'\nhttps://heri502.github.io/kopdar/';
+try{if(navigator.share){await navigator.share({title:'Undangan Kopdar.id',text});return}}catch(e){}
+try{await navigator.clipboard.writeText(text);toast('Kode undangan disalin')}catch(e){prompt('Salin kode undangan ini:',code)}}
+async function manageRoom(action){if(!curRoom)return;const own=ownerRooms[curRoom.id];if(!own)return;
+let code='';
+if(action==='lock'||action==='setCode'){code=prompt('Kode undangan baru (kosongkan untuk dibuatkan otomatis):','')||''}
+if(action==='close'&&!confirm('Tutup room ini? Peserta akan dikeluarkan.'))return;
+const d=await api('/api/rooms/'+curRoom.id+'/manage',{ownerToken:own.ownerToken,action,code,userId:ME_ID});
+if(!d||!d.ok)return toast((d&&d.error)||'Gagal mengelola room');
+Object.assign(curRoom,d.room);const ex=ROOMS.find(x=>x.id===curRoom.id);if(ex)Object.assign(ex,d.room);
+if(d.inviteCode)saveOwnerRoom(curRoom.id,{inviteCode:d.inviteCode});
+if(action==='unlock')saveOwnerRoom(curRoom.id,{inviteCode:''});
+saveJoinToken(curRoom.id,d.joinToken);closeInfo();renderRooms();updateHostButtons();
+if(action==='close'){toast('Room ditutup');leaveRoom();return}
+if(d.inviteCode)alert('Kode undangan room:\n\n'+d.inviteCode+'\n\nBagikan hanya ke orang yang kamu undang.');
+toast(action==='unlock'?'Room dibuka, semua orang bisa masuk':'Room terkunci dengan kode undangan');heartbeat()}
 /* auth: Google asli, email/OTP simulasi ditunda */
 function openAuth(){$('authWrap').classList.add('on');initGoogle()}
 function closeAuth(){$('authWrap').classList.remove('on')}
 function showForgot(){$('authMain').style.display='none';$('authForgot').style.display='block';$('authTitle').textContent='Lupa Kata Sandi'}
 function backAuth(){$('authMain').style.display='block';$('authForgot').style.display='none';$('authTitle').textContent='Masuk Kopdar.id'}
-function saveMe(name,email,picture){me={name,email,picture:picture||me.picture||''};localStorage.setItem('kopdar_me',JSON.stringify(me));
-$('greetName').textContent=name+'';const av=me.picture||'https://randomuser.me/api/portraits/men/32.jpg';$('meAvatar').src=av;const pa=$('profilAvatar');if(pa)pa.src=av;$('profilName').textContent=name;$('profilEmail').textContent=email||'Masuk sebagai tamu';heartbeat();syncProfilePhoto()}
+function applyMe(){const name=me.name||'Teman Kopdar',email=me.email||'';
+$('greetName').textContent=name;const av=me.picture||'https://randomuser.me/api/portraits/men/32.jpg';
+$('meAvatar').src=av;const pa=$('profilAvatar');if(pa)pa.src=av;
+$('profilName').textContent=name;$('profilEmail').textContent=email||'Belum masuk akun'}
+function saveMe(name,email,picture){me={name,email,picture:picture||me.picture||''};
+if(email)saveSession(me,null,savedSession&&savedSession.provider);
+else try{localStorage.setItem('kopdar_me',JSON.stringify(me))}catch(e){}
+applyMe();heartbeat();syncProfilePhoto()}
+function clearSession(){savedSession=null;
+try{localStorage.removeItem('kopdar_session');localStorage.removeItem('kopdar_token');
+localStorage.setItem('kopdar_me',JSON.stringify({name:'Teman Kopdar',email:'',picture:''}))}catch(e){}
+idbSession('del');me={name:'Teman Kopdar',email:'',picture:''};applyMe()}
 let syncPhotoKey='';
 async function syncProfilePhoto(){const key=(me.email||me.name||'');if(!key||key===syncPhotoKey)return;syncPhotoKey=key;
  try{const d=await api('/api/profile?email='+encodeURIComponent(me.email||'')+'&name='+encodeURIComponent(me.name||''));
@@ -728,26 +881,34 @@ async function uploadProfilePhoto(inp){const f=inp.files&&inp.files[0];inp.value
   syncPhotoKey=(me.email||me.name||'');saveMe(me.name,me.email,d.picture);loadPosts(true);
   toast('Foto profil tersimpan, terlihat semua orang');
  }catch(e){toast('Gagal ganti foto: '+e.message)}}
-function emailAuth(){const email=$('authEmail').value.trim(),pass=$('authPass').value,name=$('authName').value.trim();
+async function passHash(email,pass){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kopdar:'+email.toLowerCase()+':'+pass));
+return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function emailAuth(){const email=$('authEmail').value.trim().toLowerCase(),pass=$('authPass').value,name=$('authName').value.trim();
 if(!email.includes('@'))return toast('Isi email yang benar');
 if(pass.length<4)return toast('Kata sandi minimal 4 karakter');
-const users=JSON.parse(localStorage.getItem('kopdar_users')||'{}');
-if(users[email]&&users[email].pass!==pass)return toast('Kata sandi salah — pakai Lupa kata sandi');
-users[email]={pass,name:name||users[email]?.name||email.split('@')[0]};
-localStorage.setItem('kopdar_users',JSON.stringify(users));
-saveMe(users[email].name,email);closeAuth();toast('Berhasil masuk, '+users[email].name)}
+const users=safeParse(localStorage.getItem('kopdar_users'),{});
+const hash=await passHash(email,pass);
+const old=users[email];
+if(old&&old.passHash&&old.passHash!==hash)return toast('Kata sandi salah — pakai Lupa kata sandi');
+if(old&&old.pass&&old.pass!==pass)return toast('Kata sandi salah — pakai Lupa kata sandi');
+users[email]={passHash:hash,name:name||(old&&old.name)||email.split('@')[0]};
+try{localStorage.setItem('kopdar_users',JSON.stringify(users))}catch(e){}
+$('authPass').value='';saveSession({name:users[email].name,email,picture:me.picture||''},'','email');
+saveMe(users[email].name,email);closeAuth();toast('Berhasil masuk, '+users[email].name+'. Login tersimpan otomatis.')}
 let curOtp='';
 function sendOtp(){const email=$('forgotEmail').value.trim();if(!email.includes('@'))return toast('Isi email yang benar');
 curOtp=String(Math.floor(100000+Math.random()*900000));$('otpCode').textContent=curOtp;$('otpArea').style.display='block';
 toast('Kode OTP simulasi tampil di layar')}
-function resetPass(){if($('otpInp').value.trim()!==curOtp)return toast('Kode OTP salah');
-const email=$('forgotEmail').value.trim(),np=$('newPass').value;
+async function resetPass(){if($('otpInp').value.trim()!==curOtp)return toast('Kode OTP salah');
+const email=$('forgotEmail').value.trim().toLowerCase(),np=$('newPass').value;
 if(np.length<4)return toast('Kata sandi baru minimal 4 karakter');
-const users=JSON.parse(localStorage.getItem('kopdar_users')||'{}');
-users[email]={pass:np,name:users[email]?.name||email.split('@')[0]};
-localStorage.setItem('kopdar_users',JSON.stringify(users));
-saveMe(users[email].name,email);closeAuth();backAuth();toast('Kata sandi diganti, berhasil masuk')}
-function logout(){localStorage.removeItem('kopdar_token');me={name:'Teman Kopdar',email:'',picture:''};saveMe(me.name,'');toast('Sudah keluar akun')}
+const users=safeParse(localStorage.getItem('kopdar_users'),{});
+users[email]={passHash:await passHash(email,np),name:(users[email]&&users[email].name)||email.split('@')[0]};
+try{localStorage.setItem('kopdar_users',JSON.stringify(users))}catch(e){}
+$('newPass').value='';saveSession({name:users[email].name,email,picture:me.picture||''},'','email');
+saveMe(users[email].name,email);closeAuth();backAuth();toast('Kata sandi diganti, berhasil masuk. Login tersimpan otomatis.')}
+async function logout(){try{await fetch(API_BASE+'/api/auth/logout',{method:'POST',credentials:'include'})}catch(e){}
+clearSession();heartbeat();toast('Sudah keluar akun')}
 $('videoGrid').innerHTML=VIDEOS.map(v=>`<div class="roomCard small" onclick="joinRoom(ROOMS[0])">
 <img class="bg" src="${v.img}" alt="" loading="lazy" onerror="this.remove()"><span class="liveBadge">${ic('play')} VIDEO</span>
 <div class="roomMeta"><h3>${v.t}</h3></div><span class="freeTag">GRATIS</span></div>`).join('');
@@ -763,7 +924,7 @@ function pcFor(peerId){if(peers[peerId])return peers[peerId];
  const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443'],username:'openrelayproject',credential:'openrelayproject'}]});
  peers[peerId]=pc;
  if(camStream)camStream.getTracks().forEach(t=>pc.addTrack(t,camStream));
- pc.onicecandidate=e=>{if(e.candidate&&curRoom)api('/api/signal',{room:curRoom.id,from:ME_ID,to:peerId,data:{ice:e.candidate}})};
+ pc.onicecandidate=e=>{if(e.candidate&&curRoom)api('/api/signal',{room:curRoom.id,from:ME_ID,to:peerId,data:{ice:e.candidate},joinToken:roomToken(curRoom.id)})};
  pc.ontrack=e=>{const st=e.streams[0];remoteStreams[peerId]=st;tileSig='';
   if(e.track){e.track.onmute=()=>{tileSig='';heartbeat()};e.track.onunmute=()=>{tileSig='';heartbeat()};
    e.track.onended=()=>{delete remoteStreams[peerId];tileSig='';heartbeat()}}
@@ -775,12 +936,12 @@ async function connectPeers(inRoom){if(!curRoom)return;const allowed=new Set(inR
  for(const p of videoPeers){
   if(ME_ID<p.id&&!peers[p.id]){try{await ensureStream()}catch(e){}
    const pc=pcFor(p.id);const offer=await pc.createOffer();await pc.setLocalDescription(offer);
-   api('/api/signal',{room:curRoom.id,from:ME_ID,to:p.id,data:{sdp:pc.localDescription}})}}}
+   api('/api/signal',{room:curRoom.id,from:ME_ID,to:p.id,data:{sdp:pc.localDescription},joinToken:roomToken(curRoom.id)})}}}
 async function handleSignal(s){const pc=pcFor(s.from);const d=s.data||{};
  try{if(d.sdp&&d.sdp.type==='offer'){try{await ensureStream()}catch(e){}
    if(!pc.getSenders().length&&camStream)camStream.getTracks().forEach(t=>pc.addTrack(t,camStream));
    await pc.setRemoteDescription(d.sdp);for(const c of (pendingIce[s.from]||[]))await pc.addIceCandidate(c).catch(()=>{});pendingIce[s.from]=[];const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
-   api('/api/signal',{room:curRoom.id,from:ME_ID,to:s.from,data:{sdp:pc.localDescription}})}
+   api('/api/signal',{room:curRoom.id,from:ME_ID,to:s.from,data:{sdp:pc.localDescription},joinToken:roomToken(curRoom.id)})}
   else if(d.sdp&&d.sdp.type==='answer'){await pc.setRemoteDescription(d.sdp);for(const c of (pendingIce[s.from]||[]))await pc.addIceCandidate(c).catch(()=>{});pendingIce[s.from]=[]}
   else if(d.ice){if(pc.remoteDescription)await pc.addIceCandidate(d.ice);else(pendingIce[s.from]=pendingIce[s.from]||[]).push(d.ice)}}catch(e){}}
 function closePeers(){Object.values(peers).forEach(pc=>{try{pc.close()}catch(e){}});peers={};remoteStreams={};tileSig=''}
@@ -803,7 +964,7 @@ if(authCfg&&authCfg.google&&authCfg.google.configured){
  note.textContent='Masuk Google aktif setelah Client ID resmi Kopdar dipasang.'}}
 (function(){const h=location.hash||'';
  if(h.startsWith('#kopdar_auth=')){try{const d=JSON.parse(atob(h.slice(13).replace(/-/g,'+').replace(/_/g,'/')));
-  if(d&&d.user){localStorage.setItem('kopdar_token',d.token||'');saveMe(d.user.name,d.user.email,d.user.picture);
+  if(d&&d.user){saveSession(d.user,d.token||'','google');saveMe(d.user.name,d.user.email,d.user.picture);
   setTimeout(()=>toast('Selamat datang di Kopdar.id, '+d.user.name),300)}}catch(e){}
   history.replaceState(null,'',location.pathname)}
  if(h.startsWith('#kopdar_auth_error=')){setTimeout(()=>toast(decodeURIComponent(h.slice(19))),300);
@@ -926,15 +1087,14 @@ try{const d=await api('/api/posts?limit=20');const list=(d&&d.posts)||[];
 }catch(e){$('postList').innerHTML='<div class="empty">Postingan gagal dimuat, cek koneksi.</div>'}}
 
 /* menu yang tadinya mati sekarang berfungsi */
-function cycleFilter(){const cats=['Semua','Sosial','Rapat','Pembelajaran'];
- setFilter(cats[(cats.indexOf(filter)+1)%cats.length]);toast('Filter: '+filter)}
+function cycleFilter(){setFilter(CATS[(CATS.indexOf(filter)+1)%CATS.length]);toast('Filter: '+filter)}
 function openInfo(title,sub,html){$('infoTitle').textContent=title;$('infoSub').textContent=sub;
  $('infoList').innerHTML=html;$('infoWrap').classList.add('on')}
 function closeInfo(){$('infoWrap').classList.remove('on')}
 function openNotif(){const rooms=ROOMS.slice(0,6);
  openInfo('Notifikasi','Room live dan kelas yang bisa kamu masuki sekarang — gratis.',
- rooms.map(r=>`<div class="sched" onclick="closeInfo();joinRoomById('${r.id}')"><div class="ic">${ic(r.cat==='Pembelajaran'?'cap':r.cat==='Rapat'?'briefcase':'users')}</div>
- <div style="flex:1;min-width:0"><h4>${esc(r.title)}</h4><p>${esc(r.sub)} • ${roomCounts[r.id]||0} peserta</p></div><span style="color:#bbb">›</span></div>`).join(''))}
+ rooms.map(r=>`<div class="sched" onclick="closeInfo();joinRoomById('${r.id}')"><div class="ic">${ic(catIcon(r.cat))}</div>
+ <div style="flex:1;min-width:0"><h4>${esc(r.title)}${r.locked?' • Terkunci':''}</h4><p>${esc(r.sub)} • ${roomCounts[r.id]||0} peserta</p></div><span style="color:#bbb">›</span></div>`).join(''))}
 
 /* Jelajah: pengguna terdaftar asli dari server */
 let jelajahUsers=[];
@@ -967,8 +1127,10 @@ function openOnlineList(){const real=onlineCache.filter(p=>p.id!==ME_ID);
  ${p.picture?`<img src="${esc(p.picture)}" alt="" onerror="this.outerHTML='<div class=\'initial\'>${initialOf(p.name)}</div>'">`:`<div class="initial">${initialOf(p.name)}</div>`}
  <div><b>${esc(p.name)}</b><p>${p.room?'Sedang live':'Online'} • ketuk untuk bergabung</p></div></div>`).join('')
  :'<div class="empty">Belum ada orang lain online. Ajak teman masuk Kopdar.id.</div>')}
-function openLiveMore(){openInfo('Lainnya','Semua gratis untuk peserta ruangan.',
- `<button class="menuChoice" onclick="closeInfo();shareScreen()">Berbagi Layar<small>Tampilkan layarmu ke peserta ruangan</small></button>
+function openLiveMore(){const own=curRoom&&ownerRooms[curRoom.id]&&ownerRooms[curRoom.id].ownerToken;
+openInfo('Lainnya','Semua gratis untuk peserta ruangan.',
+ `${own?`<button class="menuChoice" onclick="closeInfo();openRoomManage()">Kelola Room<small>Kode undangan, kunci, buka kunci, tutup room</small></button>`:''}
+  <button class="menuChoice" onclick="closeInfo();shareScreen()">Berbagi Layar<small>Tampilkan layarmu ke peserta ruangan</small></button>
   <button class="menuChoice" onclick="closeInfo();openParticipants()">Lihat Semua Peserta<small>Daftar lengkap peserta live</small></button>
   <button class="menuChoice" onclick="closeInfo();addNote()">Tambah Catatan<small>Catatan ruangan / kelas</small></button>`)}
 async function shareScreen(){if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia)
@@ -1001,6 +1163,10 @@ if('serviceWorker' in navigator&&location.protocol==='https:')
  navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 renderChips();loadPosts();setInterval(loadPosts,30000);renderRooms();renderSched('schedList');renderSched('schedList2');renderSched('schedList3');
-saveMe(me.name,me.email);if(me.email)api('/api/users/register',{name:me.name,email:me.email,picture:me.picture||''});renderOnline();heartbeat();setInterval(()=>{if(!document.hidden||curRoom)heartbeat()},4000);
-window.addEventListener('beforeunload',()=>{navigator.sendBeacon&&navigator.sendBeacon(API_BASE+'/api/presence',JSON.stringify({id:ME_ID,leave:true}))});
+applyMe();restoreSession();if(me.email)api('/api/users/register',{name:me.name,email:me.email,picture:me.picture||''});renderOnline();heartbeat();setInterval(()=>{if(!document.hidden||curRoom)heartbeat()},4000);
+window.addEventListener('beforeunload',()=>{if(savedSession&&savedSession.user&&savedSession.user.email)
+try{localStorage.setItem('kopdar_session',JSON.stringify(savedSession))}catch(e){}
+navigator.sendBeacon&&navigator.sendBeacon(API_BASE+'/api/presence',JSON.stringify({id:ME_ID,leave:true}))});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&savedSession&&savedSession.user&&savedSession.user.email)
+try{localStorage.setItem('kopdar_session',JSON.stringify(savedSession))}catch(e){}});
 </script></body></html>
