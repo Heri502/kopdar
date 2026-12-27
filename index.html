@@ -63,6 +63,24 @@ nav button.on{color:var(--or)}
 .pillLive{background:var(--or);font-weight:800;font-size:11px;padding:4px 10px;border-radius:16px}
 .pillView{background:rgba(255,255,255,.12);font-size:11.5px;padding:4px 9px;border-radius:16px}
 .tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;padding:0 12px}
+.tiles.cols1{grid-template-columns:1fr}.tiles.cols2{grid-template-columns:1fr 1fr}.tiles.cols3{grid-template-columns:1fr 1fr 1fr}.tiles.cols4{grid-template-columns:1fr 1fr 1fr 1fr}
+.tiles.cols1 .tile{aspect-ratio:4/3}.tiles.cols2 .tile{aspect-ratio:3/3.4}.tiles.cols4 .tile{aspect-ratio:3/3.6}
+.tile .initial{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(145deg,#3a3a42,#19191e);color:#ffb27a;font-size:30px;font-weight:900}
+.partBar{display:flex;justify-content:space-between;align-items:center;margin:10px 12px 0;background:rgba(255,255,255,.08);border-radius:14px;padding:10px 13px;font-size:13px}
+.partBar button{background:var(--or);border:none;color:#fff;border-radius:18px;padding:7px 13px;font-weight:800;cursor:pointer}
+.pager{display:none;justify-content:center;align-items:center;gap:14px;margin-top:10px;font-size:13px;color:#ccc}
+.pager.on{display:flex}.pager button{width:38px;height:38px;border-radius:50%;border:none;background:#26262b;color:#fff;font-size:19px;cursor:pointer}
+.pager button:disabled{opacity:.35}
+.partRow{display:flex;align-items:center;gap:11px;padding:10px 2px;border-bottom:1px solid #f1f1f1}
+.partRow img,.partRow .initial{width:44px;height:44px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#fff1e6;color:var(--or);font-weight:900}
+.partRow b{font-size:14.5px}.partRow p{margin:1px 0 0;color:var(--mut);font-size:12px}
+.hostPill{background:#fff1e6;color:var(--or);font-size:11px;font-weight:900;padding:3px 9px;border-radius:12px;margin-left:auto}
+.comments{border-top:1px solid var(--line);margin-top:11px;padding-top:10px}
+.comments h4{margin:0 0 8px;font-size:13.5px}.comment{display:flex;gap:9px;margin:9px 0}.comment img,.comment .initial{width:34px;height:34px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#fff1e6;color:var(--or);font-weight:900;flex:0 0 auto}
+.comment p{margin:1px 0;font-size:13.5px;line-height:1.45}.comment small{color:var(--mut)}
+.commentRow{display:flex;gap:8px;margin-top:10px}.commentRow input{flex:1;border:1.5px solid #e7e7e7;border-radius:22px;padding:11px 14px;outline:none;font-size:14px;min-width:0}
+.commentRow button{background:var(--or);border:none;color:#fff;border-radius:22px;padding:0 16px;font-weight:800;cursor:pointer}
+.meshNote{margin:9px 12px 0;color:#bbb;font-size:12px;text-align:center;display:none}
 .tile{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4.1;background:#222}
 .tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block}
 .tile .nm{position:absolute;left:8px;bottom:7px;font-size:11px;font-weight:600;text-shadow:0 1px 6px #000;display:flex;gap:4px;align-items:center}
@@ -82,7 +100,7 @@ nav button.on{color:var(--or)}
 .leaveBtn{display:block;margin:13px auto 26px;background:#f43f1e;color:#fff;border:none;font-size:16px;font-weight:700;padding:15px 58px;border-radius:32px;cursor:pointer}
 /* class */
 .stage{position:relative;border-radius:18px;overflow:hidden}
-.stage img{width:100%;height:230px;object-fit:cover;display:block}
+.stage img,.stage video{width:100%;height:230px;object-fit:cover;display:block;background:#111}
 .stage .hostTag{position:absolute;top:12px;right:12px;background:var(--or);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:14px}
 .stage .hostName{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;padding:6px 12px;border-radius:18px;font-size:13px;backdrop-filter:blur(4px)}
 .tabs{display:flex;border-bottom:1px solid var(--line);margin-top:8px}
@@ -132,6 +150,7 @@ nav button.on{color:var(--or)}
 <div class="search"><input id="searchInp" placeholder="Cari room, kelas, atau orang..." oninput="renderRooms()">
 <button class="filterBtn" onclick="toast('Filter: Semua kategori')" aria-label="Filter"><span class="icSvg" data-ic="sliders"></span></button></div>
 <div class="chips" id="chips"></div>
+<button class="primary" style="margin-top:12px" onclick="startClassNow()">Mulai Kelas Live Sekarang — Tanpa Jadwal</button>
 <div class="secHead"><h2>Sedang Online</h2><a onclick="toast('Semua orang online tampil di sini')">Lihat Semua</a></div>
 <div class="onlineRow" id="onlineRow"><div class="empty">Memuat orang online…</div></div>
 <div class="secHead"><h2>Live Rooms Populer</h2><a onclick="setFilter('Semua')">Lihat Semua ›</a></div>
@@ -148,7 +167,8 @@ nav button.on{color:var(--or)}
 <!-- JADWAL -->
 <section class="screen" id="jadwalScr"><header><div class="logo"><div class="logoMark">K<span>›</span></div>Jadwal</div></header>
 <main><p class="sub">Rapat dan kelas pembelajaran berikutnya — gratis.</p><div id="schedList2"></div>
-<button class="primary" onclick="createRoomPrompt()">+ Buat Jadwal / Room Baru</button>
+<button class="primary" onclick="startClassNow()">Mulai Kelas Live Sekarang — Tanpa Jadwal</button>
+<button class="addNote" onclick="createRoomPrompt()">+ Buat Jadwal / Room Baru</button>
 <button class="addNote" onclick="openPost()">+ Buat Postingan Publik</button></main></section>
 
 <!-- PROFIL -->
@@ -166,7 +186,10 @@ nav button.on{color:var(--or)}
 <div class="liveHead"><button class="backBtn" onclick="leaveRoom()">‹</button>
 <div style="flex:1"><h2 id="liveTitle">Ngobrol Santai</h2><p id="liveSub">Cafe Kopi Senja</p></div>
 <span class="pillLive">● LIVE</span><span class="pillView" id="liveViewers"><span class="icSvg" data-ic="eye"></span> 0</span></div>
+<div class="partBar"><span id="partCount">Peserta (0)</span><button onclick="openParticipants()">Lihat Semua Peserta</button></div>
 <div class="tiles" id="tiles"></div>
+<div class="pager" id="tilePager"><button id="pagePrev" onclick="tilePageMove(-1)" aria-label="Peserta sebelumnya">‹</button><span id="pageInfo">1 / 1</span><button id="pageNext" onclick="tilePageMove(1)" aria-label="Peserta berikutnya">›</button></div>
+<p class="meshNote" id="meshNote">Video tampil untuk 12 peserta pertama. Semua peserta tetap tercatat, bisa chat dan angkat tangan.</p>
 <div class="chatBox" id="chatBox"><p style="color:#999">Chat ruangan — sapa peserta lain</p></div>
 <div class="chatRow"><input id="chatInp" placeholder="Tulis pesan..." onkeydown="if(event.key==='Enter')sendChat()">
 <button onclick="sendChat()">Kirim</button></div>
@@ -183,13 +206,19 @@ nav button.on{color:var(--or)}
 <!-- KELAS -->
 <section class="screen" id="classScr">
 <div class="liveHead" style="color:var(--ink)"><button class="backBtn" style="background:#f0eeea;color:#111" onclick="leaveRoom()">‹</button>
-<div style="flex:1"><h2>Kelas Live</h2><p>Desain UI/UX untuk Pemula</p></div>
+<div style="flex:1"><h2 id="classTitle">Kelas Live</h2><p id="classSub">Desain UI/UX untuk Pemula</p></div>
 <span class="pillLive">● LIVE</span><span class="pillView" style="background:#f0eeea;color:#333" id="classViewers"><span class="icSvg" data-ic="eye"></span> 248</span></div>
 <main style="padding-bottom:20px">
-<div class="stage"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="Pengajar">
-<span class="hostTag"><span class="icSvg" data-ic="crown"></span> Host</span><span class="hostName"><span class="icSvg" data-ic="mic"></span> Bu. Maya — Pengajar</span></div>
-<div class="secHead"><h2 id="classParts">Peserta (248)</h2><a onclick="joinRoom(ROOMS[2])">Lihat Semua ›</a></div>
+<div class="stage"><video id="classStageVideo" autoplay playsinline style="display:none"></video><img id="classStageImg" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="Pengajar">
+<span class="hostTag"><span class="icSvg" data-ic="crown"></span> Host</span><span class="hostName" id="classHostName"><span class="icSvg" data-ic="mic"></span> Pengajar</span></div>
+<div class="secHead"><h2 id="classParts">Peserta (0)</h2><a onclick="openParticipants()">Lihat Semua ›</a></div>
 <div class="onlineRow" id="classRow"></div>
+<div class="secHead"><h2>Murid Live</h2><a onclick="openParticipants()">Lihat Semua ›</a></div>
+<p class="sub" style="margin-bottom:10px">Murid tampil live dengan kamera dan mic, bisa dimatikan sendiri.</p>
+<div class="tiles" id="classTiles" style="padding:0"></div>
+<div class="pager" id="classTilePager"><button id="classPagePrev" onclick="tilePageMove(-1)" aria-label="Murid sebelumnya">‹</button><span id="classPageInfo">1 / 1</span><button id="classPageNext" onclick="tilePageMove(1)" aria-label="Murid berikutnya">›</button></div>
+<div class="chatBox" id="classChatBox" style="background:#fff;border:1px solid var(--line);margin:13px 0 0;color:var(--ink)"><p style="color:#999">Chat kelas — sapa pengajar dan peserta</p></div>
+<div class="chatRow" style="margin:10px 0 0"><input id="classChatInp" placeholder="Tulis pesan kelas..." style="background:#fff;border:1.5px solid #e7e7e7;color:var(--ink)" onkeydown="if(event.key==='Enter')sendClassChat()"><button onclick="sendClassChat()">Kirim</button></div>
 <div class="tabs"><button class="on" id="tabNote" onclick="classTab(true)">Catatan</button>
 <button id="tabMat" onclick="classTab(false)">Materi</button></div>
 <div id="notePane"><div class="noteCard"><b>Catatan Kelas</b><ul id="noteList">
@@ -200,10 +229,11 @@ nav button.on{color:var(--or)}
 <div class="secHead"><h2>Jadwal Berikutnya</h2><a onclick="showScr('jadwalScr')">Lihat Semua ›</a></div>
 <div id="schedList3"></div>
 <div class="classBar">
-<button class="iconBtn" onclick="toggleMic();toast('Mic diubah')"><span class="icSvg" data-ic="mic"></span></button>
-<button class="iconBtn" onclick="joinRoom(ROOMS[2])"><span class="icSvg" data-ic="video"></span></button>
-<button class="iconBtn" onclick="toggleHand()"><span class="icSvg" data-ic="hand"></span></button>
-<button class="iconBtn" onclick="joinRoom(ROOMS[2])"><span class="icSvg" data-ic="chat"></span></button>
+<button class="iconBtn" id="classMicBtn" onclick="toggleMic()" aria-label="Mic"><span class="icSvg" data-ic="mic"></span></button>
+<button class="iconBtn" id="classCamBtn" onclick="toggleCam()" aria-label="Kamera"><span class="icSvg" data-ic="video"></span></button>
+<button class="iconBtn" onclick="toggleHand()" aria-label="Angkat tangan"><span class="icSvg" data-ic="hand"></span></button>
+<button class="iconBtn" onclick="document.getElementById('classChatInp').focus()" aria-label="Chat kelas"><span class="icSvg" data-ic="chat"></span></button>
+<button class="iconBtn" onclick="openParticipants()" aria-label="Peserta"><span class="icSvg" data-ic="users"></span></button>
 <button class="leaveClass" onclick="leaveRoom()">Keluar Kelas</button></div>
 </main></section>
 
@@ -215,6 +245,13 @@ nav button.on{color:var(--or)}
 <button data-scr="profilScr" onclick="showScr('profilScr')"><span class="ni"><span class="icSvg" data-ic="user"></span></span>Profil</button>
 </nav>
 
+<!-- PESERTA -->
+<div class="sheetWrap" id="partWrap"><div class="sheet">
+<div class="logo"><div class="logoMark">K<span>›</span></div>Kopdar<b>.id</b></div>
+<h2 id="partTitle">Peserta Live</h2><p class="tagline" id="partSub">Semua peserta yang sedang bergabung.</p>
+<div id="partList"></div>
+<div class="linkRow"><a onclick="closeParticipants()">Tutup</a></div>
+</div></div>
 <!-- AUTH -->
 <div class="sheetWrap" id="authWrap"><div class="sheet">
 <div class="logo"><div class="logoMark">K<span>›</span></div>Kopdar<b>.id</b></div>
@@ -248,6 +285,7 @@ nav button.on{color:var(--or)}
 <div class="logo"><div class="logoMark">K<span>›</span></div>Kopdar<b>.id</b></div>
 <h2>Buat Apa?</h2><p class="tagline">Semua gratis, tampil publik untuk semua orang.</p>
 <button class="menuChoice" onclick="closeCreate();openPost()">Buat Postingan Publik<small>Upload video dan/atau tulis tulisan, tampil di Beranda semua orang</small></button>
+<button class="menuChoice" onclick="closeCreate();startClassNow()">Mulai Kelas Live Sekarang<small>Langsung live sebagai pengajar, tanpa jadwal — peserta bisa bergabung</small></button>
 <button class="menuChoice" onclick="closeCreate();createRoomPrompt()">Buat Room Live<small>Sosial, rapat, atau pembelajaran — semua orang online bisa masuk</small></button>
 <div class="linkRow"><a onclick="closeCreate()">Batal</a></div>
 </div></div>
@@ -293,7 +331,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic));
 
 const ME_ID='u'+Math.random().toString(36).slice(2,10);
 let me=JSON.parse(localStorage.getItem('kopdar_me')||'null')||{name:'Teman Kopdar',email:''};
-let filter='Semua',curRoom=null,hand=false,micOn=true,camStream=null,lastChat=0,onlineCache=[];
+let filter='Semua',curRoom=null,hand=false,micOn=true,camStream=null,lastChat=0,onlineCache=[],participantsCache=[],hostId=null,roomCounts={},tilePage=0,serverRooms=[];const TILE_PAGE_SIZE=12;
 const PEOPLE=[
 {name:'Dinda',img:'https://randomuser.me/api/portraits/women/44.jpg'},
 {name:'Bagas',img:'https://randomuser.me/api/portraits/men/32.jpg'},
@@ -321,47 +359,76 @@ function setFilter(f){filter=f;renderChips();renderRooms()}
 function renderChips(){$('chips').innerHTML=['Semua','Sosial','Rapat','Pembelajaran'].map(c=>
 `<button class="chip ${filter===c?'on':''}" onclick="setFilter('${c}')">${ic(c==='Semua'?'grid':c==='Sosial'?'users':c==='Rapat'?'briefcase':'cap')} ${c}</button>`).join('')}
 function roomCard(r,small){return `<div class="roomCard ${small?'small':''}" onclick="joinRoomById('${r.id}')">
-<img class="bg" src="${r.img}" alt=""><span class="liveBadge">● LIVE</span><span class="viewers">${ic('eye')} ${r.viewers}</span>
+<img class="bg" src="${r.img}" alt=""><span class="liveBadge">● LIVE</span><span class="viewers">${ic('eye')} ${roomCounts[r.id]||0} peserta</span>
 <div class="roomMeta"><h3>${r.title}</h3><p>${r.sub}</p></div><span class="freeTag">GRATIS</span></div>`}
-function renderRooms(){const q=($('searchInp').value||'').toLowerCase();
+function renderRooms(){if(!$('searchInp'))return;const q=($('searchInp').value||'').toLowerCase();
 const list=ROOMS.filter(r=>(filter==='Semua'||r.cat===filter)&&(r.title+r.sub).toLowerCase().includes(q));
 $('roomList').innerHTML=list.length?roomCard(list[0])+'<div class="grid2">'+list.slice(1).map(r=>roomCard(r,true)).join('')+'</div>'
 :'<div class="empty">Tidak ada room untuk pencarian ini.</div>'}
 function renderSched(el){$(el).innerHTML=SCHED.map(s=>`<div class="sched" onclick="joinRoom(ROOMS[${s.room}])">
 <div class="ic">${ic(s.ic)}</div><div style="flex:1"><h4>${s.t}</h4><p>${s.p}</p></div><span style="color:#bbb">›</span></div>`).join('')}
+function esc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function initialOf(n){return esc((String(n||'T').trim()[0]||'T').toUpperCase())}
 function renderOnline(){const real=onlineCache.filter(p=>p.id!==ME_ID);
-const demo=PEOPLE.map((p,i)=>({...p,room:ROOMS[i%ROOMS.length].id}));
-const all=[...real.map(p=>({name:p.name,img:'https://randomuser.me/api/portraits/lego/1.jpg',room:p.room||ROOMS[0].id})),...demo];
-$('onlineRow').innerHTML=all.slice(0,8).map(p=>`<div class="person" onclick="joinRoomById('${p.room}')">
-<div class="wrap"><img class="avatar" src="${p.img}" alt=""><span class="dot"></span></div><p>${p.name}</p></div>`).join('')
-+`<div class="person" onclick="toast('128+ orang online')"><div class="moreBubble">+128</div><p>lainnya</p></div>`;
-$('classRow').innerHTML=PEOPLE.slice(0,4).map(p=>`<div class="person" onclick="joinRoom(ROOMS[2])">
-<div class="wrap"><img class="avatar" src="${p.img}" alt=""></div><p>${p.name}</p></div>`).join('')
-+`<div class="person"><div class="moreBubble">+244</div><p>lainnya</p></div>`}
+$('onlineRow').innerHTML=real.length?real.slice(0,30).map(p=>`<div class="person" onclick="joinRoomById('${p.room||ROOMS[0].id}')">
+<div class="wrap">${p.picture?`<img class="avatar" src="${esc(p.picture)}" alt="">`:`<div class="moreBubble">${initialOf(p.name)}</div>`}<span class="dot"></span></div><p>${esc(p.name)}</p></div>`).join('')
++(real.length>30?`<div class="person"><div class="moreBubble">+${real.length-30}</div><p>lainnya</p></div>`:'')
+:'<div class="empty">Belum ada orang lain online. Ajak teman masuk Kopdar.id.</div>';
+const cls=curRoom&&curRoom.cat==='Pembelajaran'?participantsCache:onlineCache.filter(p=>p.room==='belajar-uiux');
+$('classParts').textContent='Peserta ('+cls.length+')';
+$('classViewers').innerHTML=ic('eye')+' '+cls.length;
+$('classRow').innerHTML=cls.length?cls.slice(0,30).map(p=>`<div class="person" onclick="joinRoom(curRoom&&curRoom.cat==='Pembelajaran'?curRoom:ROOMS[2])">
+<div class="wrap">${p.picture?`<img class="avatar" src="${esc(p.picture)}" alt="">`:`<div class="moreBubble">${initialOf(p.name)}</div>`}</div><p>${esc(p.name)}</p></div>`).join('')
++(cls.length>30?`<div class="person"><div class="moreBubble">+${cls.length-30}</div><p>lainnya</p></div>`:'')
+:'<div class="empty">Belum ada peserta kelas. Ketuk video untuk masuk live.</div>'}
 const API_BASE='https://kopdar.temandekat62.workers.dev';
 async function api(path,body){try{const r=await fetch(API_BASE+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});return await r.json()}catch(e){return null}}
-async function heartbeat(){await api('/api/presence',{id:ME_ID,name:me.name,room:curRoom?curRoom.id:null,hand,cam:!!camStream,mic:micOn});
+async function heartbeat(){await api('/api/presence',{id:ME_ID,name:me.name,picture:me.picture||'',room:curRoom?curRoom.id:null,hand,cam:!!camStream,mic:micOn});
 const st=await api('/api/state?room='+(curRoom?curRoom.id:'')+'&since='+Math.min(lastChat,lastSignal||lastChat)+'&me='+ME_ID);
-if(!st)return;onlineCache=st.online||[];renderOnline();
-if(curRoom){const inRoom=onlineCache.filter(p=>p.room===curRoom.id);
-$('liveViewers').innerHTML=ic('eye')+' '+inRoom.length;connectPeers(inRoom);
-renderTiles(inRoom);
-(st.chats||[]).filter(c=>c.ts>lastChat).forEach(c=>{lastChat=Math.max(lastChat,c.ts);addChat(c.name,c.text)});(st.signals||[]).filter(x=>x.ts>lastSignal).forEach(x=>{lastSignal=Math.max(lastSignal,x.ts);handleSignal(x)})}}
+if(!st)return;onlineCache=st.online||[];participantsCache=st.participants||[];hostId=st.hostId||null;roomCounts=st.roomCounts||{};
+if(st.rooms){serverRooms=st.rooms;for(const r of serverRooms)if(!ROOMS.some(x=>x.id===r.id))ROOMS.unshift({...r,viewers:'0'})}renderOnline();renderRooms();if($('partWrap').classList.contains('on'))renderParticipantList();
+if(curRoom){const inRoom=participantsCache.length?participantsCache:onlineCache.filter(p=>p.room===curRoom.id);
+$('liveViewers').innerHTML=ic('eye')+' '+inRoom.length;$('partCount').textContent='Peserta ('+inRoom.length+')';connectPeers(inRoom);
+renderTiles(inRoom);renderClass(inRoom);
+(st.chats||[]).filter(c=>c.ts>lastChat).forEach(c=>{lastChat=Math.max(lastChat,c.ts);addChat(c.name,c.text);const b=$('classChatBox');if(b){b.innerHTML+=`<p><b>${esc(c.name)}:</b> ${esc(c.text)}</p>`;b.scrollTop=b.scrollHeight}});(st.signals||[]).filter(x=>x.ts>lastSignal).forEach(x=>{lastSignal=Math.max(lastSignal,x.ts);handleSignal(x)})}}
 function joinRoomById(id){joinRoom(ROOMS.find(r=>r.id===id)||ROOMS[0])}
-function joinRoom(r){curRoom=r;lastChat=0;$('liveTitle').textContent=r.title;$('liveSub').textContent=r.sub;
+function joinRoom(r){curRoom=r;lastChat=0;tilePage=0;tileSig='';participantsCache=[];$('liveTitle').textContent=r.title;$('liveSub').textContent=r.sub;
 $('chatBox').innerHTML='<p style="color:#999">Kamu masuk ruangan '+r.title+' — sapa peserta lain</p>';
-showScr(r.cat==='Pembelajaran'&&r.id==='belajar-uiux'?'classScr':'liveScr');lastSignal=Date.now()-5000;heartbeat();toast('Masuk live: '+r.title);ensureStream().then(()=>{tileSig='';heartbeat()}).catch(()=>toast('Kamera/mic belum diizinkan — izinkan supaya bisa live'))}
+$('classChatBox').innerHTML='<p style="color:#999">Kamu masuk kelas '+esc(r.title)+' — sapa pengajar dan peserta</p>';showScr(r.cat==='Pembelajaran'?'classScr':'liveScr');renderClass([]);lastSignal=Date.now()-5000;heartbeat();toast('Masuk live: '+r.title);ensureStream().then(()=>{tileSig='';heartbeat()}).catch(()=>toast('Kamera/mic belum diizinkan — izinkan supaya bisa live'))}
 function leaveRoom(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
 closePeers();curRoom=null;hand=false;$('handBtn').classList.remove('on');heartbeat();showScr('homeScr')}
-function renderTiles(inRoom){const sig=inRoom.map(p=>p.id+p.hand+p.mic+p.cam).join(',')+'|'+micOn+hand+!!camStream+Object.keys(remoteStreams).join(',');if(sig===tileSig)return;tileSig=sig;const demo=PEOPLE.map((p,i)=>({name:p.name+(i===0?' (Host)':''),img:p.img,mic:i%2===0,crown:i===0||i===2,hand:false}));
-const real=inRoom.filter(p=>p.id!==ME_ID).map(p=>({name:p.name,img:'https://randomuser.me/api/portraits/lego/1.jpg',mic:p.mic!==false,hand:p.hand,peer:p.id}));
-const meTile={name:me.name+' (Kamu)',img:'https://randomuser.me/api/portraits/men/32.jpg',mic:micOn,hand,me:true};
-$('tiles').innerHTML=[meTile,...real,...demo].slice(0,6).map(t=>`<div class="tile">
-${t.me&&camStream?'<video id="myVideo" autoplay muted playsinline></video>':(t.peer&&remoteStreams[t.peer]?'<video data-peer="'+t.peer+'" autoplay playsinline></video>':`<img src="${t.img}" alt="">`)}
-${t.crown?'<span class="crown">'+ic('crown')+'</span>':''}${t.hand?'<span class="handTag">'+ic('hand')+' Tangan</span>':''}
-<span class="nm"><span class="${t.mic?'':'micOff'}">${t.mic?ic('mic'):ic('micOff')}</span>${t.name}</span></div>`).join('');
-if(camStream){const v=$('myVideo');if(v&&v.srcObject!==camStream)v.srcObject=camStream}
- document.querySelectorAll('video[data-peer]').forEach(v=>{const rs=remoteStreams[v.dataset.peer];if(rs&&v.srcObject!==rs)v.srcObject=rs})}
+function tilePageMove(d){tilePage=Math.max(0,tilePage+d);tileSig='';renderTiles(participantsCache.length?participantsCache:onlineCache.filter(p=>curRoom&&p.room===curRoom.id))}
+function openParticipants(){renderParticipantList();$('partWrap').classList.add('on')}
+function closeParticipants(){$('partWrap').classList.remove('on')}
+function renderParticipantList(){const list=participantsCache.length?participantsCache:(curRoom?onlineCache.filter(p=>p.room===curRoom.id):[]);
+$('partTitle').textContent='Peserta Live ('+list.length+')';
+$('partSub').textContent=curRoom?curRoom.title+' — semua peserta asli yang sedang bergabung.':'Semua peserta asli yang sedang bergabung.';
+$('partList').innerHTML=list.length?list.map(p=>`<div class="partRow">
+${p.picture?`<img src="${esc(p.picture)}" alt="">`:`<div class="initial">${initialOf(p.name)}</div>`}
+<div><b>${esc(p.name)}${p.id===ME_ID?' (Kamu)':''}</b><p>${p.cam?'Kamera menyala':'Kamera mati'} • ${p.mic!==false?'Mic menyala':'Mic mati'}${p.hand?' • Angkat tangan':''}</p></div>
+${p.id===hostId?'<span class="hostPill">Host</span>':''}</div>`).join('')
+:'<div class="empty">Belum ada peserta tercatat.</div>'}
+function renderTiles(inRoom){
+const sorted=[...inRoom].sort((a,b)=>(a.id===ME_ID?-1:b.id===ME_ID?1:(a.id===hostId?-1:b.id===hostId?1:(b.hand-a.hand)||((a.joinedAt||0)-(b.joinedAt||0)))));
+const pages=Math.max(1,Math.ceil(sorted.length/TILE_PAGE_SIZE));if(tilePage>=pages)tilePage=pages-1;
+const pageItems=sorted.slice(tilePage*TILE_PAGE_SIZE,(tilePage+1)*TILE_PAGE_SIZE);
+const sig=sorted.map(p=>p.id+p.hand+p.mic+p.cam+(p.picture||'')).join(',')+'|'+tilePage+'|'+hostId+'|'+micOn+hand+!!camStream+Object.keys(remoteStreams).join(',');
+if(sig===tileSig)return;tileSig=sig;
+const n=pageItems.length,cols=n<=1?1:n<=4?2:n<=9?3:4;
+$('tiles').className='tiles cols'+cols;
+$('tilePager').className='pager'+(pages>1?' on':'');
+$('pageInfo').textContent='Peserta '+(tilePage+1)+' / '+pages+' • '+sorted.length+' orang';
+$('pagePrev').disabled=tilePage===0;$('pageNext').disabled=tilePage>=pages-1;
+const cp=$('classTilePager');if(cp){cp.className='pager'+(pages>1?' on':'');$('classPageInfo').textContent='Murid '+(tilePage+1)+' / '+pages+' • '+sorted.length+' orang';$('classPagePrev').disabled=tilePage===0;$('classPageNext').disabled=tilePage>=pages-1}
+$('meshNote').style.display=sorted.length>12?'block':'none';
+const tilesHtml=pageItems.map(p=>{const isMe=p.id===ME_ID;return `<div class="tile">
+${isMe&&camStream?'<video class="myVideo" autoplay muted playsinline></video>':(!isMe&&remoteStreams[p.id]?'<video data-peer="'+p.id+'" autoplay playsinline></video>':(p.picture?`<img src="${esc(p.picture)}" alt="">`:`<div class="initial">${initialOf(p.name)}</div>`))}
+${p.id===hostId?'<span class="crown">'+ic('crown')+'</span>':''}${p.hand?'<span class="handTag">'+ic('hand')+' Tangan</span>':''}
+<span class="nm"><span class="${p.mic!==false?'':'micOff'}">${p.mic!==false?ic('mic'):ic('micOff')}</span>${esc(p.name)}${isMe?' (Kamu)':''}${p.id===hostId?' (Host)':''}</span></div>`}).join('')
+||'<div class="empty" style="color:#aaa">Menunggu peserta bergabung…</div>';
+$('tiles').innerHTML=tilesHtml;const ct=$('classTiles');if(ct){ct.className='tiles cols'+cols;ct.innerHTML=tilesHtml}
+if(camStream){document.querySelectorAll('.myVideo').forEach(v=>{if(v.srcObject!==camStream)v.srcObject=camStream})}
+document.querySelectorAll('video[data-peer]').forEach(v=>{const rs=remoteStreams[v.dataset.peer];if(rs&&v.srcObject!==rs)v.srcObject=rs})}
 function addChat(name,text){const b=$('chatBox');b.innerHTML+=`<p><b>${name}:</b> ${text.replace(/</g,'&lt;')}</p>`;b.scrollTop=b.scrollHeight}
 async function sendChat(){const inp=$('chatInp'),text=inp.value.trim();if(!text||!curRoom)return;inp.value='';
 addChat(me.name,text);await api('/api/chat',{room:curRoom.id,name:me.name,text})}
@@ -373,16 +440,33 @@ function toggleHand(){hand=!hand;$('handBtn').classList.toggle('on',hand);toast(
 function classTab(note){$('tabNote').classList.toggle('on',note);$('tabMat').classList.toggle('on',!note);
 $('notePane').style.display=note?'block':'none';$('matPane').style.display=note?'none':'block'}
 function addNote(){const t=prompt('Tulis catatan kelas:');if(!t)return;const li=document.createElement('li');li.textContent=t;$('noteList').appendChild(li);toast('Catatan tersimpan')}
+function startClassNow(){const t=prompt('Nama kelas live sekarang:','Kelas Live '+me.name);if(!t)return;
+const r={id:'kelas-'+Date.now().toString(36),title:t,sub:'Pembelajaran • Live sekarang • Pengajar: '+me.name,cat:'Pembelajaran',viewers:'1',img:ROOMS[2].img,host:me.name};
+ROOMS.unshift(r);api('/api/rooms',r);renderRooms();joinRoom(r);toast('Kelas live dimulai. Peserta bisa bergabung dari Beranda.')}
+function renderClass(inRoom){if(!curRoom||curRoom.cat!=='Pembelajaran')return;
+$('classTitle').textContent=curRoom.title;$('classSub').textContent=curRoom.sub;
+const host=inRoom.find(p=>p.id===hostId)||inRoom[0];
+$('classHostName').innerHTML=ic('mic')+' '+esc(host?host.name:me.name)+' — Pengajar'+(host&&host.id===ME_ID?' (Kamu)':'');
+const v=$('classStageVideo'),img=$('classStageImg');let stream=null,muted=false;
+if(host&&host.id===ME_ID&&camStream){stream=camStream;muted=true}
+else if(host&&remoteStreams[host.id])stream=remoteStreams[host.id];
+if(stream){v.style.display='block';img.style.display='none';v.muted=muted;if(v.srcObject!==stream)v.srcObject=stream}
+else{v.style.display='none';img.style.display='block';if(host&&host.picture)img.src=host.picture}
+$('classParts').textContent='Peserta ('+inRoom.length+')';
+$('classViewers').innerHTML=ic('eye')+' '+inRoom.length}
+async function sendClassChat(){const inp=$('classChatInp'),text=inp.value.trim();if(!text||!curRoom)return;inp.value='';
+const b=$('classChatBox');b.innerHTML+=`<p><b>${esc(me.name)}:</b> ${esc(text)}</p>`;b.scrollTop=b.scrollHeight;
+await api('/api/chat',{room:curRoom.id,name:me.name,text})}
 function createRoomPrompt(){const t=prompt('Nama room baru (gratis):','Kopdar Bareng Teman');if(!t)return;
 const r={id:'room-'+Date.now(),title:t,sub:'Sosial • Live',cat:'Sosial',viewers:'1',img:ROOMS[3].img,host:me.name};
-ROOMS.unshift(r);renderRooms();joinRoom(r)}
+ROOMS.unshift(r);api('/api/rooms',r);renderRooms();joinRoom(r)}
 /* auth: Google asli, email/OTP simulasi ditunda */
 function openAuth(){$('authWrap').classList.add('on');initGoogle()}
 function closeAuth(){$('authWrap').classList.remove('on')}
 function showForgot(){$('authMain').style.display='none';$('authForgot').style.display='block';$('authTitle').textContent='Lupa Kata Sandi'}
 function backAuth(){$('authMain').style.display='block';$('authForgot').style.display='none';$('authTitle').textContent='Masuk Kopdar.id'}
-function saveMe(name,email){me={name,email};localStorage.setItem('kopdar_me',JSON.stringify(me));
-$('greetName').textContent=name+'';$('profilName').textContent=name;$('profilEmail').textContent=email||'Masuk sebagai tamu';heartbeat()}
+function saveMe(name,email,picture){me={name,email,picture:picture||me.picture||''};localStorage.setItem('kopdar_me',JSON.stringify(me));
+$('greetName').textContent=name+'';if(me.picture){$('meAvatar').src=me.picture}$('profilName').textContent=name;$('profilEmail').textContent=email||'Masuk sebagai tamu';heartbeat()}
 function emailAuth(){const email=$('authEmail').value.trim(),pass=$('authPass').value,name=$('authName').value.trim();
 if(!email.includes('@'))return toast('Isi email yang benar');
 if(pass.length<4)return toast('Kata sandi minimal 4 karakter');
@@ -421,8 +505,9 @@ function pcFor(peerId){if(peers[peerId])return peers[peerId];
  pc.ontrack=e=>{remoteStreams[peerId]=e.streams[0];tileSig='';heartbeat()};
  pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState)){delete remoteStreams[peerId]}};
  return pc}
-async function connectPeers(inRoom){if(!curRoom)return;
- for(const p of inRoom){if(p.id===ME_ID)continue;
+async function connectPeers(inRoom){if(!curRoom)return;const allowed=new Set(inRoom.map(p=>p.id));Object.keys(peers).forEach(id=>{if(!allowed.has(id)){try{peers[id].close()}catch(e){}delete peers[id];delete remoteStreams[id]}});
+ const videoPeers=[...inRoom].filter(p=>p.id!==ME_ID).sort((a,b)=>(a.id===hostId?-1:b.id===hostId?1:(b.hand-a.hand)||((a.joinedAt||0)-(b.joinedAt||0)))).slice(0,11);
+ for(const p of videoPeers){
   if(ME_ID<p.id&&!peers[p.id]){try{await ensureStream()}catch(e){}
    const pc=pcFor(p.id);const offer=await pc.createOffer();await pc.setLocalDescription(offer);
    api('/api/signal',{room:curRoom.id,from:ME_ID,to:p.id,data:{sdp:pc.localDescription}})}}}
@@ -479,13 +564,30 @@ async function publishPost(){const text=$('postText').value.trim(),f=$('postVide
   closePost();showScr('homeScr');await loadPosts();toast('Postingan publik tayang di Beranda');
  }catch(e){toast('Gagal posting: '+e.message)}
  btn.disabled=false;btn.textContent='Posting Sekarang — Publik'}
-async function loadPosts(){try{const d=await api('/api/posts');const list=(d&&d.posts)||[];
- $('postList').innerHTML=list.length?list.map(p=>`<div class="postCard">
-  <div class="postHead"><img class="avatar" width="38" height="38" src="https://randomuser.me/api/portraits/lego/1.jpg" alt="">
-  <div><b>${String(p.name).replace(/</g,'&lt;')}</b><p>${new Date(p.ts).toLocaleString('id-ID')} • Publik • Gratis</p></div></div>
-  ${p.text?`<div class="postText">${String(p.text).replace(/</g,'&lt;')}</div>`:''}
+async function sendComment(postId){const inp=$('comment-'+postId);if(!inp)return;const text=inp.value.trim();
+if(!text)return toast('Tulis komentar dulu');
+inp.disabled=true;
+try{const r=await fetch(API_BASE+'/api/posts/'+postId+'/comments',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({name:me.name,picture:me.picture||'',text})});const d=await r.json();
+if(!r.ok||!d.ok)throw new Error(d.error||'gagal');
+inp.value='';await loadPosts(true);toast('Komentar tampil untuk semua orang');
+}catch(e){toast('Gagal komentar: '+e.message)}
+inp.disabled=false}
+async function loadPosts(force){const typing=[...document.querySelectorAll('.commentRow input')].some(i=>i.value.trim()||document.activeElement===i);
+if(typing&&!force)return;
+try{const d=await api('/api/posts');const list=(d&&d.posts)||[];
+ $('postList').innerHTML=list.length?list.map(p=>{const comments=p.comments||[];return `<div class="postCard">
+  <div class="postHead"><div class="initial" style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff1e6;color:var(--or);font-weight:900">${initialOf(p.name)}</div>
+  <div><b>${esc(p.name)}</b><p>${new Date(p.ts).toLocaleString('id-ID')} • Publik • Gratis</p></div></div>
+  ${p.text?`<div class="postText">${esc(p.text)}</div>`:''}
   ${p.video?`<video controls playsinline preload="metadata" src="${API_BASE}/api/posts/${p.id}/video"></video>`:''}
- </div>`).join(''):'<div class="empty">Belum ada postingan. Jadi yang pertama, gratis.</div>';
+  <div class="comments"><h4>Komentar (${comments.length})</h4>
+  ${comments.length?comments.map(c=>`<div class="comment">${c.picture?`<img src="${esc(c.picture)}" alt="">`:`<div class="initial">${initialOf(c.name)}</div>`}
+  <div><p><b>${esc(c.name)}</b> ${esc(c.text)}</p><small>${new Date(c.ts).toLocaleString('id-ID')}</small></div></div>`).join('')
+  :'<p style="color:#999;font-size:13px;margin:4px 0">Belum ada komentar. Tulis yang pertama.</p>'}
+  <div class="commentRow"><input id="comment-${p.id}" placeholder="Tulis komentar publik..." maxlength="1000" onkeydown="if(event.key==='Enter')sendComment('${p.id}')">
+  <button onclick="sendComment('${p.id}')">Kirim</button></div></div>
+ </div>`}).join(''):'<div class="empty">Belum ada postingan. Jadi yang pertama, gratis.</div>';
 }catch(e){$('postList').innerHTML='<div class="empty">Postingan gagal dimuat, cek koneksi.</div>'}}
 renderChips();loadPosts();setInterval(loadPosts,30000);renderRooms();renderSched('schedList');renderSched('schedList2');renderSched('schedList3');
 saveMe(me.name,me.email);renderOnline();heartbeat();setInterval(heartbeat,4000);
