@@ -685,9 +685,13 @@ function saveOwnerRoom(id,data){ownerRooms[id]={...(ownerRooms[id]||{}),...data}
 const roomToken=id=>joinTokens[id]||'';
 function updateHostButtons(){const own=!!(curRoom&&ownerRooms[curRoom.id]&&ownerRooms[curRoom.id].ownerToken);
 const a=$('manageRoomBtn');if(a)a.style.display=own?'':'none';const b=$('classManageBtn');if(b)b.style.display=own?'':'none'}
-/* hemat kuota: live pakai WebSocket (tanpa polling), beranda 1 request
-   gabungan tiap 45 detik, berhenti saat tab tersembunyi. */
-let roomWS=null,wsRoomId=null,lastDirSync=0,lastHomeSync=0,lastRoomSync=0,wsRetry=null;
+/* Setelan kuota Heri: target ±500 request/pengguna/jam (jauh di bawah
+   boros lama ±2.700/jam, lebih responsif dari hemat ±60/jam).
+   Live: sync gabungan tiap 8 detik = ±450/jam (+chat/signal seperlunya).
+   Beranda: home-sync tiap 10 detik (360/jam) + feed tiap 30 detik
+   (120/jam) = ±480/jam. Berhenti saat tab tersembunyi. */
+const LIVE_SYNC_MS=8000,HOME_SYNC_MS=10000,FEED_SYNC_MS=30000,DIR_SYNC_MS=60000;
+let roomWS=null,wsRoomId=null,lastDirSync=0,lastHomeSync=0,lastRoomSync=0,wsRetry=null,lastWsPresence=0,lastWsSig='';
 function presenceBody(){return{id:ME_ID,name:me.name,picture:me.picture||'',room:curRoom?curRoom.id:null,hand,cam:!!camStream&&camOn,mic:micOn,joinToken:curRoom?roomToken(curRoom.id):''}}
 function wsSend(obj){if(roomWS&&roomWS.readyState===1){try{roomWS.send(JSON.stringify(obj));return true}catch(e){}}return false}
 function closeRoomWS(){if(wsRetry){clearTimeout(wsRetry);wsRetry=null}if(roomWS){try{roomWS.close()}catch(e){}roomWS=null;wsRoomId=null}}
@@ -726,20 +730,23 @@ async function heartbeat(forceDir){
  if(curRoom){
   connectRoomWS(curRoom);
   if(roomWS&&roomWS.readyState===1){
-   wsSend({type:'presence',name:me.name,picture:me.picture||'',hand,cam:!!camStream&&camOn,mic:micOn});
-   if(forceDir||now-lastDirSync>60000){lastDirSync=now;api('/api/home-sync',presenceBody())}
+   const sig=[me.name,me.picture||'',hand,camStream&&camOn,micOn].join('|');
+   if(sig!==lastWsSig||now-lastWsPresence>=15000){lastWsSig=sig;lastWsPresence=now;
+    wsSend({type:'presence',name:me.name,picture:me.picture||'',hand,cam:!!camStream&&camOn,mic:micOn})}
+   if(forceDir||now-lastDirSync>=LIVE_SYNC_MS){lastDirSync=now;
+    const st=await api('/api/home-sync',presenceBody());if(st){const keepP=participantsCache,keepH=hostId;applyState(st);participantsCache=keepP;hostId=keepH;$('liveViewers').innerHTML=ic('eye')+' '+keepP.length;$('partCount').textContent='Peserta ('+keepP.length+')';renderTiles(keepP);renderClass(keepP)}}
    return;
   }
-  /* fallback tanpa WebSocket: 1 request gabungan tiap 15 detik */
-  if(!forceDir&&now-lastRoomSync<14000)return;
+  /* fallback tanpa WebSocket: 1 request gabungan tiap 8 detik (±450/jam) */
+  if(!forceDir&&now-lastRoomSync<LIVE_SYNC_MS)return;
   lastRoomSync=now;
-  const dir=!!forceDir||now-lastDirSync>60000;if(dir)lastDirSync=now;
+  const dir=!!forceDir||now-lastDirSync>=DIR_SYNC_MS;if(dir)lastDirSync=now;
   const st=await api('/api/room-sync',{...presenceBody(),since:Math.min(lastChat,lastSignal||lastChat),dir});
   if(st&&(st.locked||st.closed)){toast(st.error||'Room terkunci');curRoom=null;closeRoomWS();closePeers();if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}showScr('homeScr');return}
   if(st)applyState(st);
   return;
  }
- if(!forceDir&&now-lastHomeSync<44000)return;
+ if(!forceDir&&now-lastHomeSync<HOME_SYNC_MS)return;
  lastHomeSync=now;lastDirSync=now;
  const st=await api('/api/home-sync',presenceBody());
  if(st)applyState(st);
@@ -1209,8 +1216,8 @@ async function installApp(){
 if('serviceWorker' in navigator&&location.protocol==='https:')
  navigator.serviceWorker.register('sw.js').catch(()=>{});
 
-renderChips();loadPosts();setInterval(()=>{if(!document.hidden)loadPosts()},120000);renderRooms();renderSched('schedList');renderSched('schedList2');renderSched('schedList3');
-applyMe();restoreSession();if(me.email)api('/api/users/register',{name:me.name,email:me.email,picture:me.picture||''});renderOnline();heartbeat(true);setInterval(()=>{if(!document.hidden)heartbeat()},5000);
+renderChips();loadPosts();setInterval(()=>{if(!document.hidden)loadPosts()},FEED_SYNC_MS);renderRooms();renderSched('schedList');renderSched('schedList2');renderSched('schedList3');
+applyMe();restoreSession();if(me.email)api('/api/users/register',{name:me.name,email:me.email,picture:me.picture||''});renderOnline();heartbeat(true);setInterval(()=>{if(!document.hidden)heartbeat()},1000);
 window.addEventListener('beforeunload',()=>{if(savedSession&&savedSession.user&&savedSession.user.email)
 try{localStorage.setItem('kopdar_session',JSON.stringify(savedSession))}catch(e){}
 navigator.sendBeacon&&navigator.sendBeacon(API_BASE+'/api/presence',JSON.stringify({id:ME_ID,leave:true}))});
