@@ -3,6 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kopdar.id — Temu. Belajar. Bertumbuh Bersama.</title>
 <meta name="description" content="Kopdar.id media sosial live, rapat, dan pembelajaran. Semua fitur gratis.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff6a00">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Cpath d='M18 14v36' stroke='white' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M46 16 27 32l19 16' stroke='%23ff6a00' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -101,8 +105,8 @@ nav button.on{color:var(--or)}
 /* class */
 .stage{position:relative;border-radius:18px;overflow:hidden}
 .stage img,.stage video{width:100%;height:230px;object-fit:cover;display:block;background:#111}
-.stage .hostTag{position:absolute;top:12px;right:12px;background:var(--or);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:14px}
-.stage .hostName{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;padding:6px 12px;border-radius:18px;font-size:13px;backdrop-filter:blur(4px)}
+.stage .hostTag{z-index:2;position:absolute;top:12px;right:12px;background:var(--or);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:14px}
+.stage .hostName{z-index:2;position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;padding:6px 12px;border-radius:18px;font-size:13px;backdrop-filter:blur(4px)}
 .tabs{display:flex;border-bottom:1px solid var(--line);margin-top:8px}
 .tabs button{flex:1;background:none;border:none;padding:12px;font-size:14.5px;font-weight:600;color:#999;cursor:pointer;border-bottom:2.5px solid transparent}
 .tabs button.on{color:var(--ink);border-color:var(--or)}
@@ -152,23 +156,85 @@ nav button.on{color:var(--or)}
 .adAdminRow{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:9px}
 .adAdminRow b{font-size:13.5px}.adAdminRow p{margin:1px 0 0;color:var(--mut);font-size:11.5px}
 .adAdminRow button{border:1.5px solid #e7e7e7;background:#fff;border-radius:16px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer}
+
+/* ===== rapih premium + anti gambar hitam (28 Des) ===== */
+:root{--shadow:0 6px 22px rgba(20,16,10,.07)}
+body{background:#ece8e2}
+header{padding:18px 18px 8px}
+main{padding:4px 18px 104px}
+h1{font-size:26px;line-height:1.15}
+.sub{line-height:1.5}
+.search input{min-width:0;border-radius:15px;padding:14px 16px;box-shadow:var(--shadow)}
+.filterBtn{border-radius:15px;flex:0 0 49px}
+.chips{gap:9px;margin:16px 0 6px}
+.chip{border-radius:999px;padding:10px 15px;box-shadow:var(--shadow)}
+.secHead{margin:22px 0 12px}.secHead h2{font-size:17.5px;letter-spacing:-.3px}
+.roomCard{min-height:196px;border-radius:20px;margin-bottom:14px;background:linear-gradient(140deg,#ff8a2a,#c2410c);box-shadow:0 10px 26px rgba(194,65,12,.18)}
+.roomCard img.bg{height:196px}
+.roomCard.small{min-height:154px}.roomCard.small img.bg{height:154px}
+.roomMeta{left:15px;right:15px;bottom:13px;padding-right:72px}
+.roomMeta h3{line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.roomMeta p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid2{gap:12px}
+.sched{border-radius:18px;padding:15px;box-shadow:var(--shadow)}
+.sched h4,.sched p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav{padding:10px 8px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(20,16,10,.06)}
+nav button{min-width:56px;padding:2px 0}
+.plusBtn{margin-top:-18px}
+.primary{border-radius:16px;padding:16px;box-shadow:0 8px 20px rgba(255,106,0,.28)}
+.postCard{border-radius:20px;padding:15px;margin-bottom:14px;box-shadow:var(--shadow)}
+.postCard video{background:linear-gradient(145deg,#2b2b31,#17171b);aspect-ratio:16/10;object-fit:contain}
+.noteCard{border-radius:18px;box-shadow:var(--shadow)}
+.sheet{border-radius:26px 26px 0 0}
+.field{border-radius:15px}
+.menuChoice{border-radius:16px;line-height:1.35}
+.dlCard{background:linear-gradient(140deg,#1b1b1f,#33302c);color:#fff;border-radius:20px;padding:17px;margin-top:14px;box-shadow:var(--shadow)}
+.dlCard h3{margin:0 0 5px;font-size:16.5px}.dlCard p{margin:0 0 13px;color:#cfcfcf;font-size:13px;line-height:1.55}
+.dlRow{display:flex;gap:10px}.dlRow button,.dlRow a{flex:1;text-align:center;border:none;border-radius:999px;padding:13px 8px;font-weight:800;font-size:13.5px;cursor:pointer;text-decoration:none}
+.dlMain{background:var(--or);color:#fff}.dlAlt{background:#fff;color:#161616}
+/* live: tile tidak pernah hitam kosong */
+#liveScr{background:radial-gradient(120% 70% at 50% 0%,#232329,#0b0b0d 70%)}
+.liveHead{padding:16px 14px 10px}.liveHead h2{line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tiles{gap:8px;padding:2px 12px 0}
+.tile{border-radius:16px;background:linear-gradient(150deg,#ff9a4d,#e85d04);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.tile .initial{position:absolute;inset:0;background:linear-gradient(150deg,#ffa25e,#e85d04);color:#fff;font-size:34px;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.tile .initial small{position:absolute;bottom:34px;left:0;right:0;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.92);text-align:center;padding:0 8px}
+.tile img.tilePic{position:absolute;inset:0}
+.tile video{position:absolute;inset:0;opacity:0;transition:opacity .35s ease;background:transparent}
+.tile video.ready{opacity:1}
+.tile .nm{left:7px;bottom:7px;max-width:calc(100% - 14px);background:rgba(0,0,0,.45);padding:3px 8px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(4px)}
+.partBar{margin:12px 12px 10px;border-radius:16px}
+.chatBox{border-radius:18px}
+.controls{padding:18px 8px 8px;max-width:430px;margin:0 auto}
+.ctl{flex:1;min-width:0}.ctl .ci{width:54px;height:54px}
+.leaveBtn{margin:14px auto 30px;padding:16px 64px}
+.stage{background:linear-gradient(150deg,#ffa25e,#e85d04);box-shadow:var(--shadow)}
+.stage img,.stage video{background:transparent}
+.stage video{position:relative;z-index:1;opacity:0;transition:opacity .35s ease}.stage video.ready{opacity:1}
+.stage .stageInitial{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:64px;font-weight:900;text-shadow:0 3px 14px rgba(0,0,0,.3)}
+.classBar{flex-wrap:wrap}.leaveClass{min-width:150px}
+@media(max-width:360px){.tiles.cols4{grid-template-columns:1fr 1fr 1fr}.roomCard img.bg{height:168px}h1{font-size:23px}}
 </style></head>
 <body><div id="phone">
 
 <!-- BERANDA -->
 <section class="screen on" id="homeScr">
 <header><div class="logo"><div class="logoMark">K<span>›</span></div>Kopdar<b>.id</b></div>
-<div style="display:flex;gap:9px;align-items:center"><button class="iconBtn" onclick="toast('Tidak ada notifikasi baru')" aria-label="Notifikasi"><span class="icSvg" data-ic="bell"></span></button>
-<img class="avatar" id="meAvatar" width="38" height="38" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profil" onclick="openAuth()"></div></header>
+<div style="display:flex;gap:9px;align-items:center"><button class="iconBtn" onclick="openNotif()" aria-label="Notifikasi"><span class="icSvg" data-ic="bell"></span></button>
+<img class="avatar" id="meAvatar" width="38" height="38" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profil" onerror="this.onerror=null;this.src='icon-192.png'" onclick="openAuth()"></div></header>
 <main>
 <p style="margin:8px 0 0;color:#666;font-size:14px">Selamat datang,</p>
 <h1 id="greetName">Teman Kopdar</h1>
 <p class="sub">Mau kopdar dan belajar apa hari ini? <b style="color:#22c55e">Semua fitur Gratis</b></p>
 <div class="search"><input id="searchInp" placeholder="Cari room, kelas, atau orang..." oninput="renderRooms()">
-<button class="filterBtn" onclick="toast('Filter: Semua kategori')" aria-label="Filter"><span class="icSvg" data-ic="sliders"></span></button></div>
+<button class="filterBtn" onclick="cycleFilter()" aria-label="Filter"><span class="icSvg" data-ic="sliders"></span></button></div>
 <div class="chips" id="chips"></div>
 <button class="primary" style="margin-top:12px" onclick="startClassNow()">Mulai Kelas Live Sekarang — Tanpa Jadwal</button>
-<div class="secHead"><h2>Sedang Online</h2><a onclick="toast('Semua orang online tampil di sini')">Lihat Semua</a></div>
+<div class="dlCard" style="margin-top:14px"><h3>Download Aplikasi Kopdar.id</h3>
+<p>Pasang di HP supaya tinggal ketuk ikon Kopdar.id. Gratis.</p>
+<div class="dlRow"><button class="dlMain" onclick="installApp()">Pasang Aplikasi</button>
+<a class="dlAlt" href="kopdar.apk" download>Unduh APK</a></div></div>
+<div class="secHead"><h2>Sedang Online</h2><a onclick="openOnlineList()">Lihat Semua</a></div>
 <div class="onlineRow" id="onlineRow"><div class="empty">Memuat orang online…</div></div>
 <div class="secHead"><h2>Live Rooms Populer</h2><a onclick="setFilter('Semua')">Lihat Semua ›</a></div>
 <div id="roomList"></div>
@@ -191,13 +257,17 @@ nav button.on{color:var(--or)}
 <!-- PROFIL -->
 <section class="screen" id="profilScr"><header><div class="logo"><div class="logoMark">K<span>›</span></div>Profil</div></header>
 <main><div style="text-align:center;padding:14px 0">
-<img class="avatar" id="profilAvatar" width="86" height="86" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto profil">
+<img class="avatar" id="profilAvatar" width="86" height="86" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto profil" onerror="this.onerror=null;this.src='icon-192.png'">
 <h1 id="profilName" style="font-size:21px">Teman Kopdar</h1>
 <p class="sub" id="profilEmail">Belum masuk akun</p>
 <button class="addNote" style="max-width:280px;margin:10px auto 0" onclick="document.getElementById('photoInput').click()">Ganti Foto Profil</button>
 <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="uploadProfilePhoto(this)"></div>
 <button class="primary" onclick="openAuth()">Masuk / Daftar — Gratis</button>
 <div class="noteCard"><b>Tentang Kopdar.id</b><p style="font-size:13.5px;color:#555;line-height:1.6">Media sosial live, rapat, dan pembelajaran. Temu. Belajar. Bertumbuh Bersama. Semua fitur gratis, tanpa kunci premium.</p></div>
+<div class="dlCard"><h3>Download Aplikasi Kopdar.id</h3>
+<p>Pasang Kopdar.id di HP seperti aplikasi asli, atau unduh APK-nya. Gratis, semua fitur tetap terbuka.</p>
+<div class="dlRow"><button class="dlMain" onclick="installApp()">Pasang Aplikasi</button>
+<a class="dlAlt" href="kopdar.apk" download>Unduh APK</a></div></div>
 <button class="addNote" onclick="openAdsAdmin()">Kelola Iklan Feed (Admin)</button>
 <button class="addNote" onclick="logout()">Keluar Akun</button></main></section>
 
@@ -237,7 +307,7 @@ nav button.on{color:var(--or)}
 <button class="ctl" id="camBtn" onclick="toggleCam()"><span class="ci"><span class="icSvg" data-ic="video"></span></span>Kamera</button>
 <button class="ctl" onclick="document.getElementById('chatInp').focus()"><span class="ci"><span class="icSvg" data-ic="chat"></span></span>Chat</button>
 <button class="ctl" id="handBtn" onclick="toggleHand()"><span class="ci"><span class="icSvg" data-ic="hand"></span></span>Angkat Tangan</button>
-<button class="ctl" onclick="toast('Berbagi layar & catatan: gratis, segera di HP asli')"><span class="ci"><span class="icSvg" data-ic="dots"></span></span>Lainnya</button>
+<button class="ctl" onclick="openLiveMore()"><span class="ci"><span class="icSvg" data-ic="dots"></span></span>Lainnya</button>
 </div>
 <button class="leaveBtn" onclick="leaveRoom()"><span class="icSvg" data-ic="phone"></span> Keluar</button>
 </section>
@@ -248,7 +318,7 @@ nav button.on{color:var(--or)}
 <div style="flex:1"><h2 id="classTitle">Kelas Live</h2><p id="classSub">Desain UI/UX untuk Pemula</p></div>
 <span class="pillLive">● LIVE</span><span class="pillView" style="background:#f0eeea;color:#333" id="classViewers"><span class="icSvg" data-ic="eye"></span> 248</span></div>
 <main style="padding-bottom:20px">
-<div class="stage"><video id="classStageVideo" autoplay playsinline style="display:none"></video><img id="classStageImg" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="Pengajar">
+<div class="stage"><div class="stageInitial" id="classStageInitial">K</div><video id="classStageVideo" autoplay playsinline></video><img id="classStageImg" alt="Pengajar" style="display:none" onerror="this.style.display='none'">
 <span class="hostTag"><span class="icSvg" data-ic="crown"></span> Host</span><span class="hostName" id="classHostName"><span class="icSvg" data-ic="mic"></span> Pengajar</span></div>
 <div class="secHead"><h2 id="classParts">Peserta (0)</h2><a onclick="openParticipants()">Lihat Semua ›</a></div>
 <div class="onlineRow" id="classRow"></div>
@@ -290,6 +360,13 @@ nav button.on{color:var(--or)}
 <h2 id="partTitle">Peserta Live</h2><p class="tagline" id="partSub">Semua peserta yang sedang bergabung.</p>
 <div id="partList"></div>
 <div class="linkRow"><a onclick="closeParticipants()">Tutup</a></div>
+</div></div>
+<!-- INFO -->
+<div class="sheetWrap" id="infoWrap"><div class="sheet">
+<div class="logo"><div class="logoMark">K<span>›</span></div>Kopdar<b>.id</b></div>
+<h2 id="infoTitle">Info</h2><p class="tagline" id="infoSub"></p>
+<div id="infoList"></div>
+<div class="linkRow"><a onclick="closeInfo()">Tutup</a></div>
 </div></div>
 <!-- AUTH -->
 <div class="sheetWrap" id="authWrap"><div class="sheet">
@@ -370,7 +447,7 @@ document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic));
 
 const ME_ID='u'+Math.random().toString(36).slice(2,10);
 let me=JSON.parse(localStorage.getItem('kopdar_me')||'null')||{name:'Teman Kopdar',email:''};
-let filter='Semua',curRoom=null,hand=false,micOn=true,camStream=null,lastChat=0,onlineCache=[],participantsCache=[],hostId=null,roomCounts={},tilePage=0,serverRooms=[];const TILE_PAGE_SIZE=12;
+let filter='Semua',curRoom=null,hand=false,micOn=true,camOn=true,camStream=null,lastChat=0,onlineCache=[],participantsCache=[],hostId=null,roomCounts={},tilePage=0,serverRooms=[];const TILE_PAGE_SIZE=12;
 const PEOPLE=[
 {name:'Dinda',img:'https://randomuser.me/api/portraits/women/44.jpg'},
 {name:'Bagas',img:'https://randomuser.me/api/portraits/men/32.jpg'},
@@ -398,7 +475,7 @@ function setFilter(f){filter=f;renderChips();renderRooms()}
 function renderChips(){$('chips').innerHTML=['Semua','Sosial','Rapat','Pembelajaran'].map(c=>
 `<button class="chip ${filter===c?'on':''}" onclick="setFilter('${c}')">${ic(c==='Semua'?'grid':c==='Sosial'?'users':c==='Rapat'?'briefcase':'cap')} ${c}</button>`).join('')}
 function roomCard(r,small){return `<div class="roomCard ${small?'small':''}" onclick="joinRoomById('${r.id}')">
-<img class="bg" src="${r.img}" alt=""><span class="liveBadge">● LIVE</span><span class="viewers">${ic('eye')} ${roomCounts[r.id]||0} peserta</span>
+<img class="bg" src="${r.img}" alt="" loading="lazy" onerror="this.remove()"><span class="liveBadge">● LIVE</span><span class="viewers">${ic('eye')} ${roomCounts[r.id]||0} peserta</span>
 <div class="roomMeta"><h3>${r.title}</h3><p>${r.sub}</p></div><span class="freeTag">GRATIS</span></div>`}
 function renderRooms(){if(!$('searchInp'))return;const q=($('searchInp').value||'').toLowerCase();
 const list=ROOMS.filter(r=>(filter==='Semua'||r.cat===filter)&&(r.title+r.sub).toLowerCase().includes(q));
@@ -410,19 +487,19 @@ function esc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').
 function initialOf(n){return esc((String(n||'T').trim()[0]||'T').toUpperCase())}
 function renderOnline(){const real=onlineCache.filter(p=>p.id!==ME_ID);
 $('onlineRow').innerHTML=real.length?real.slice(0,30).map(p=>`<div class="person" onclick="joinRoomById('${p.room||ROOMS[0].id}')">
-<div class="wrap">${p.picture?`<img class="avatar" src="${esc(p.picture)}" alt="">`:`<div class="moreBubble">${initialOf(p.name)}</div>`}<span class="dot"></span></div><p>${esc(p.name)}</p></div>`).join('')
+<div class="wrap">${p.picture?`<img class="avatar" src="${esc(p.picture)}" alt="" onerror="this.outerHTML='<div class=\'moreBubble\'>${initialOf(p.name)}</div>'">`:`<div class="moreBubble">${initialOf(p.name)}</div>`}<span class="dot"></span></div><p>${esc(p.name)}</p></div>`).join('')
 +(real.length>30?`<div class="person"><div class="moreBubble">+${real.length-30}</div><p>lainnya</p></div>`:'')
 :'<div class="empty">Belum ada orang lain online. Ajak teman masuk Kopdar.id.</div>';
 const cls=curRoom&&curRoom.cat==='Pembelajaran'?participantsCache:onlineCache.filter(p=>p.room==='belajar-uiux');
 $('classParts').textContent='Peserta ('+cls.length+')';
 $('classViewers').innerHTML=ic('eye')+' '+cls.length;
 $('classRow').innerHTML=cls.length?cls.slice(0,30).map(p=>`<div class="person" onclick="joinRoom(curRoom&&curRoom.cat==='Pembelajaran'?curRoom:ROOMS[2])">
-<div class="wrap">${p.picture?`<img class="avatar" src="${esc(p.picture)}" alt="">`:`<div class="moreBubble">${initialOf(p.name)}</div>`}</div><p>${esc(p.name)}</p></div>`).join('')
+<div class="wrap">${p.picture?`<img class="avatar" src="${esc(p.picture)}" alt="" onerror="this.outerHTML='<div class=\'moreBubble\'>${initialOf(p.name)}</div>'">`:`<div class="moreBubble">${initialOf(p.name)}</div>`}</div><p>${esc(p.name)}</p></div>`).join('')
 +(cls.length>30?`<div class="person"><div class="moreBubble">+${cls.length-30}</div><p>lainnya</p></div>`:'')
 :'<div class="empty">Belum ada peserta kelas. Ketuk video untuk masuk live.</div>'}
 const API_BASE='https://kopdar.temandekat62.workers.dev';
 async function api(path,body){try{const r=await fetch(API_BASE+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});return await r.json()}catch(e){return null}}
-async function heartbeat(){await api('/api/presence',{id:ME_ID,name:me.name,picture:me.picture||'',room:curRoom?curRoom.id:null,hand,cam:!!camStream,mic:micOn});
+async function heartbeat(){await api('/api/presence',{id:ME_ID,name:me.name,picture:me.picture||'',room:curRoom?curRoom.id:null,hand,cam:!!camStream&&camOn,mic:micOn});
 const st=await api('/api/state?room='+(curRoom?curRoom.id:'')+'&since='+Math.min(lastChat,lastSignal||lastChat)+'&me='+ME_ID);
 if(!st)return;onlineCache=st.online||[];participantsCache=st.participants||[];hostId=st.hostId||null;roomCounts=st.roomCounts||{};
 if(st.rooms){serverRooms=st.rooms;for(const r of serverRooms)if(!ROOMS.some(x=>x.id===r.id))ROOMS.unshift({...r,viewers:'0'})}renderOnline();renderRooms();if($('partWrap').classList.contains('on'))renderParticipantList();
@@ -431,11 +508,11 @@ $('liveViewers').innerHTML=ic('eye')+' '+inRoom.length;$('partCount').textConten
 renderTiles(inRoom);renderClass(inRoom);
 (st.chats||[]).filter(c=>c.ts>lastChat).forEach(c=>{lastChat=Math.max(lastChat,c.ts);addChat(c.name,c.text);const b=$('classChatBox');if(b){b.innerHTML+=`<p><b>${esc(c.name)}:</b> ${esc(c.text)}</p>`;b.scrollTop=b.scrollHeight}});(st.signals||[]).filter(x=>x.ts>lastSignal).forEach(x=>{lastSignal=Math.max(lastSignal,x.ts);handleSignal(x)})}}
 function joinRoomById(id){joinRoom(ROOMS.find(r=>r.id===id)||ROOMS[0])}
-function joinRoom(r){curRoom=r;lastChat=0;tilePage=0;tileSig='';participantsCache=[];$('liveTitle').textContent=r.title;$('liveSub').textContent=r.sub;
+function joinRoom(r){curRoom=r;lastChat=0;tilePage=0;tileSig='';camOn=true;micOn=true;participantsCache=[{id:ME_ID,name:me.name,picture:me.picture||'',room:r.id,hand:false,cam:false,mic:true,joinedAt:Date.now()}];$('liveTitle').textContent=r.title;$('liveSub').textContent=r.sub;
 $('chatBox').innerHTML='<p style="color:#999">Kamu masuk ruangan '+r.title+' — sapa peserta lain</p>';
-$('classChatBox').innerHTML='<p style="color:#999">Kamu masuk kelas '+esc(r.title)+' — sapa pengajar dan peserta</p>';showScr(r.cat==='Pembelajaran'?'classScr':'liveScr');renderClass([]);lastSignal=Date.now()-5000;heartbeat();toast('Masuk live: '+r.title);ensureStream().then(()=>{tileSig='';heartbeat()}).catch(()=>toast('Kamera/mic belum diizinkan — izinkan supaya bisa live'))}
+$('classChatBox').innerHTML='<p style="color:#999">Kamu masuk kelas '+esc(r.title)+' — sapa pengajar dan peserta</p>';showScr(r.cat==='Pembelajaran'?'classScr':'liveScr');renderTiles(participantsCache);renderClass(participantsCache);$('partCount').textContent='Peserta (1)';lastSignal=Date.now()-5000;heartbeat();toast('Masuk live: '+r.title);ensureStream().then(()=>{tileSig='';renderTiles(participantsCache);renderClass(participantsCache);heartbeat()}).catch(()=>toast('Kamera/mic belum diizinkan — izinkan supaya bisa live'))}
 function leaveRoom(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
-closePeers();curRoom=null;hand=false;$('handBtn').classList.remove('on');heartbeat();showScr('homeScr')}
+closePeers();curRoom=null;hand=false;camOn=true;$('camBtn').classList.remove('on');$('handBtn').classList.remove('on');heartbeat();showScr('homeScr')}
 function tilePageMove(d){tilePage=Math.max(0,tilePage+d);tileSig='';renderTiles(participantsCache.length?participantsCache:onlineCache.filter(p=>curRoom&&p.room===curRoom.id))}
 function openParticipants(){renderParticipantList();$('partWrap').classList.add('on')}
 function closeParticipants(){$('partWrap').classList.remove('on')}
@@ -451,7 +528,7 @@ function renderTiles(inRoom){
 const sorted=[...inRoom].sort((a,b)=>(a.id===ME_ID?-1:b.id===ME_ID?1:(a.id===hostId?-1:b.id===hostId?1:(b.hand-a.hand)||((a.joinedAt||0)-(b.joinedAt||0)))));
 const pages=Math.max(1,Math.ceil(sorted.length/TILE_PAGE_SIZE));if(tilePage>=pages)tilePage=pages-1;
 const pageItems=sorted.slice(tilePage*TILE_PAGE_SIZE,(tilePage+1)*TILE_PAGE_SIZE);
-const sig=sorted.map(p=>p.id+p.hand+p.mic+p.cam+(p.picture||'')).join(',')+'|'+tilePage+'|'+hostId+'|'+micOn+hand+!!camStream+Object.keys(remoteStreams).join(',');
+const sig=sorted.map(p=>p.id+p.hand+p.mic+p.cam+(p.picture||'')).join(',')+'|'+tilePage+'|'+hostId+'|'+micOn+hand+camOn+!!camStream+Object.keys(remoteStreams).join(',');
 if(sig===tileSig)return;tileSig=sig;
 const n=pageItems.length,cols=n<=1?1:n<=4?2:n<=9?3:4;
 $('tiles').className='tiles cols'+cols;
@@ -460,21 +537,42 @@ $('pageInfo').textContent='Peserta '+(tilePage+1)+' / '+pages+' • '+sorted.len
 $('pagePrev').disabled=tilePage===0;$('pageNext').disabled=tilePage>=pages-1;
 const cp=$('classTilePager');if(cp){cp.className='pager'+(pages>1?' on':'');$('classPageInfo').textContent='Murid '+(tilePage+1)+' / '+pages+' • '+sorted.length+' orang';$('classPagePrev').disabled=tilePage===0;$('classPageNext').disabled=tilePage>=pages-1}
 $('meshNote').style.display=sorted.length>12?'block':'none';
-const tilesHtml=pageItems.map(p=>{const isMe=p.id===ME_ID;return `<div class="tile">
-${isMe&&camStream?'<video class="myVideo" autoplay muted playsinline></video>':(!isMe&&remoteStreams[p.id]?'<video data-peer="'+p.id+'" autoplay playsinline></video>':(p.picture?`<img src="${esc(p.picture)}" alt="">`:`<div class="initial">${initialOf(p.name)}</div>`))}
+const tilesHtml=pageItems.map(p=>{const isMe=p.id===ME_ID;
+const camOff=p.cam===false&&!isMe;
+const base=p.picture?`<img class="tilePic" src="${esc(p.picture)}" alt="" onerror="this.outerHTML='<div class=\'initial\'>${initialOf(p.name)}</div>'">`:`<div class="initial">${initialOf(p.name)}${camOff?'<small>Kamera mati</small>':''}</div>`;
+const vid=isMe&&camStream&&camOn?'<video class="myVideo" autoplay muted playsinline></video>':(!isMe&&remoteStreams[p.id]&&p.cam!==false?'<video data-peer="'+p.id+'" autoplay playsinline></video>':'');
+return `<div class="tile">${base}${vid}
 ${p.id===hostId?'<span class="crown">'+ic('crown')+'</span>':''}${p.hand?'<span class="handTag">'+ic('hand')+' Tangan</span>':''}
 <span class="nm"><span class="${p.mic!==false?'':'micOff'}">${p.mic!==false?ic('mic'):ic('micOff')}</span>${esc(p.name)}${isMe?' (Kamu)':''}${p.id===hostId?' (Host)':''}</span></div>`}).join('')
 ||'<div class="empty" style="color:#aaa">Menunggu peserta bergabung…</div>';
 $('tiles').innerHTML=tilesHtml;const ct=$('classTiles');if(ct){ct.className='tiles cols'+cols;ct.innerHTML=tilesHtml}
-if(camStream){document.querySelectorAll('.myVideo').forEach(v=>{if(v.srcObject!==camStream)v.srcObject=camStream})}
-document.querySelectorAll('video[data-peer]').forEach(v=>{const rs=remoteStreams[v.dataset.peer];if(rs&&v.srcObject!==rs)v.srcObject=rs})}
+if(camStream&&camOn){document.querySelectorAll('.myVideo').forEach(v=>attachVideo(v,camStream))}
+document.querySelectorAll('video[data-peer]').forEach(v=>{const rs=remoteStreams[v.dataset.peer];if(rs)attachVideo(v,rs)})}
+function attachVideo(v,stream){if(v.srcObject!==stream){v.srcObject=stream;v.classList.remove('ready')}
+ const show=()=>{if(v.videoWidth>0)v.classList.add('ready')};
+ v.onloadeddata=show;v.onplaying=show;v.oncanplay=show;
+ v.onemptied=()=>v.classList.remove('ready');
+ const pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(()=>{});
+ if(v.readyState>=2)show();
+ /* cek berkala: frame asli ada -> tampil, tidak ada -> avatar tetap terlihat, bukan hitam */
+ clearInterval(v._chk);let tries=0;v._chk=setInterval(()=>{tries++;
+  if(v.videoWidth>0&&v.readyState>=2){v.classList.add('ready');clearInterval(v._chk)}
+  else if(tries>20)clearInterval(v._chk)},400)}
 function addChat(name,text){const b=$('chatBox');b.innerHTML+=`<p><b>${name}:</b> ${text.replace(/</g,'&lt;')}</p>`;b.scrollTop=b.scrollHeight}
 async function sendChat(){const inp=$('chatInp'),text=inp.value.trim();if(!text||!curRoom)return;inp.value='';
 addChat(me.name,text);await api('/api/chat',{room:curRoom.id,name:me.name,text})}
 async function toggleMic(){micOn=!micOn;if(micOn&&curRoom&&!camStream){try{await ensureStream()}catch(e){toast('Izin mic/kamera ditolak')}}if(camStream)camStream.getAudioTracks().forEach(t=>t.enabled=micOn);$('micBtn').className='ctl '+(micOn?'on':'off');tileSig='';toast(micOn?'Mic menyala':'Mic mati');heartbeat()}
-async function toggleCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;$('camBtn').classList.remove('on');closePeers();tileSig='';heartbeat();return}
-try{await ensureStream();Object.values(peers).forEach(pc=>{if(!pc.getSenders().length)camStream.getTracks().forEach(t=>pc.addTrack(t,camStream))});tileSig='';toast('Kamera menyala');heartbeat()}
-catch(e){toast('Izin kamera ditolak di browser ini')}}
+async function toggleCam(){
+ if(camStream&&camOn){camOn=false;camStream.getVideoTracks().forEach(t=>t.enabled=false);
+  $('camBtn').classList.remove('on');const cb=$('classCamBtn');if(cb)cb.classList.remove('on');
+  tileSig='';toast('Kamera mati — avatar tampil');heartbeat();return}
+ try{await ensureStream();camOn=true;camStream.getVideoTracks().forEach(t=>t.enabled=true);
+  Object.values(peers).forEach(pc=>{const vt=camStream.getVideoTracks()[0];
+   const sender=pc.getSenders().find(x=>x.track&&x.track.kind==='video');
+   if(sender&&vt)sender.replaceTrack(vt).catch(()=>{});else if(vt)pc.addTrack(vt,camStream)});
+  $('camBtn').classList.add('on');const cb=$('classCamBtn');if(cb)cb.classList.add('on');
+  tileSig='';toast('Kamera menyala');heartbeat()}
+ catch(e){toast('Izin kamera ditolak di browser ini')}}
 function toggleHand(){hand=!hand;$('handBtn').classList.toggle('on',hand);toast(hand?'Tangan diangkat <span class="icSvg" data-ic="hand"></span>':'Tangan diturunkan');heartbeat()}
 function classTab(note){$('tabNote').classList.toggle('on',note);$('tabMat').classList.toggle('on',!note);
 $('notePane').style.display=note?'block':'none';$('matPane').style.display=note?'none':'block'}
@@ -486,11 +584,13 @@ function renderClass(inRoom){if(!curRoom||curRoom.cat!=='Pembelajaran')return;
 $('classTitle').textContent=curRoom.title;$('classSub').textContent=curRoom.sub;
 const host=inRoom.find(p=>p.id===hostId)||inRoom[0];
 $('classHostName').innerHTML=ic('mic')+' '+esc(host?host.name:me.name)+' — Pengajar'+(host&&host.id===ME_ID?' (Kamu)':'');
-const v=$('classStageVideo'),img=$('classStageImg');let stream=null,muted=false;
-if(host&&host.id===ME_ID&&camStream){stream=camStream;muted=true}
-else if(host&&remoteStreams[host.id])stream=remoteStreams[host.id];
-if(stream){v.style.display='block';img.style.display='none';v.muted=muted;if(v.srcObject!==stream)v.srcObject=stream}
-else{v.style.display='none';img.style.display='block';if(host&&host.picture)img.src=host.picture}
+const v=$('classStageVideo'),img=$('classStageImg'),ini=$('classStageInitial');let stream=null,muted=false;
+if(host&&host.id===ME_ID&&camStream&&camOn){stream=camStream;muted=true}
+else if(host&&host.id!==ME_ID&&remoteStreams[host.id]&&host.cam!==false)stream=remoteStreams[host.id];
+if(ini)ini.textContent=initialOf(host?host.name:me.name);
+if(stream){img.style.display='none';v.muted=muted;attachVideo(v,stream)}
+else{v.classList.remove('ready');if(v.srcObject)v.srcObject=null;
+ if(host&&host.picture){img.src=host.picture;img.style.display='block'}else img.style.display='none'}
 $('classParts').textContent='Peserta ('+inRoom.length+')';
 $('classViewers').innerHTML=ic('eye')+' '+inRoom.length}
 async function sendClassChat(){const inp=$('classChatInp'),text=inp.value.trim();if(!text||!curRoom)return;inp.value='';
@@ -545,13 +645,14 @@ localStorage.setItem('kopdar_users',JSON.stringify(users));
 saveMe(users[email].name,email);closeAuth();backAuth();toast('Kata sandi diganti, berhasil masuk')}
 function logout(){localStorage.removeItem('kopdar_token');me={name:'Teman Kopdar',email:'',picture:''};saveMe(me.name,'');toast('Sudah keluar akun')}
 $('videoGrid').innerHTML=VIDEOS.map(v=>`<div class="roomCard small" onclick="joinRoom(ROOMS[0])">
-<img class="bg" src="${v.img}" alt=""><span class="liveBadge">${ic('play')} VIDEO</span>
+<img class="bg" src="${v.img}" alt="" loading="lazy" onerror="this.remove()"><span class="liveBadge">${ic('play')} VIDEO</span>
 <div class="roomMeta"><h3>${v.t}</h3></div><span class="freeTag">GRATIS</span></div>`).join('');
 
 /* live WebRTC antar peserta: semua yang online bisa ikut live */
 let peers={},remoteStreams={},pendingIce={},lastSignal=0,tileSig='';
 async function ensureStream(){if(camStream)return camStream;
- camStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+ camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:true});
+ camStream.getVideoTracks().forEach(t=>t.enabled=camOn);
  camStream.getAudioTracks().forEach(t=>t.enabled=micOn);
  $('camBtn').classList.add('on');return camStream}
 function pcFor(peerId){if(peers[peerId])return peers[peerId];
@@ -559,8 +660,11 @@ function pcFor(peerId){if(peers[peerId])return peers[peerId];
  peers[peerId]=pc;
  if(camStream)camStream.getTracks().forEach(t=>pc.addTrack(t,camStream));
  pc.onicecandidate=e=>{if(e.candidate&&curRoom)api('/api/signal',{room:curRoom.id,from:ME_ID,to:peerId,data:{ice:e.candidate}})};
- pc.ontrack=e=>{remoteStreams[peerId]=e.streams[0];tileSig='';heartbeat()};
- pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState)){delete remoteStreams[peerId]}};
+ pc.ontrack=e=>{const st=e.streams[0];remoteStreams[peerId]=st;tileSig='';
+  if(e.track){e.track.onmute=()=>{tileSig='';heartbeat()};e.track.onunmute=()=>{tileSig='';heartbeat()};
+   e.track.onended=()=>{delete remoteStreams[peerId];tileSig='';heartbeat()}}
+  heartbeat()};
+ pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState)){delete remoteStreams[peerId];tileSig=''}};
  return pc}
 async function connectPeers(inRoom){if(!curRoom)return;const allowed=new Set(inRoom.map(p=>p.id));Object.keys(peers).forEach(id=>{if(!allowed.has(id)){try{peers[id].close()}catch(e){}delete peers[id];delete remoteStreams[id]}});
  const videoPeers=[...inRoom].filter(p=>p.id!==ME_ID).sort((a,b)=>(a.id===hostId?-1:b.id===hostId?1:(b.hand-a.hand)||((a.joinedAt||0)-(b.joinedAt||0)))).slice(0,11);
@@ -706,7 +810,7 @@ try{const d=await api('/api/posts');const list=(d&&d.posts)||[];
   <div class="postHead">${p.picture?`<img class="avatar" width="38" height="38" src="${esc(p.picture)}" alt="">`:`<div class="initial" style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff1e6;color:var(--or);font-weight:900">${initialOf(p.name)}</div>`}
   <div><b>${esc(p.name)}</b><p>${new Date(p.ts).toLocaleString('id-ID')} • Publik • Gratis</p></div></div>
   ${p.text?`<div class="postText">${esc(p.text)}</div>`:''}
-  ${p.video?`<video controls playsinline preload="metadata" src="${API_BASE}/api/posts/${p.id}/video"></video>`:''}
+  ${p.video?`<video controls playsinline preload="metadata" src="${API_BASE}/api/posts/${p.id}/video" onloadedmetadata="if(this.duration>0.2){try{this.currentTime=0.1}catch(e){}}"></video>`:''}
   <div class="comments"><h4>Komentar (${comments.length})</h4>
   ${comments.length?comments.map(c=>`<div class="comment">${c.picture?`<img src="${esc(c.picture)}" alt="">`:`<div class="initial">${initialOf(c.name)}</div>`}
   <div><p><b>${esc(c.name)}</b> ${esc(c.text)}</p><small>${new Date(c.ts).toLocaleString('id-ID')}</small></div></div>`).join('')
@@ -716,6 +820,56 @@ try{const d=await api('/api/posts');const list=(d&&d.posts)||[];
  </div>`})):(ADS.length?adCard(ADS[0]):'')+'<div class="empty">Belum ada postingan. Jadi yang pertama, gratis.</div>';
  watchAdImpressions();
 }catch(e){$('postList').innerHTML='<div class="empty">Postingan gagal dimuat, cek koneksi.</div>'}}
+
+/* menu yang tadinya mati sekarang berfungsi */
+function cycleFilter(){const cats=['Semua','Sosial','Rapat','Pembelajaran'];
+ setFilter(cats[(cats.indexOf(filter)+1)%cats.length]);toast('Filter: '+filter)}
+function openInfo(title,sub,html){$('infoTitle').textContent=title;$('infoSub').textContent=sub;
+ $('infoList').innerHTML=html;$('infoWrap').classList.add('on')}
+function closeInfo(){$('infoWrap').classList.remove('on')}
+function openNotif(){const rooms=ROOMS.slice(0,6);
+ openInfo('Notifikasi','Room live dan kelas yang bisa kamu masuki sekarang — gratis.',
+ rooms.map(r=>`<div class="sched" onclick="closeInfo();joinRoomById('${r.id}')"><div class="ic">${ic(r.cat==='Pembelajaran'?'cap':r.cat==='Rapat'?'briefcase':'users')}</div>
+ <div style="flex:1;min-width:0"><h4>${esc(r.title)}</h4><p>${esc(r.sub)} • ${roomCounts[r.id]||0} peserta</p></div><span style="color:#bbb">›</span></div>`).join(''))}
+function openOnlineList(){const real=onlineCache.filter(p=>p.id!==ME_ID);
+ openInfo('Sedang Online ('+real.length+')','Ketuk nama untuk masuk room yang sama.',
+ real.length?real.map(p=>`<div class="partRow" onclick="closeInfo();joinRoomById('${p.room||ROOMS[0].id}')" style="cursor:pointer">
+ ${p.picture?`<img src="${esc(p.picture)}" alt="" onerror="this.outerHTML='<div class=\'initial\'>${initialOf(p.name)}</div>'">`:`<div class="initial">${initialOf(p.name)}</div>`}
+ <div><b>${esc(p.name)}</b><p>${p.room?'Sedang live':'Online'} • ketuk untuk bergabung</p></div></div>`).join('')
+ :'<div class="empty">Belum ada orang lain online. Ajak teman masuk Kopdar.id.</div>')}
+function openLiveMore(){openInfo('Lainnya','Semua gratis untuk peserta ruangan.',
+ `<button class="menuChoice" onclick="closeInfo();shareScreen()">Berbagi Layar<small>Tampilkan layarmu ke peserta ruangan</small></button>
+  <button class="menuChoice" onclick="closeInfo();openParticipants()">Lihat Semua Peserta<small>Daftar lengkap peserta live</small></button>
+  <button class="menuChoice" onclick="closeInfo();addNote()">Tambah Catatan<small>Catatan ruangan / kelas</small></button>`)}
+async function shareScreen(){if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia)
+  return toast('Berbagi layar tidak didukung browser HP ini');
+ try{const ds=await navigator.mediaDevices.getDisplayMedia({video:true});
+  const track=ds.getVideoTracks()[0];
+  Object.values(peers).forEach(pc=>{const sender=pc.getSenders().find(x=>x.track&&x.track.kind==='video');
+   if(sender)sender.replaceTrack(track).catch(()=>{})});
+  track.onended=()=>{const vt=camStream&&camStream.getVideoTracks()[0];
+   Object.values(peers).forEach(pc=>{const sender=pc.getSenders().find(x=>x.track&&x.track.kind==='video');
+    if(sender&&vt)sender.replaceTrack(vt).catch(()=>{})});toast('Berbagi layar selesai')};
+  toast('Layar dibagikan ke peserta');
+ }catch(e){toast('Berbagi layar dibatalkan')}}
+/* Download Aplikasi: PWA + APK */
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+async function installApp(){
+ if(deferredInstall){deferredInstall.prompt();
+  const choice=await deferredInstall.userChoice.catch(()=>null);
+  if(choice&&choice.outcome==='accepted')toast('Kopdar.id terpasang di HP');
+  deferredInstall=null;return}
+ if(window.matchMedia('(display-mode: standalone)').matches)
+  return toast('Kopdar.id sudah terpasang sebagai aplikasi');
+ openInfo('Download Aplikasi Kopdar.id','Dua cara pasang, dua-duanya gratis.',
+ `<button class="menuChoice" onclick="closeInfo();document.querySelector('a[href=\'kopdar.apk\']').click()">Unduh APK Kopdar.id<small>File aplikasi Android, pasang langsung di HP</small></button>
+  <div class="noteCard"><b>Pasang dari browser</b><p style="font-size:13.5px;color:#555;line-height:1.6">
+  Ketuk menu titik tiga di Chrome, lalu <b>Tambahkan ke layar utama</b> / <b>Instal aplikasi</b>.
+  Ikon Kopdar.id muncul di HP seperti aplikasi asli.</p></div>`)}
+if('serviceWorker' in navigator&&location.protocol==='https:')
+ navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 renderChips();loadPosts();setInterval(loadPosts,30000);renderRooms();renderSched('schedList');renderSched('schedList2');renderSched('schedList3');
 saveMe(me.name,me.email);renderOnline();heartbeat();setInterval(heartbeat,4000);
 window.addEventListener('beforeunload',()=>{navigator.sendBeacon&&navigator.sendBeacon(API_BASE+'/api/presence',JSON.stringify({id:ME_ID,leave:true}))});
