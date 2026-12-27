@@ -685,10 +685,33 @@ function saveOwnerRoom(id,data){ownerRooms[id]={...(ownerRooms[id]||{}),...data}
 const roomToken=id=>joinTokens[id]||'';
 function updateHostButtons(){const own=!!(curRoom&&ownerRooms[curRoom.id]&&ownerRooms[curRoom.id].ownerToken);
 const a=$('manageRoomBtn');if(a)a.style.display=own?'':'none';const b=$('classManageBtn');if(b)b.style.display=own?'':'none'}
-async function heartbeat(){const pr=await api('/api/presence',{id:ME_ID,name:me.name,picture:me.picture||'',room:curRoom?curRoom.id:null,hand,cam:!!camStream&&camOn,mic:micOn,joinToken:curRoom?roomToken(curRoom.id):''});
-if(curRoom&&pr&&(pr.locked||pr.closed)){toast(pr.error||'Room terkunci');const r=curRoom;curRoom=null;closePeers();if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}showScr('homeScr');return}
-const st=await api('/api/state?room='+(curRoom?curRoom.id:'')+'&since='+Math.min(lastChat,lastSignal||lastChat)+'&me='+ME_ID+'&joinToken='+(curRoom?encodeURIComponent(roomToken(curRoom.id)):''));
-if(!st)return;onlineCache=st.online||[];participantsCache=st.participants||[];hostId=st.hostId||null;roomCounts=st.roomCounts||{};
+/* hemat kuota: live pakai WebSocket (tanpa polling), beranda 1 request
+   gabungan tiap 45 detik, berhenti saat tab tersembunyi. */
+let roomWS=null,wsRoomId=null,lastDirSync=0,lastHomeSync=0,lastRoomSync=0,wsRetry=null;
+function presenceBody(){return{id:ME_ID,name:me.name,picture:me.picture||'',room:curRoom?curRoom.id:null,hand,cam:!!camStream&&camOn,mic:micOn,joinToken:curRoom?roomToken(curRoom.id):''}}
+function wsSend(obj){if(roomWS&&roomWS.readyState===1){try{roomWS.send(JSON.stringify(obj));return true}catch(e){}}return false}
+function closeRoomWS(){if(wsRetry){clearTimeout(wsRetry);wsRetry=null}if(roomWS){try{roomWS.close()}catch(e){}roomWS=null;wsRoomId=null}}
+function connectRoomWS(r){
+ if(roomWS&&(roomWS.readyState===0||roomWS.readyState===1)&&wsRoomId===r.id)return;
+ closeRoomWS();wsRoomId=r.id;
+ const q=new URLSearchParams({room:r.id,id:ME_ID,name:me.name,picture:me.picture||'',joinToken:roomToken(r.id),hand:hand?'1':'0',cam:(camStream&&camOn)?'1':'0',mic:micOn?'1':'0'});
+ let ws;try{ws=new WebSocket(API_BASE.replace('https://','wss://')+'/api/ws?'+q)}catch(e){return}
+ roomWS=ws;
+ ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}
+  if(m.type==='state')applyState(m);
+  else if(m.type==='participants'){participantsCache=m.participants||participantsCache;hostId=m.hostId||hostId;
+   if(curRoom){const inRoom=participantsCache;const pcnt=m.participantCount||inRoom.length;
+    $('liveViewers').innerHTML=ic('eye')+' '+pcnt;$('partCount').textContent='Peserta ('+pcnt+')';
+    connectPeers(inRoom);renderTiles(inRoom);renderClass(inRoom);
+    if($('partWrap').classList.contains('on'))renderParticipantList()}}
+  else if(m.type==='chat'&&m.chat){lastChat=Math.max(lastChat,m.chat.ts);addChat(m.chat.name,m.chat.text);
+   const b=$('classChatBox');if(b){b.innerHTML+=`<p><b>${esc(m.chat.name)}:</b> ${esc(m.chat.text)}</p>`;b.scrollTop=b.scrollHeight}}
+  else if(m.type==='signal'&&m.signal){lastSignal=Math.max(lastSignal,m.signal.ts);handleSignal(m.signal)}};
+ ws.onclose=()=>{if(roomWS===ws){roomWS=null}
+  if(curRoom&&wsRoomId===curRoom.id&&!document.hidden){wsRetry=setTimeout(()=>{if(curRoom)connectRoomWS(curRoom)},8000)}};
+ ws.onerror=()=>{try{ws.close()}catch(e){}};
+}
+function applyState(st){onlineCache=st.online||[];participantsCache=st.participants||[];hostId=st.hostId||null;roomCounts=st.roomCounts||{};
 if(st.rooms){serverRooms=st.rooms;const sids=new Set(serverRooms.map(r=>r.id));
 for(let i=ROOMS.length-1;i>=0;i--)if(ROOMS[i]._server&&!sids.has(ROOMS[i].id))ROOMS.splice(i,1);
 for(const r of serverRooms){const ex=ROOMS.find(x=>x.id===r.id);if(ex)Object.assign(ex,r,{_server:true});else ROOMS.unshift({...r,viewers:'0',_server:true})}
@@ -697,6 +720,30 @@ if(curRoom){const inRoom=participantsCache.length?participantsCache:onlineCache.
 const pcnt=st.participantCount||inRoom.length;$('liveViewers').innerHTML=ic('eye')+' '+pcnt;$('partCount').textContent='Peserta ('+pcnt+')';connectPeers(inRoom);
 renderTiles(inRoom);renderClass(inRoom);
 (st.chats||[]).filter(c=>c.ts>lastChat).forEach(c=>{lastChat=Math.max(lastChat,c.ts);addChat(c.name,c.text);const b=$('classChatBox');if(b){b.innerHTML+=`<p><b>${esc(c.name)}:</b> ${esc(c.text)}</p>`;b.scrollTop=b.scrollHeight}});(st.signals||[]).filter(x=>x.ts>lastSignal).forEach(x=>{lastSignal=Math.max(lastSignal,x.ts);handleSignal(x)})}}
+async function heartbeat(forceDir){
+ if(document.hidden&&!curRoom)return;
+ const now=Date.now();
+ if(curRoom){
+  connectRoomWS(curRoom);
+  if(roomWS&&roomWS.readyState===1){
+   wsSend({type:'presence',name:me.name,picture:me.picture||'',hand,cam:!!camStream&&camOn,mic:micOn});
+   if(forceDir||now-lastDirSync>60000){lastDirSync=now;api('/api/home-sync',presenceBody())}
+   return;
+  }
+  /* fallback tanpa WebSocket: 1 request gabungan tiap 15 detik */
+  if(!forceDir&&now-lastRoomSync<14000)return;
+  lastRoomSync=now;
+  const dir=!!forceDir||now-lastDirSync>60000;if(dir)lastDirSync=now;
+  const st=await api('/api/room-sync',{...presenceBody(),since:Math.min(lastChat,lastSignal||lastChat),dir});
+  if(st&&(st.locked||st.closed)){toast(st.error||'Room terkunci');curRoom=null;closeRoomWS();closePeers();if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}showScr('homeScr');return}
+  if(st)applyState(st);
+  return;
+ }
+ if(!forceDir&&now-lastHomeSync<44000)return;
+ lastHomeSync=now;lastDirSync=now;
+ const st=await api('/api/home-sync',presenceBody());
+ if(st)applyState(st);
+}
 function joinRoomById(id){joinRoom(ROOMS.find(r=>r.id===id)||ROOMS[0])}
 async function ensureRoomAccess(r){
  if(!r.locked)return true;
@@ -711,10 +758,10 @@ async function ensureRoomAccess(r){
  saveJoinToken(r.id,d.joinToken);toast('Kode benar, masuk live');return true}
 async function joinRoom(r){if(!await ensureRoomAccess(r))return;curRoom=r;updateHostButtons();lastChat=0;tilePage=0;tileSig='';camOn=true;micOn=true;participantsCache=[{id:ME_ID,name:me.name,picture:me.picture||'',room:r.id,hand:false,cam:false,mic:true,joinedAt:Date.now()}];$('liveTitle').textContent=r.title;$('liveSub').textContent=r.sub;
 $('chatBox').innerHTML='<p style="color:#999">Kamu masuk ruangan '+esc(r.title)+' — sapa peserta lain</p>';
-$('classChatBox').innerHTML='<p style="color:#999">Kamu masuk kelas '+esc(r.title)+' — sapa pengajar dan peserta</p>';showScr(r.cat==='Pembelajaran'?'classScr':'liveScr');renderTiles(participantsCache);renderClass(participantsCache);$('partCount').textContent='Peserta (1)';lastSignal=Date.now()-5000;heartbeat();toast('Masuk live: '+r.title);ensureStream().then(()=>{tileSig='';renderTiles(participantsCache);renderClass(participantsCache);heartbeat()}).catch(()=>toast('Kamera/mic belum diizinkan — izinkan supaya bisa live'))}
-function leaveRoom(){const r=curRoom;if(r)api('/api/presence',{id:ME_ID,room:r.id,leave:true});
+$('classChatBox').innerHTML='<p style="color:#999">Kamu masuk kelas '+esc(r.title)+' — sapa pengajar dan peserta</p>';showScr(r.cat==='Pembelajaran'?'classScr':'liveScr');renderTiles(participantsCache);renderClass(participantsCache);$('partCount').textContent='Peserta (1)';lastSignal=Date.now()-5000;connectRoomWS(r);heartbeat(true);toast('Masuk live: '+r.title);ensureStream().then(()=>{tileSig='';renderTiles(participantsCache);renderClass(participantsCache);heartbeat()}).catch(()=>toast('Kamera/mic belum diizinkan — izinkan supaya bisa live'))}
+function leaveRoom(){const r=curRoom;closeRoomWS();if(r)api('/api/room-sync',{id:ME_ID,room:r.id,leave:true,dir:true});
 if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
-closePeers();curRoom=null;hand=false;camOn=true;$('camBtn').classList.remove('on');$('handBtn').classList.remove('on');heartbeat();showScr('homeScr')}
+closePeers();curRoom=null;hand=false;camOn=true;$('camBtn').classList.remove('on');$('handBtn').classList.remove('on');lastHomeSync=0;heartbeat(true);showScr('homeScr')}
 function tilePageMove(d){tilePage=Math.max(0,tilePage+d);tileSig='';renderTiles(participantsCache.length?participantsCache:onlineCache.filter(p=>curRoom&&p.room===curRoom.id))}
 function openParticipants(){renderParticipantList();$('partWrap').classList.add('on')}
 function closeParticipants(){$('partWrap').classList.remove('on')}
@@ -762,7 +809,7 @@ function attachVideo(v,stream){if(v.srcObject!==stream){v.srcObject=stream;v.cla
   else if(tries>20)clearInterval(v._chk)},400)}
 function addChat(name,text){const b=$('chatBox');b.innerHTML+=`<p><b>${name}:</b> ${text.replace(/</g,'&lt;')}</p>`;b.scrollTop=b.scrollHeight}
 async function sendChat(){const inp=$('chatInp'),text=inp.value.trim();if(!text||!curRoom)return;inp.value='';
-addChat(me.name,text);await api('/api/chat',{room:curRoom.id,id:ME_ID,name:me.name,text,joinToken:roomToken(curRoom.id)})}
+addChat(me.name,text);if(!wsSend({type:'chat',text}))if(!wsSend({type:'chat',text}))await api('/api/chat',{room:curRoom.id,id:ME_ID,name:me.name,text,joinToken:roomToken(curRoom.id)})}
 async function toggleMic(){micOn=!micOn;if(micOn&&curRoom&&!camStream){try{await ensureStream()}catch(e){toast('Izin mic/kamera ditolak')}}if(camStream)camStream.getAudioTracks().forEach(t=>t.enabled=micOn);$('micBtn').className='ctl '+(micOn?'on':'off');tileSig='';toast(micOn?'Mic menyala':'Mic mati');heartbeat()}
 async function toggleCam(){
  if(camStream&&camOn){camOn=false;camStream.getVideoTracks().forEach(t=>t.enabled=false);
@@ -805,7 +852,7 @@ $('classParts').textContent='Peserta ('+inRoom.length+')';
 $('classViewers').innerHTML=ic('eye')+' '+inRoom.length}
 async function sendClassChat(){const inp=$('classChatInp'),text=inp.value.trim();if(!text||!curRoom)return;inp.value='';
 const b=$('classChatBox');b.innerHTML+=`<p><b>${esc(me.name)}:</b> ${esc(text)}</p>`;b.scrollTop=b.scrollHeight;
-await api('/api/chat',{room:curRoom.id,id:ME_ID,name:me.name,text,joinToken:roomToken(curRoom.id)})}
+if(!wsSend({type:'chat',text}))await api('/api/chat',{room:curRoom.id,id:ME_ID,name:me.name,text,joinToken:roomToken(curRoom.id)})}
 function createRoomPrompt(){const sel=$('roomCat');
 sel.innerHTML=CATS.slice(1).map(c=>`<option value="${c}">${c}</option>`).join('');
 if(filter!=='Semua')sel.value=filter;
@@ -924,7 +971,7 @@ function pcFor(peerId){if(peers[peerId])return peers[peerId];
  const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443'],username:'openrelayproject',credential:'openrelayproject'}]});
  peers[peerId]=pc;
  if(camStream)camStream.getTracks().forEach(t=>pc.addTrack(t,camStream));
- pc.onicecandidate=e=>{if(e.candidate&&curRoom)api('/api/signal',{room:curRoom.id,from:ME_ID,to:peerId,data:{ice:e.candidate},joinToken:roomToken(curRoom.id)})};
+ pc.onicecandidate=e=>{if(e.candidate&&curRoom&&!wsSend({type:'signal',to:peerId,data:{ice:e.candidate}}))api('/api/signal',{room:curRoom.id,from:ME_ID,to:peerId,data:{ice:e.candidate},joinToken:roomToken(curRoom.id)})};
  pc.ontrack=e=>{const st=e.streams[0];remoteStreams[peerId]=st;tileSig='';
   if(e.track){e.track.onmute=()=>{tileSig='';heartbeat()};e.track.onunmute=()=>{tileSig='';heartbeat()};
    e.track.onended=()=>{delete remoteStreams[peerId];tileSig='';heartbeat()}}
@@ -936,12 +983,12 @@ async function connectPeers(inRoom){if(!curRoom)return;const allowed=new Set(inR
  for(const p of videoPeers){
   if(ME_ID<p.id&&!peers[p.id]){try{await ensureStream()}catch(e){}
    const pc=pcFor(p.id);const offer=await pc.createOffer();await pc.setLocalDescription(offer);
-   api('/api/signal',{room:curRoom.id,from:ME_ID,to:p.id,data:{sdp:pc.localDescription},joinToken:roomToken(curRoom.id)})}}}
+   (wsSend({type:'signal',to:p.id,data:{sdp:pc.localDescription}})||api('/api/signal',{room:curRoom.id,from:ME_ID,to:p.id,data:{sdp:pc.localDescription},joinToken:roomToken(curRoom.id)}))}}}
 async function handleSignal(s){const pc=pcFor(s.from);const d=s.data||{};
  try{if(d.sdp&&d.sdp.type==='offer'){try{await ensureStream()}catch(e){}
    if(!pc.getSenders().length&&camStream)camStream.getTracks().forEach(t=>pc.addTrack(t,camStream));
    await pc.setRemoteDescription(d.sdp);for(const c of (pendingIce[s.from]||[]))await pc.addIceCandidate(c).catch(()=>{});pendingIce[s.from]=[];const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
-   api('/api/signal',{room:curRoom.id,from:ME_ID,to:s.from,data:{sdp:pc.localDescription},joinToken:roomToken(curRoom.id)})}
+   (wsSend({type:'signal',to:s.from,data:{sdp:pc.localDescription}})||api('/api/signal',{room:curRoom.id,from:ME_ID,to:s.from,data:{sdp:pc.localDescription},joinToken:roomToken(curRoom.id)}))}
   else if(d.sdp&&d.sdp.type==='answer'){await pc.setRemoteDescription(d.sdp);for(const c of (pendingIce[s.from]||[]))await pc.addIceCandidate(c).catch(()=>{});pendingIce[s.from]=[]}
   else if(d.ice){if(pc.remoteDescription)await pc.addIceCandidate(d.ice);else(pendingIce[s.from]=pendingIce[s.from]||[]).push(d.ice)}}catch(e){}}
 function closePeers(){Object.values(peers).forEach(pc=>{try{pc.close()}catch(e){}});peers={};remoteStreams={};tileSig=''}
@@ -1162,11 +1209,11 @@ async function installApp(){
 if('serviceWorker' in navigator&&location.protocol==='https:')
  navigator.serviceWorker.register('sw.js').catch(()=>{});
 
-renderChips();loadPosts();setInterval(loadPosts,30000);renderRooms();renderSched('schedList');renderSched('schedList2');renderSched('schedList3');
-applyMe();restoreSession();if(me.email)api('/api/users/register',{name:me.name,email:me.email,picture:me.picture||''});renderOnline();heartbeat();setInterval(()=>{if(!document.hidden||curRoom)heartbeat()},4000);
+renderChips();loadPosts();setInterval(()=>{if(!document.hidden)loadPosts()},120000);renderRooms();renderSched('schedList');renderSched('schedList2');renderSched('schedList3');
+applyMe();restoreSession();if(me.email)api('/api/users/register',{name:me.name,email:me.email,picture:me.picture||''});renderOnline();heartbeat(true);setInterval(()=>{if(!document.hidden)heartbeat()},5000);
 window.addEventListener('beforeunload',()=>{if(savedSession&&savedSession.user&&savedSession.user.email)
 try{localStorage.setItem('kopdar_session',JSON.stringify(savedSession))}catch(e){}
 navigator.sendBeacon&&navigator.sendBeacon(API_BASE+'/api/presence',JSON.stringify({id:ME_ID,leave:true}))});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&savedSession&&savedSession.user&&savedSession.user.email)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastHomeSync=0;heartbeat()}if(document.hidden&&savedSession&&savedSession.user&&savedSession.user.email)
 try{localStorage.setItem('kopdar_session',JSON.stringify(savedSession))}catch(e){}});
 </script></body></html>
