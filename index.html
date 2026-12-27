@@ -135,6 +135,20 @@ nav button.on{color:var(--or)}
 .postCard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}.postCard video{width:100%;border-radius:13px;max-height:420px;background:#000}.postHead{display:flex;gap:10px;align-items:center;margin-bottom:9px}.postHead b{font-size:14px}.postHead p{margin:0;color:var(--mut);font-size:11.5px}.postText{font-size:14.5px;line-height:1.55;margin:6px 0 10px;white-space:pre-wrap;word-break:break-word}.menuChoice{width:100%;text-align:left;background:#fff;border:1.5px solid #e7e7e7;border-radius:14px;padding:16px;font-size:15px;font-weight:700;margin-bottom:11px;cursor:pointer}.menuChoice small{display:block;color:var(--mut);font-weight:500;margin-top:3px;font-size:12.5px}
 .icSvg{display:inline-flex;align-items:center;justify-content:center;line-height:0}.icSvg svg{width:20px;height:20px}
 .ctl .ci svg{width:23px;height:23px}nav .ni svg{width:22px;height:22px}.tile .nm svg{width:13px;height:13px}.tile .crown svg{width:16px;height:16px;color:#facc15}.viewers svg,.pillView svg{width:13px;height:13px;vertical-align:-2px}.chip svg{width:15px;height:15px;vertical-align:-3px}.sched .ic svg{width:21px;height:21px;color:var(--or)}.handTag svg{width:11px;height:11px;vertical-align:-1px}.hostTag svg,.hostName svg{width:13px;height:13px;vertical-align:-2px}.leaveBtn svg{width:18px;height:18px;vertical-align:-3px;margin-right:8px}.iconBtn svg{width:19px;height:19px}.filterBtn svg{width:20px;height:20px}.liveBadge svg{width:11px;height:11px;vertical-align:-1px}
+
+/* feed iklan: kartu Bersponsor rapi di feed, tidak menutupi live/video/menu */
+.adCard{background:#fff;border:1.5px solid #f3d9c2;border-radius:18px;padding:14px;margin-bottom:12px;position:relative}
+.adHead{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.adPill{background:#fff1e6;color:var(--or);font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:11px;letter-spacing:.4px;text-transform:uppercase}
+.adHead small{color:var(--mut);font-size:11.5px}
+.adCard img.adImg{width:100%;height:170px;object-fit:cover;border-radius:13px;display:block;margin-bottom:10px}
+.adCard h3{margin:0 0 4px;font-size:16px;letter-spacing:-.3px}
+.adCard p{margin:0 0 11px;color:#555;font-size:13.5px;line-height:1.55}
+.adCta{display:inline-flex;align-items:center;gap:7px;background:#161616;color:#fff;border:none;border-radius:22px;padding:10px 18px;font-weight:800;font-size:13.5px;cursor:pointer}
+.adCta svg{width:15px;height:15px}
+.adAdminRow{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:9px}
+.adAdminRow b{font-size:13.5px}.adAdminRow p{margin:1px 0 0;color:var(--mut);font-size:11.5px}
+.adAdminRow button{border:1.5px solid #e7e7e7;background:#fff;border-radius:16px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer}
 </style></head>
 <body><div id="phone">
 
@@ -179,8 +193,28 @@ nav button.on{color:var(--or)}
 <p class="sub" id="profilEmail">Belum masuk akun</p></div>
 <button class="primary" onclick="openAuth()">Masuk / Daftar — Gratis</button>
 <div class="noteCard"><b>Tentang Kopdar.id</b><p style="font-size:13.5px;color:#555;line-height:1.6">Media sosial live, rapat, dan pembelajaran. Temu. Belajar. Bertumbuh Bersama. Semua fitur gratis, tanpa kunci premium.</p></div>
+<button class="addNote" onclick="openAdsAdmin()">Kelola Iklan Feed (Admin)</button>
 <button class="addNote" onclick="logout()">Keluar Akun</button></main></section>
 
+
+<!-- KELOLA IKLAN -->
+<div class="sheetWrap" id="adsWrap"><div class="sheet">
+<div class="logo"><div class="logoMark">K<span>›</span></div>Kopdar<b>.id</b></div>
+<h2>Kelola Iklan Feed</h2><p class="tagline">Iklan tampil sebagai kartu Bersponsor di feed Beranda. Aplikasi tetap gratis untuk semua orang.</p>
+<input class="field" id="adsKey" type="password" placeholder="Kunci admin iklan" autocomplete="off">
+<button class="primary" onclick="loadAdsAdmin()">Buka Daftar Iklan</button>
+<div id="adsAdminList" style="margin-top:14px"></div>
+<div class="noteCard"><b>Pasang / ubah iklan</b>
+<input class="field" id="adTitle" placeholder="Judul iklan" style="margin-top:10px">
+<textarea class="field" id="adBody" rows="2" placeholder="Tulisan iklan"></textarea>
+<input class="field" id="adImage" placeholder="Tautan gambar https (boleh kosong)">
+<input class="field" id="adUrl" placeholder="Tautan tujuan https">
+<input class="field" id="adCta" placeholder="Tulisan tombol, mis. Lihat Promo">
+<label style="display:flex;gap:8px;align-items:center;font-size:13.5px;margin:4px 0 12px"><input type="checkbox" id="adActive" checked> Iklan aktif tampil di feed</label>
+<button class="primary" onclick="saveAd()">Simpan Iklan</button></div>
+<div class="simNote">Iklan AdMob versi Play Store: tempat integrasinya sudah disiapkan di kode (ADMOB), aktif setelah akun AdMob Heri dibuat dan ID unit iklannya dipasang. Selama belum ada, feed memakai iklan rumah ini.</div>
+<div class="linkRow"><a onclick="closeAdsAdmin()">Tutup</a></div>
+</div></div>
 <!-- LIVE -->
 <section class="screen" id="liveScr">
 <div class="liveHead"><button class="backBtn" onclick="leaveRoom()">‹</button>
@@ -544,6 +578,74 @@ if(authCfg&&authCfg.google&&authCfg.google.configured){
  if(h.startsWith('#kopdar_auth_error=')){setTimeout(()=>toast(decodeURIComponent(h.slice(19))),300);
   history.replaceState(null,'',location.pathname)}})();
 
+
+/* ===== feed iklan Kopdar.id (gratis untuk pengguna, iklan di feed) =====
+   AdMob Play Store: isi ID asli dari akun AdMob Heri di sini saat APK dibuat.
+   JANGAN mengarang ID. Selama kosong, feed memakai iklan rumah dari backend.
+   Di APK Android, jembatan native window.KopdarAdMob.showNative(unitId, elId)
+   menampilkan iklan native AdMob di slot yang sama. */
+const ADMOB={appId:'',nativeUnitId:'',bannerUnitId:''}; /* placeholder: ca-app-pub-XXXX */
+let ADS=[],ADS_LOADED=false;
+const AD_EVERY=3; /* satu kartu Bersponsor tiap 3 postingan */
+const adIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>';
+function adCard(ad){if(!ad)return '';
+ return `<div class="adCard" data-ad-id="${esc(ad.id)}">
+  <div class="adHead"><span class="adPill">Bersponsor</span><small>Iklan</small></div>
+  ${ad.image?`<img class="adImg" src="${esc(ad.image)}" alt="" loading="lazy" onerror="this.remove()">`:''}
+  <h3>${esc(ad.title)}</h3>${ad.body?`<p>${esc(ad.body)}</p>`:''}
+  <button class="adCta" onclick="adClick('${esc(ad.id)}')">${esc(ad.cta||'Lihat')} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+ </div>`}
+async function loadAds(){try{const d=await api('/api/ads');ADS=(d&&d.ads)||[];
+ if(d&&d.admob&&d.admob.enabled){ADMOB.appId=d.admob.appId||ADMOB.appId;ADMOB.nativeUnitId=d.admob.nativeUnitId||ADMOB.nativeUnitId;ADMOB.bannerUnitId=d.admob.bannerUnitId||ADMOB.bannerUnitId}
+ }catch(e){ADS=[]}ADS_LOADED=true}
+function adClick(id){const ad=ADS.find(a=>a.id===id);if(!ad)return;
+ fetch(API_BASE+'/api/ads/'+id+'/click',{method:'POST'}).catch(()=>{});
+ if(ad.url)window.open(ad.url,'_blank','noopener')}
+const adSeen=new Set();
+function watchAdImpressions(){if(!('IntersectionObserver'in window))return;
+ const io=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;
+  const id=en.target.dataset.adId;if(!id||adSeen.has(id))return;adSeen.add(id);
+  fetch(API_BASE+'/api/ads/'+id+'/impression',{method:'POST'}).catch(()=>{});io.unobserve(en.target)})},{threshold:.5});
+ document.querySelectorAll('.adCard[data-ad-id]').forEach(el=>io.observe(el))}
+/* sisipkan kartu iklan ke daftar postingan: tiap 3 postingan, dan tetap 1 bila postingan sedikit */
+function feedWithAds(postHtmlList){if(!ADS.length)return postHtmlList.join('');
+ const out=[];let ai=0;
+ postHtmlList.forEach((h,i)=>{out.push(h);
+  if((i+1)%AD_EVERY===0){out.push(adCard(ADS[ai++%ADS.length]))}});
+ if(postHtmlList.length<AD_EVERY)out.push(adCard(ADS[ai%ADS.length]));
+ return out.join('')}
+/* admin iklan */
+function openAdsAdmin(){$('adsWrap').classList.add('on')}
+function closeAdsAdmin(){$('adsWrap').classList.remove('on')}
+function adsKeyVal(){return $('adsKey').value.trim()}
+async function loadAdsAdmin(){const key=adsKeyVal();if(!key)return toast('Isi kunci admin iklan dulu');
+ try{const r=await fetch(API_BASE+'/api/ads?all=1',{headers:{'X-Ads-Key':key}});const d=await r.json();
+  const list=(d&&d.ads)||[];
+  $('adsAdminList').innerHTML=list.length?list.map(a=>`<div class="adAdminRow"><div style="flex:1;min-width:0"><b>${esc(a.title)}</b>
+   <p>${a.active!==false?'Aktif':'Nonaktif'} • ${a.views||0} tayang • ${a.clicks||0} klik</p></div>
+   <button onclick="toggleAd('${esc(a.id)}',${a.active!==false?'false':'true'})">${a.active!==false?'Matikan':'Aktifkan'}</button>
+   <button onclick="deleteAd('${esc(a.id)}')">Hapus</button></div>`).join('')
+   :'<div class="empty">Belum ada iklan. Pasang di bawah.</div>';
+  window._adsAdmin=list;
+ }catch(e){toast('Gagal memuat iklan')}}
+async function saveAd(){const key=adsKeyVal();if(!key)return toast('Isi kunci admin iklan dulu');
+ const body={title:$('adTitle').value.trim(),body:$('adBody').value.trim(),image:$('adImage').value.trim(),
+  url:$('adUrl').value.trim(),cta:$('adCta').value.trim()||'Lihat',active:$('adActive').checked};
+ if(!body.title||!/^https:\/\//.test(body.url))return toast('Judul dan tautan https wajib diisi');
+ try{const r=await fetch(API_BASE+'/api/ads',{method:'POST',headers:{'Content-Type':'application/json','X-Ads-Key':key},body:JSON.stringify(body)});
+  const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'gagal');
+  toast('Iklan tersimpan dan tampil di feed');await loadAdsAdmin();await loadAds();loadPosts(true);
+ }catch(e){toast('Gagal simpan iklan: '+e.message)}}
+async function toggleAd(id,active){const a=(window._adsAdmin||[]).find(x=>x.id===id);if(!a)return;
+ try{const r=await fetch(API_BASE+'/api/ads',{method:'POST',headers:{'Content-Type':'application/json','X-Ads-Key':adsKeyVal()},
+  body:JSON.stringify({...a,active})});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'gagal');
+  toast(active?'Iklan diaktifkan':'Iklan dimatikan');await loadAdsAdmin();await loadAds();loadPosts(true);
+ }catch(e){toast('Gagal: '+e.message)}}
+async function deleteAd(id){try{const r=await fetch(API_BASE+'/api/ads/'+id+'/delete',{method:'POST',headers:{'X-Ads-Key':adsKeyVal()}});
+  const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'gagal');
+  toast('Iklan dihapus');await loadAdsAdmin();await loadAds();loadPosts(true);
+ }catch(e){toast('Gagal hapus: '+e.message)}}
+
 /* postingan publik: video + tulisan untuk semua orang */
 function openCreate(){$('createWrap').classList.add('on')}
 function closeCreate(){$('createWrap').classList.remove('on')}
@@ -576,7 +678,8 @@ inp.disabled=false}
 async function loadPosts(force){const typing=[...document.querySelectorAll('.commentRow input')].some(i=>i.value.trim()||document.activeElement===i);
 if(typing&&!force)return;
 try{const d=await api('/api/posts');const list=(d&&d.posts)||[];
- $('postList').innerHTML=list.length?list.map(p=>{const comments=p.comments||[];return `<div class="postCard">
+ if(!ADS_LOADED)await loadAds();
+ $('postList').innerHTML=list.length?feedWithAds(list.map(p=>{const comments=p.comments||[];return `<div class="postCard">
   <div class="postHead"><div class="initial" style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff1e6;color:var(--or);font-weight:900">${initialOf(p.name)}</div>
   <div><b>${esc(p.name)}</b><p>${new Date(p.ts).toLocaleString('id-ID')} • Publik • Gratis</p></div></div>
   ${p.text?`<div class="postText">${esc(p.text)}</div>`:''}
@@ -587,7 +690,8 @@ try{const d=await api('/api/posts');const list=(d&&d.posts)||[];
   :'<p style="color:#999;font-size:13px;margin:4px 0">Belum ada komentar. Tulis yang pertama.</p>'}
   <div class="commentRow"><input id="comment-${p.id}" placeholder="Tulis komentar publik..." maxlength="1000" onkeydown="if(event.key==='Enter')sendComment('${p.id}')">
   <button onclick="sendComment('${p.id}')">Kirim</button></div></div>
- </div>`}).join(''):'<div class="empty">Belum ada postingan. Jadi yang pertama, gratis.</div>';
+ </div>`})):(ADS.length?adCard(ADS[0]):'')+'<div class="empty">Belum ada postingan. Jadi yang pertama, gratis.</div>';
+ watchAdImpressions();
 }catch(e){$('postList').innerHTML='<div class="empty">Postingan gagal dimuat, cek koneksi.</div>'}}
 renderChips();loadPosts();setInterval(loadPosts,30000);renderRooms();renderSched('schedList');renderSched('schedList2');renderSched('schedList3');
 saveMe(me.name,me.email);renderOnline();heartbeat();setInterval(heartbeat,4000);
