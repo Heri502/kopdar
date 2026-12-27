@@ -504,7 +504,7 @@ const st=await api('/api/state?room='+(curRoom?curRoom.id:'')+'&since='+Math.min
 if(!st)return;onlineCache=st.online||[];participantsCache=st.participants||[];hostId=st.hostId||null;roomCounts=st.roomCounts||{};
 if(st.rooms){serverRooms=st.rooms;for(const r of serverRooms)if(!ROOMS.some(x=>x.id===r.id))ROOMS.unshift({...r,viewers:'0'})}renderOnline();renderRooms();if($('partWrap').classList.contains('on'))renderParticipantList();
 if(curRoom){const inRoom=participantsCache.length?participantsCache:onlineCache.filter(p=>p.room===curRoom.id);
-$('liveViewers').innerHTML=ic('eye')+' '+inRoom.length;$('partCount').textContent='Peserta ('+inRoom.length+')';connectPeers(inRoom);
+const pcnt=st.participantCount||inRoom.length;$('liveViewers').innerHTML=ic('eye')+' '+pcnt;$('partCount').textContent='Peserta ('+pcnt+')';connectPeers(inRoom);
 renderTiles(inRoom);renderClass(inRoom);
 (st.chats||[]).filter(c=>c.ts>lastChat).forEach(c=>{lastChat=Math.max(lastChat,c.ts);addChat(c.name,c.text);const b=$('classChatBox');if(b){b.innerHTML+=`<p><b>${esc(c.name)}:</b> ${esc(c.text)}</p>`;b.scrollTop=b.scrollHeight}});(st.signals||[]).filter(x=>x.ts>lastSignal).forEach(x=>{lastSignal=Math.max(lastSignal,x.ts);handleSignal(x)})}}
 function joinRoomById(id){joinRoom(ROOMS.find(r=>r.id===id)||ROOMS[0])}
@@ -804,14 +804,14 @@ inp.value='';await loadPosts(true);toast('Komentar tampil untuk semua orang');
 inp.disabled=false}
 async function loadPosts(force){const typing=[...document.querySelectorAll('.commentRow input')].some(i=>i.value.trim()||document.activeElement===i);
 if(typing&&!force)return;
-try{const d=await api('/api/posts');const list=(d&&d.posts)||[];
+try{const d=await api('/api/posts?limit=20');const list=(d&&d.posts)||[];
  if(!ADS_LOADED)await loadAds();
  $('postList').innerHTML=list.length?feedWithAds(list.map(p=>{const comments=p.comments||[];return `<div class="postCard">
   <div class="postHead">${p.picture?`<img class="avatar" width="38" height="38" src="${esc(p.picture)}" alt="">`:`<div class="initial" style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff1e6;color:var(--or);font-weight:900">${initialOf(p.name)}</div>`}
   <div><b>${esc(p.name)}</b><p>${new Date(p.ts).toLocaleString('id-ID')} • Publik • Gratis</p></div></div>
   ${p.text?`<div class="postText">${esc(p.text)}</div>`:''}
   ${p.video?`<video controls playsinline preload="metadata" src="${API_BASE}/api/posts/${p.id}/video" onloadedmetadata="if(this.duration>0.2){try{this.currentTime=0.1}catch(e){}}"></video>`:''}
-  <div class="comments"><h4>Komentar (${comments.length})</h4>
+  <div class="comments"><h4>Komentar (${p.commentCount!=null?p.commentCount:comments.length})</h4>
   ${comments.length?comments.map(c=>`<div class="comment">${c.picture?`<img src="${esc(c.picture)}" alt="">`:`<div class="initial">${initialOf(c.name)}</div>`}
   <div><p><b>${esc(c.name)}</b> ${esc(c.text)}</p><small>${new Date(c.ts).toLocaleString('id-ID')}</small></div></div>`).join('')
   :'<p style="color:#999;font-size:13px;margin:4px 0">Belum ada komentar. Tulis yang pertama.</p>'}
@@ -871,6 +871,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:')
  navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 renderChips();loadPosts();setInterval(loadPosts,30000);renderRooms();renderSched('schedList');renderSched('schedList2');renderSched('schedList3');
-saveMe(me.name,me.email);renderOnline();heartbeat();setInterval(heartbeat,4000);
+saveMe(me.name,me.email);renderOnline();heartbeat();setInterval(()=>{if(!document.hidden||curRoom)heartbeat()},4000);
 window.addEventListener('beforeunload',()=>{navigator.sendBeacon&&navigator.sendBeacon(API_BASE+'/api/presence',JSON.stringify({id:ME_ID,leave:true}))});
 </script></body></html>
