@@ -1,5 +1,5 @@
 /* Kopdar.id service worker: aplikasi bisa dipasang, halaman utama tetap segar dari jaringan */
-const CACHE = 'kopdar-v1';
+const CACHE = 'kopdar-v2';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) =>

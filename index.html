@@ -209,7 +209,7 @@ nav button{min-width:56px;padding:2px 0}
 .ctl{flex:1;min-width:0}.ctl .ci{width:54px;height:54px}
 .leaveBtn{margin:14px auto 30px;padding:16px 64px}
 .stage{background:linear-gradient(150deg,#ffa25e,#e85d04);box-shadow:var(--shadow)}
-.stage img,.stage video{background:transparent}
+.stage img,.stage video{background:transparent;position:relative;z-index:1}
 .stage video{position:relative;z-index:1;opacity:0;transition:opacity .35s ease}.stage video.ready{opacity:1}
 .stage .stageInitial{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:64px;font-weight:900;text-shadow:0 3px 14px rgba(0,0,0,.3)}
 .classBar{flex-wrap:wrap}.leaveClass{min-width:150px}
@@ -327,18 +327,18 @@ select.field{appearance:none;background:#fff}
 <section class="screen on" id="homeScr">
 <header><div class="logo"><div class="logoMark">K<span>›</span></div>Kopdar<b>.id</b></div>
 <div style="display:flex;gap:9px;align-items:center"><button class="iconBtn" onclick="openNotif()" aria-label="Notifikasi"><span class="icSvg" data-ic="bell"></span></button>
-<img class="avatar" id="meAvatar" width="38" height="38" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profil" onerror="this.onerror=null;this.src='icon-192.png'" onclick="openAuth()"></div></header>
+<img class="avatar" id="meAvatar" width="38" height="38" src="icon-192.png" alt="Profil" onerror="this.onerror=null;this.src='icon-192.png'" onclick="openAuth()"></div></header>
 <main>
 <p style="margin:8px 0 0;color:#666;font-size:14px">Selamat datang,</p>
 <h1 id="greetName">Teman Kopdar</h1>
 <p class="sub">Mau kopdar dan belajar apa hari ini? <b style="color:#22c55e">Semua fitur Gratis</b></p>
-<div class="search"><input id="searchInp" placeholder="Cari room, kelas, atau orang..." oninput="renderRooms()">
+<div class="search"><input id="searchInp" placeholder="Cari room atau kelas..." oninput="renderRooms()">
 <button class="filterBtn" onclick="cycleFilter()" aria-label="Filter"><span class="icSvg" data-ic="sliders"></span></button></div>
 <div class="chips" id="chips"></div>
 <button class="primary" style="margin-top:12px" onclick="startClassNow()">Mulai Kelas Live Sekarang — Tanpa Jadwal</button>
 <div class="dlCard"><div class="dlTxt"><b>Aplikasi Kopdar.id</b><span>Pasang di HP, gratis</span></div>
 <div class="dlRow"><button class="dlMain" onclick="installApp()">Pasang</button>
-<a class="dlAlt" href="kopdar.apk" download>APK</a></div></div>
+<a class="dlAlt" href="https://heri502.github.io/kopdar/kopdar.apk" download>APK</a></div></div>
 <div class="secHead"><h2>Sedang Online</h2><a onclick="openOnlineList()">Lihat Semua</a></div>
 <div class="onlineRow" id="onlineRow"><div class="empty">Memuat orang online…</div></div>
 <div class="secHead"><h2>Live Rooms Populer</h2><a onclick="setFilter('Semua')">Lihat Semua ›</a></div>
@@ -371,16 +371,16 @@ select.field{appearance:none;background:#fff}
 <!-- PROFIL -->
 <section class="screen" id="profilScr"><header><div class="logo"><div class="logoMark">K<span>›</span></div>Profil</div></header>
 <main><div style="text-align:center;padding:14px 0">
-<img class="avatar" id="profilAvatar" width="86" height="86" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto profil" onerror="this.onerror=null;this.src='icon-192.png'">
+<img class="avatar" id="profilAvatar" width="86" height="86" src="icon-192.png" alt="Foto profil" onerror="this.onerror=null;this.src='icon-192.png'">
 <h1 id="profilName" style="font-size:21px">Teman Kopdar</h1>
 <p class="sub" id="profilEmail">Belum masuk akun</p>
 <button class="addNote" style="max-width:280px;margin:10px auto 0" onclick="document.getElementById('photoInput').click()">Ganti Foto Profil</button>
 <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="uploadProfilePhoto(this)"></div>
 <button class="primary" onclick="openAuth()">Masuk / Daftar — Gratis</button>
-<div class="noteCard"><b>Tentang Kopdar.id</b><p style="font-size:13.5px;color:#555;line-height:1.6">Media sosial live, rapat, dan pembelajaran. Temu. Belajar. Bertumbuh Bersama. Semua fitur gratis, tanpa kunci premium.</p></div>
+<div class="noteCard"><b>Tentang Kopdar.id</b><p style="font-size:13.5px;color:#555;line-height:1.6">Media sosial live, rapat, dan pembelajaran. Temu. Belajar. Bertumbuh Bersama. Semua fitur gratis, tanpa kunci premium. Versi 2.7.4.</p></div>
 <div class="dlCard"><div class="dlTxt"><b>Aplikasi Kopdar.id</b><span>Pasang di HP, gratis</span></div>
 <div class="dlRow"><button class="dlMain" onclick="installApp()">Pasang</button>
-<a class="dlAlt" href="kopdar.apk" download>APK</a></div></div>
+<a class="dlAlt" href="https://heri502.github.io/kopdar/kopdar.apk" download>APK</a></div></div>
 <button class="addNote" onclick="openAdsAdmin()">Kelola Iklan Feed (Admin)</button>
 <button class="addNote" onclick="logout()">Keluar Akun</button></main></section>
 
@@ -429,7 +429,7 @@ select.field{appearance:none;background:#fff}
 <section class="screen" id="classScr">
 <div class="liveHead" style="color:var(--ink)"><button class="backBtn" style="background:#f0eeea;color:#111" onclick="leaveRoom()">‹</button>
 <div style="flex:1"><h2 id="classTitle">Kelas Live</h2><p id="classSub">Desain UI/UX untuk Pemula</p></div>
-<span class="pillLive">● LIVE</span><span class="pillView" style="background:#f0eeea;color:#333" id="classViewers"><span class="icSvg" data-ic="eye"></span> 248</span></div>
+<span class="pillLive">● LIVE</span><span class="pillView" style="background:#f0eeea;color:#333" id="classViewers"><span class="icSvg" data-ic="eye"></span> 0</span></div>
 <main style="padding-bottom:20px">
 <div class="stage"><div class="stageInitial" id="classStageInitial">K</div><video id="classStageVideo" autoplay playsinline></video><img id="classStageImg" alt="Pengajar" style="display:none" onerror="this.style.display='none'">
 <span class="hostTag"><span class="icSvg" data-ic="crown"></span> Host</span><span class="hostName" id="classHostName"><span class="icSvg" data-ic="mic"></span> Pengajar</span></div>
@@ -444,16 +444,16 @@ select.field{appearance:none;background:#fff}
 <div class="tabs"><button class="on" id="tabNote" onclick="classTab(true)">Catatan</button>
 <button id="tabMat" onclick="classTab(false)">Materi</button></div>
 <div id="notePane"><div class="noteCard"><b>Catatan Kelas</b><ul id="noteList">
-<li>Hierarki visual sangat penting dalam UI</li><li>Gunakan spacing &amp; tipografi yang konsisten</li><li>Warna aksen untuk CTA utama</li></ul>
+<li>Belum ada catatan. Tambahkan catatanmu di bawah.</li></ul>
 <button class="addNote" onclick="addNote()">+ Tambah Catatan</button></div></div>
 <div id="matPane" style="display:none"><div class="noteCard"><b>Materi</b><ul>
-<li>Slide Prinsip Desain (PDF) — Gratis</li><li>Latihan Figma Prototype — Gratis</li></ul></div></div>
+<li>Materi dibagikan pengajar saat kelas live berlangsung.</li></ul></div></div>
 <div class="secHead"><h2>Jadwal Berikutnya</h2><a onclick="showScr('jadwalScr')">Lihat Semua ›</a></div>
 <div id="schedList3"></div>
 <div class="classBar">
 <button class="iconBtn" id="classMicBtn" onclick="toggleMic()" aria-label="Mic"><span class="icSvg" data-ic="mic"></span></button>
 <button class="iconBtn" id="classCamBtn" onclick="toggleCam()" aria-label="Kamera"><span class="icSvg" data-ic="video"></span></button>
-<button class="iconBtn" onclick="toggleHand()" aria-label="Angkat tangan"><span class="icSvg" data-ic="hand"></span></button>
+<button class="iconBtn" id="classHandBtn" onclick="toggleHand()" aria-label="Angkat tangan"><span class="icSvg" data-ic="hand"></span></button>
 <button class="iconBtn" onclick="document.getElementById('classChatInp').focus()" aria-label="Chat kelas"><span class="icSvg" data-ic="chat"></span></button>
 <button class="iconBtn" id="classManageBtn" style="display:none" onclick="openRoomManage()" aria-label="Kelola room"><span class="icSvg" data-ic="lock"></span></button>
 <button class="iconBtn" onclick="openParticipants()" aria-label="Peserta"><span class="icSvg" data-ic="users"></span></button>
@@ -619,18 +619,11 @@ let filter='Semua',curRoom=null,hand=false,micOn=true,camOn=true,camStream=null,
 const CATS=['Semua','Sosial','Rapat','Pembelajaran','Gamers','Nyanyi','Musik','Ngobrol','Olahraga','Masak','Belajar Bahasa','Bisnis','Komedi','Lainnya'];
 const CAT_ICON={'Semua':'grid','Sosial':'users','Rapat':'briefcase','Pembelajaran':'cap','Gamers':'gamepad','Nyanyi':'mic','Musik':'music','Ngobrol':'chat','Olahraga':'activity','Masak':'utensils','Belajar Bahasa':'globe','Bisnis':'trending','Komedi':'smile','Lainnya':'sparkles'};
 const catIcon=c=>CAT_ICON[c]||'sparkles';
-const PEOPLE=[
-{name:'Dinda',img:'https://randomuser.me/api/portraits/women/44.jpg'},
-{name:'Bagas',img:'https://randomuser.me/api/portraits/men/32.jpg'},
-{name:'Nadia',img:'https://randomuser.me/api/portraits/women/68.jpg'},
-{name:'Fajar',img:'https://randomuser.me/api/portraits/men/75.jpg'},
-{name:'Salsabila',img:'https://randomuser.me/api/portraits/women/65.jpg'},
-{name:'Andi',img:'https://randomuser.me/api/portraits/men/41.jpg'}];
 const ROOMS=[
-{id:'ngobrol-santai',title:'Ngobrol Santai Anak Jakarta',sub:'Cafe Kopi Senja • Sosial',cat:'Sosial',viewers:'1,2 rb',img:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80',host:'Raka'},
-{id:'rapat-marketing',title:'Rapat Tim Q3 Marketing',sub:'Rapat • 10.00 WIB',cat:'Rapat',viewers:'312',img:'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80',host:'Bagas'},
-{id:'belajar-uiux',title:'Belajar UI/UX Dasar',sub:'Pembelajaran • Live',cat:'Pembelajaran',viewers:'856',img:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=80',host:'Bu. Maya'},
-{id:'kopdar-komunitas',title:'Kopdar Komunitas Kreatif',sub:'Sosial • Live',cat:'Sosial',viewers:'428',img:'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900&q=80',host:'Nadia'},
+{id:'ngobrol-santai',title:'Ngobrol Santai Anak Jakarta',sub:'Cafe Kopi Senja • Sosial',cat:'Sosial',viewers:'1,2 rb',img:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80',host:''},
+{id:'rapat-marketing',title:'Rapat Tim Q3 Marketing',sub:'Rapat • 10.00 WIB',cat:'Rapat',viewers:'312',img:'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80',host:''},
+{id:'belajar-uiux',title:'Belajar UI/UX Dasar',sub:'Pembelajaran • Live',cat:'Pembelajaran',viewers:'856',img:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=80',host:''},
+{id:'kopdar-komunitas',title:'Kopdar Komunitas Kreatif',sub:'Sosial • Live',cat:'Sosial',viewers:'428',img:'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900&q=80',host:''},
 {id:'mabar-gamers',title:'Mabar Gamers Indonesia',sub:'Gamers • Live',cat:'Gamers',viewers:'0',img:'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900&q=80',host:'Kopdar Gamers'},
 {id:'nyanyi-bareng',title:'Nyanyi Bareng Lagu Indonesia',sub:'Nyanyi • Live',cat:'Nyanyi',viewers:'0',img:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=900&q=80',host:'Kopdar Nyanyi'},
 {id:'musik-akustik',title:'Musik Akustik Santai',sub:'Musik • Live',cat:'Musik',viewers:'0',img:'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=900&q=80',host:'Kopdar Musik'},
@@ -638,14 +631,9 @@ const ROOMS=[
 {id:'masak-rumahan',title:'Masak Rumahan Bareng',sub:'Masak • Live',cat:'Masak',viewers:'0',img:'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=900&q=80',host:'Dapur Kopdar'},
 {id:'bahasa-inggris',title:'Belajar Bahasa Inggris Santai',sub:'Belajar Bahasa • Live',cat:'Belajar Bahasa',viewers:'0',img:'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80',host:'Kopdar Bahasa'},
 {id:'bisnis-umkm',title:'Ngobrol Bisnis dan UMKM',sub:'Bisnis • Live',cat:'Bisnis',viewers:'0',img:'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=900&q=80',host:'Kopdar Bisnis'},
-{id:'komedi-santai',title:'Komedi dan Cerita Lucu',sub:'Komedi • Live',cat:'Komedi',viewers:'0',img:'https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=900&q=80',host:'Kopdar Komedi'}];
-const SCHED=[
-{ic:'cap',t:'Figma Prototype Lanjutan',p:'Besok • 19.00 – 20.30 WIB',room:2},
-{ic:'grid',t:'Diskusi Portofolio',p:'Jumat • 15.00 WIB',room:2},
-{ic:'coffee',t:'Ngobrol Santai Anak Jakarta',p:'Malam ini • 20.00 WIB',room:0}];
-const VIDEOS=[
-{t:'Tips Presentasi Percaya Diri',img:'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=700&q=80'},
-{t:'Belajar Bareng: Dasar Desain',img:'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80'}];
+{id:'komedi-santai',title:'Komedi dan Cerita Lucu',sub:'Komedi • Live',cat:'Komedi',viewers:'0',img:'https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=900&q=80',host:'Kopdar Komedi'},
+{id:'ngobrol-umum',title:'Ngobrol Umum Semua Orang',sub:'Ngobrol • Live',cat:'Ngobrol',viewers:'0',img:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80',host:'Kopdar Ngobrol'},
+{id:'lainnya-umum',title:'Ruangan Lainnya',sub:'Lainnya • Live',cat:'Lainnya',viewers:'0',img:'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900&q=80',host:'Kopdar.id'}];
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600)}
 function showScr(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');
 $('mainNav').style.display=(id==='liveScr'||id==='classScr')?'none':'flex';
@@ -653,20 +641,24 @@ document.querySelectorAll('nav button[data-scr]').forEach(b=>b.classList.toggle(
 function setFilter(f){filter=f;renderChips();renderRooms()}
 function renderChips(){$('chips').innerHTML=CATS.map(c=>
 `<button class="chip ${filter===c?'on':''}" onclick="setFilter('${c}')">${ic(catIcon(c))} ${c}</button>`).join('')}
-function roomCard(r,small){return `<div class="roomCard ${small?'small':''}" onclick="joinRoomById('${r.id}')">
+function roomCard(r,small){return `<div class="roomCard ${small?'small':''}" onclick="joinRoomById('${qid(r.id)}')">
 <img class="bg" src="${esc(r.img||'')}" alt="" loading="lazy" onerror="this.remove()"><span class="liveBadge">● LIVE</span>${r.locked?`<span class="lockBadge">${ic('lock')} Terkunci</span>`:''}<span class="viewers">${ic('eye')} ${roomCounts[r.id]||0} peserta</span>
 <div class="roomMeta"><span class="catTag">${ic(catIcon(r.cat))} ${esc(r.cat||'Sosial')}</span><h3>${esc(r.title)}</h3><p>${esc(r.sub)}${r.host?' • Host: '+esc(r.host):''}</p></div><span class="freeTag">GRATIS</span></div>`}
 function renderRooms(){if(!$('searchInp'))return;const q=($('searchInp').value||'').toLowerCase();
 const list=ROOMS.filter(r=>(filter==='Semua'||r.cat===filter)&&((r.title||'')+(r.sub||'')+(r.cat||'')+(r.host||'')).toLowerCase().includes(q));
 $('roomList').innerHTML=list.length?roomCard(list[0])+'<div class="grid2">'+list.slice(1).map(r=>roomCard(r,true)).join('')+'</div>'
 :'<div class="empty">Belum ada room kategori ini. Ketuk + lalu Buat Room Live, gratis.</div>'}
-function renderSched(el){$(el).innerHTML=SCHED.map(s=>`<div class="sched" onclick="joinRoom(ROOMS[${s.room}])">
-<div class="ic">${ic(s.ic)}</div><div style="flex:1"><h4>${s.t}</h4><p>${s.p}</p></div><span style="color:#bbb">›</span></div>`).join('')}
+function renderSched(el){const list=ROOMS.filter(r=>r.cat==='Pembelajaran'||r.cat==='Rapat');
+$(el).innerHTML=list.length?list.map(r=>`<div class="sched" onclick="joinRoomById('${qid(r.id)}')">
+<div class="ic">${ic(catIcon(r.cat))}</div><div style="flex:1;min-width:0"><h4>${esc(r.title)}</h4><p>${esc(r.cat)} • Live sekarang • ${roomCounts[r.id]||0} peserta${r.locked?' • Terkunci':''}</p></div><span style="color:#bbb">›</span></div>`).join('')
+:'<div class="empty">Belum ada rapat/kelas. Mulai Kelas Live sekarang, gratis.</div>'}
+function qid(x){return String(x||'').replace(/[^a-zA-Z0-9-]/g,'')}
+function uidOf(email,name){return String(email||name||'tamu').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80)||'tamu'}
 function esc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function imgFallback(el,cls,letter){const d=document.createElement('div');d.className=cls;d.textContent=letter||'T';el.replaceWith(d)}
 function initialOf(n){return esc((String(n||'T').trim()[0]||'T').toUpperCase())}
 function renderOnline(){const real=onlineCache.filter(p=>p.id!==ME_ID);
-$('onlineRow').innerHTML=real.length?real.slice(0,30).map(p=>`<div class="person" onclick="joinRoomById('${p.room||ROOMS[0].id}')">
+$('onlineRow').innerHTML=real.length?real.slice(0,30).map(p=>`<div class="person" onclick="${p.room?`joinRoomById('${qid(p.room)}')`:`toast('Sedang online, belum masuk live')`}">
 <div class="wrap">${p.picture?`<img class="avatar" src="${esc(p.picture)}" alt="" onerror="imgFallback(this,'moreBubble','${initialOf(p.name)}')">`:`<div class="moreBubble">${initialOf(p.name)}</div>`}<span class="dot"></span></div><p>${esc(p.name)}</p></div>`).join('')
 +(real.length>30?`<div class="person"><div class="moreBubble">+${real.length-30}</div><p>lainnya</p></div>`:'')
 :'<div class="empty">Belum ada orang lain online. Ajak teman masuk Kopdar.id.</div>';
@@ -693,7 +685,7 @@ const a=$('manageRoomBtn');if(a)a.style.display=own?'':'none';const b=$('classMa
    (120/jam) = ±480/jam. Berhenti saat tab tersembunyi. */
 const LIVE_SYNC_MS=8000,HOME_SYNC_MS=10000,FEED_SYNC_MS=30000,DIR_SYNC_MS=60000;
 let roomWS=null,wsRoomId=null,lastDirSync=0,lastHomeSync=0,lastRoomSync=0,wsRetry=null,lastWsPresence=0,lastWsSig='';
-function presenceBody(){return{id:ME_ID,name:me.name,picture:me.picture||'',room:curRoom?curRoom.id:null,hand,cam:!!camStream&&camOn,mic:micOn,joinToken:curRoom?roomToken(curRoom.id):''}}
+function presenceBody(){return{id:ME_ID,uid:uidOf(me.email,me.name),name:me.name,picture:me.picture||'',room:curRoom?curRoom.id:null,hand,cam:!!camStream&&camOn,mic:micOn,joinToken:curRoom?roomToken(curRoom.id):''}}
 function wsSend(obj){if(roomWS&&roomWS.readyState===1){try{roomWS.send(JSON.stringify(obj));return true}catch(e){}}return false}
 function closeRoomWS(){if(wsRetry){clearTimeout(wsRetry);wsRetry=null}if(roomWS){try{roomWS.close()}catch(e){}roomWS=null;wsRoomId=null}}
 function connectRoomWS(r){
@@ -711,16 +703,20 @@ function connectRoomWS(r){
     if($('partWrap').classList.contains('on'))renderParticipantList()}}
   else if(m.type==='chat'&&m.chat){lastChat=Math.max(lastChat,m.chat.ts);addChat(m.chat.name,m.chat.text);
    const b=$('classChatBox');if(b){b.innerHTML+=`<p><b>${esc(m.chat.name)}:</b> ${esc(m.chat.text)}</p>`;b.scrollTop=b.scrollHeight}}
+  else if(m.type==='chat-ack'&&m.chat){lastChat=Math.max(lastChat,m.chat.ts)}
+  else if(m.type==='kicked'){toast(m.error||'Kamu dikeluarkan dari room');leaveRoom()}
   else if(m.type==='signal'&&m.signal){lastSignal=Math.max(lastSignal,m.signal.ts);handleSignal(m.signal)}};
  ws.onclose=()=>{if(roomWS===ws){roomWS=null}
   if(curRoom&&wsRoomId===curRoom.id&&!document.hidden){wsRetry=setTimeout(()=>{if(curRoom)connectRoomWS(curRoom)},8000)}};
  ws.onerror=()=>{try{ws.close()}catch(e){}};
 }
-function applyState(st){onlineCache=st.online||[];participantsCache=st.participants||[];hostId=st.hostId||null;roomCounts=st.roomCounts||{};
+function applyState(st){onlineCache=st.online||onlineCache;/* home-sync tidak membawa peserta ruangan: jangan kosongkan daftar peserta
+   (dulu ini memutus peer video tiap sinkron beranda). */
+if(st.participants&&st.participants.length)participantsCache=st.participants;if(st.hostId)hostId=st.hostId;roomCounts=st.roomCounts||roomCounts;
 if(st.rooms){serverRooms=st.rooms;const sids=new Set(serverRooms.map(r=>r.id));
 for(let i=ROOMS.length-1;i>=0;i--)if(ROOMS[i]._server&&!sids.has(ROOMS[i].id))ROOMS.splice(i,1);
 for(const r of serverRooms){const ex=ROOMS.find(x=>x.id===r.id);if(ex)Object.assign(ex,r,{_server:true});else ROOMS.unshift({...r,viewers:'0',_server:true})}
-if(curRoom){const fresh=ROOMS.find(x=>x.id===curRoom.id);if(fresh)Object.assign(curRoom,fresh);updateHostButtons()}}renderOnline();renderRooms();if($('jelajahScr').classList.contains('on'))renderJelajah();if($('partWrap').classList.contains('on'))renderParticipantList();
+if(curRoom){const fresh=ROOMS.find(x=>x.id===curRoom.id);if(fresh)Object.assign(curRoom,fresh);updateHostButtons()}}renderOnline();renderRooms();['schedList','schedList2','schedList3'].forEach(renderSched);if($('jelajahScr').classList.contains('on'))renderJelajah();if($('partWrap').classList.contains('on'))renderParticipantList();
 if(curRoom){const inRoom=participantsCache.length?participantsCache:onlineCache.filter(p=>p.room===curRoom.id);
 const pcnt=st.participantCount||inRoom.length;$('liveViewers').innerHTML=ic('eye')+' '+pcnt;$('partCount').textContent='Peserta ('+pcnt+')';connectPeers(inRoom);
 renderTiles(inRoom);renderClass(inRoom);
@@ -735,7 +731,7 @@ async function heartbeat(forceDir){
    if(sig!==lastWsSig||now-lastWsPresence>=15000){lastWsSig=sig;lastWsPresence=now;
     wsSend({type:'presence',name:me.name,picture:me.picture||'',hand,cam:!!camStream&&camOn,mic:micOn})}
    if(forceDir||now-lastDirSync>=LIVE_SYNC_MS){lastDirSync=now;
-    const st=await api('/api/home-sync',presenceBody());if(st){const keepP=participantsCache,keepH=hostId;applyState(st);participantsCache=keepP;hostId=keepH;$('liveViewers').innerHTML=ic('eye')+' '+keepP.length;$('partCount').textContent='Peserta ('+keepP.length+')';renderTiles(keepP);renderClass(keepP)}}
+    const st=await api('/api/home-sync',presenceBody());if(st)applyState(st)}
    return;
   }
   /* fallback tanpa WebSocket: 1 request gabungan tiap 8 detik (±450/jam) */
@@ -754,8 +750,11 @@ async function heartbeat(forceDir){
 }
 async function joinRoomById(id){let r=ROOMS.find(x=>x.id===id);if(!r){const st=await api('/api/home-sync',presenceBody());if(st)applyState(st);r=ROOMS.find(x=>x.id===id)}if(!r)return toast('Room belum tampil, tunggu sebentar lalu coba lagi');joinRoom(r)}
 async function ensureRoomAccess(r){
+ if(r.closed){toast('Room sudah ditutup host');return false}
  if(!r.locked)return true;
- if(roomToken(r.id))return true;
+ if(roomToken(r.id)){const v=await api('/api/rooms/'+r.id+'/validate',{userId:ME_ID,joinToken:roomToken(r.id)});
+  if(v&&v.ok)return true;
+  delete joinTokens[r.id];localStorage.setItem('kopdar_join_tokens',JSON.stringify(joinTokens))}
  const own=ownerRooms[r.id];
  if(own&&own.ownerToken){const d=await api('/api/rooms/'+r.id+'/join',{userId:ME_ID,ownerToken:own.ownerToken});
   if(d&&d.ok){saveJoinToken(r.id,d.joinToken);return true}}
@@ -766,10 +765,10 @@ async function ensureRoomAccess(r){
  saveJoinToken(r.id,d.joinToken);toast('Kode benar, masuk live');return true}
 async function joinRoom(r){if(!await ensureRoomAccess(r))return;curRoom=r;updateHostButtons();lastChat=0;tilePage=0;tileSig='';camOn=true;micOn=true;participantsCache=[{id:ME_ID,name:me.name,picture:me.picture||'',room:r.id,hand:false,cam:false,mic:true,joinedAt:Date.now()}];$('liveTitle').textContent=r.title;$('liveSub').textContent=r.sub;
 $('chatBox').innerHTML='<p style="color:#999">Kamu masuk ruangan '+esc(r.title)+' — sapa peserta lain</p>';
-$('classChatBox').innerHTML='<p style="color:#999">Kamu masuk kelas '+esc(r.title)+' — sapa pengajar dan peserta</p>';showScr(r.cat==='Pembelajaran'?'classScr':'liveScr');renderTiles(participantsCache);renderClass(participantsCache);$('partCount').textContent='Peserta (1)';lastSignal=Date.now()-5000;connectRoomWS(r);heartbeat(true);toast('Masuk live: '+r.title);ensureStream().then(()=>{tileSig='';renderTiles(participantsCache);renderClass(participantsCache);heartbeat()}).catch(()=>toast('Kamera/mic belum diizinkan — izinkan supaya bisa live'))}
+$('classChatBox').innerHTML='<p style="color:#999">Kamu masuk kelas '+esc(r.title)+' — sapa pengajar dan peserta</p>';showScr(r.cat==='Pembelajaran'?'classScr':'liveScr');syncCtlButtons();renderTiles(participantsCache);renderClass(participantsCache);$('partCount').textContent='Peserta (1)';lastSignal=Date.now()-5000;connectRoomWS(r);heartbeat(true);toast('Masuk live: '+r.title);ensureStream().then(()=>{tileSig='';syncCtlButtons();renderTiles(participantsCache);renderClass(participantsCache);heartbeat()}).catch(()=>toast('Kamera/mic belum diizinkan — izinkan supaya bisa live'))}
 function leaveRoom(){const r=curRoom;closeRoomWS();if(r)api('/api/room-sync',{id:ME_ID,room:r.id,leave:true,dir:true});
 if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
-closePeers();curRoom=null;hand=false;camOn=true;$('camBtn').classList.remove('on');$('handBtn').classList.remove('on');lastHomeSync=0;heartbeat(true);showScr('homeScr')}
+closePeers();curRoom=null;hand=false;camOn=true;micOn=true;syncCtlButtons();lastHomeSync=0;heartbeat(true);showScr('homeScr')}
 function tilePageMove(d){tilePage=Math.max(0,tilePage+d);tileSig='';renderTiles(participantsCache.length?participantsCache:onlineCache.filter(p=>curRoom&&p.room===curRoom.id))}
 function openParticipants(){renderParticipantList();$('partWrap').classList.add('on')}
 function closeParticipants(){$('partWrap').classList.remove('on')}
@@ -795,7 +794,7 @@ $('pagePrev').disabled=tilePage===0;$('pageNext').disabled=tilePage>=pages-1;
 const cp=$('classTilePager');if(cp){cp.className='pager'+(pages>1?' on':'');$('classPageInfo').textContent='Murid '+(tilePage+1)+' / '+pages+' • '+sorted.length+' orang';$('classPagePrev').disabled=tilePage===0;$('classPageNext').disabled=tilePage>=pages-1}
 $('meshNote').style.display=sorted.length>12?'block':'none';
 const tilesHtml=pageItems.map(p=>{const isMe=p.id===ME_ID;
-const camOff=p.cam===false&&!isMe;
+const camOff=isMe?!(camStream&&camOn):p.cam===false;
 const base=p.picture?`<img class="tilePic" src="${esc(p.picture)}" alt="" onerror="imgFallback(this,'initial','${initialOf(p.name)}')">`:`<div class="initial">${initialOf(p.name)}${camOff?'<small>Kamera mati</small>':''}</div>`;
 const vid=isMe&&camStream&&camOn?'<video class="myVideo" autoplay muted playsinline></video>':(!isMe&&remoteStreams[p.id]&&p.cam!==false?'<video data-peer="'+p.id+'" autoplay playsinline></video>':'');
 return `<div class="tile">${base}${vid}
@@ -815,22 +814,27 @@ function attachVideo(v,stream){if(v.srcObject!==stream){v.srcObject=stream;v.cla
  clearInterval(v._chk);let tries=0;v._chk=setInterval(()=>{tries++;
   if(v.videoWidth>0&&v.readyState>=2){v.classList.add('ready');clearInterval(v._chk)}
   else if(tries>20)clearInterval(v._chk)},400)}
-function addChat(name,text){const b=$('chatBox');b.innerHTML+=`<p><b>${name}:</b> ${text.replace(/</g,'&lt;')}</p>`;b.scrollTop=b.scrollHeight}
+function addChat(name,text){const b=$('chatBox');b.innerHTML+=`<p><b>${esc(name)}:</b> ${esc(text)}</p>`;b.scrollTop=b.scrollHeight}
 async function sendChat(){const inp=$('chatInp'),text=inp.value.trim();if(!text||!curRoom)return;inp.value='';
-addChat(me.name,text);if(!wsSend({type:'chat',text}))await api('/api/chat',{room:curRoom.id,id:ME_ID,name:me.name,text,joinToken:roomToken(curRoom.id)});heartbeat(true)}
-async function toggleMic(){micOn=!micOn;if(micOn&&curRoom&&!camStream){try{await ensureStream()}catch(e){toast('Izin mic/kamera ditolak')}}if(camStream)camStream.getAudioTracks().forEach(t=>t.enabled=micOn);$('micBtn').className='ctl '+(micOn?'on':'off');tileSig='';toast(micOn?'Mic menyala':'Mic mati');heartbeat()}
+addChat(me.name,text);if(!wsSend({type:'chat',text})){const d=await api('/api/chat',{room:curRoom.id,id:ME_ID,name:me.name,text,joinToken:roomToken(curRoom.id)});if(d&&d.chat)lastChat=Math.max(lastChat,d.chat.ts)}heartbeat()}
+async function toggleMic(){micOn=!micOn;if(micOn&&curRoom&&!camStream){try{await ensureStream()}catch(e){toast('Izin mic/kamera ditolak')}}if(camStream)camStream.getAudioTracks().forEach(t=>t.enabled=micOn);syncCtlButtons();tileSig='';toast(micOn?'Mic menyala':'Mic mati');heartbeat()}
 async function toggleCam(){
  if(camStream&&camOn){camOn=false;camStream.getVideoTracks().forEach(t=>t.enabled=false);
-  $('camBtn').classList.remove('on');const cb=$('classCamBtn');if(cb)cb.classList.remove('on');
+  syncCtlButtons();
   tileSig='';toast('Kamera mati — avatar tampil');heartbeat();return}
- try{await ensureStream();camOn=true;camStream.getVideoTracks().forEach(t=>t.enabled=true);
-  Object.values(peers).forEach(pc=>{const vt=camStream.getVideoTracks()[0];
-   const sender=pc.getSenders().find(x=>x.track&&x.track.kind==='video');
-   if(sender&&vt)sender.replaceTrack(vt).catch(()=>{});else if(vt)pc.addTrack(vt,camStream)});
-  $('camBtn').classList.add('on');const cb=$('classCamBtn');if(cb)cb.classList.add('on');
+ try{await ensureStream();
+  if(!camStream.getVideoTracks().length){const vs=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}}});
+   vs.getVideoTracks().forEach(t=>camStream.addTrack(t))}
+  camOn=true;camStream.getVideoTracks().forEach(t=>t.enabled=true);
+  const vt=camStream.getVideoTracks()[0];
+  for(const [pid,pc] of Object.entries(peers)){const sender=pc.getSenders().find(x=>x.track&&x.track.kind==='video');
+   if(sender&&vt)await sender.replaceTrack(vt).catch(()=>{});
+   else if(vt){pc.addTrack(vt,camStream);await renegotiate(pid,pc)}}
+  syncCtlButtons();
   tileSig='';toast('Kamera menyala');heartbeat()}
  catch(e){toast('Izin kamera ditolak di browser ini')}}
-function toggleHand(){hand=!hand;$('handBtn').classList.toggle('on',hand);toast(hand?'Tangan diangkat':'Tangan diturunkan');heartbeat(true)}
+function syncCtlButtons(){$('micBtn').className='ctl '+(micOn?'on':'off');const cm=$('classMicBtn');if(cm)cm.style.background=micOn?'#161616':'#f3d9d4';if(cm)cm.style.color=micOn?'#fff':'#c0392b';$('camBtn').classList.toggle('on',!!camStream&&camOn);const cc=$('classCamBtn');if(cc)cc.classList.toggle('on',!!camStream&&camOn);$('handBtn').classList.toggle('on',hand);const ch=$('classHandBtn');if(ch){ch.style.background=hand?'#facc15':''}}
+function toggleHand(){hand=!hand;syncCtlButtons();tileSig='';toast(hand?'Tangan diangkat':'Tangan diturunkan');heartbeat()}
 function classTab(note){$('tabNote').classList.toggle('on',note);$('tabMat').classList.toggle('on',!note);
 $('notePane').style.display=note?'block':'none';$('matPane').style.display=note?'none':'block'}
 function addNote(){const t=prompt('Tulis catatan kelas:');if(!t)return;const li=document.createElement('li');li.textContent=t;$('noteList').appendChild(li);toast('Catatan tersimpan')}
@@ -860,7 +864,7 @@ $('classParts').textContent='Peserta ('+inRoom.length+')';
 $('classViewers').innerHTML=ic('eye')+' '+inRoom.length}
 async function sendClassChat(){const inp=$('classChatInp'),text=inp.value.trim();if(!text||!curRoom)return;inp.value='';
 const b=$('classChatBox');b.innerHTML+=`<p><b>${esc(me.name)}:</b> ${esc(text)}</p>`;b.scrollTop=b.scrollHeight;
-if(!wsSend({type:'chat',text}))await api('/api/chat',{room:curRoom.id,id:ME_ID,name:me.name,text,joinToken:roomToken(curRoom.id)});heartbeat(true)}
+if(!wsSend({type:'chat',text})){const d=await api('/api/chat',{room:curRoom.id,id:ME_ID,name:me.name,text,joinToken:roomToken(curRoom.id)});if(d&&d.chat)lastChat=Math.max(lastChat,d.chat.ts)}heartbeat()}
 function createRoomPrompt(){const sel=$('roomCat');
 sel.innerHTML=CATS.slice(1).map(c=>`<option value="${c}">${c}</option>`).join('');
 if(filter!=='Semua')sel.value=filter;
@@ -897,7 +901,7 @@ if(!d||!d.ok)return toast((d&&d.error)||'Gagal mengelola room');
 Object.assign(curRoom,d.room);const ex=ROOMS.find(x=>x.id===curRoom.id);if(ex)Object.assign(ex,d.room);
 if(d.inviteCode)saveOwnerRoom(curRoom.id,{inviteCode:d.inviteCode});
 if(action==='unlock')saveOwnerRoom(curRoom.id,{inviteCode:''});
-saveJoinToken(curRoom.id,d.joinToken);closeInfo();renderRooms();updateHostButtons();
+saveJoinToken(curRoom.id,d.joinToken);closeInfo();renderRooms();updateHostButtons();closeRoomWS();connectRoomWS(curRoom);
 if(action==='close'){toast('Room ditutup');leaveRoom();return}
 if(d.inviteCode)alert('Kode undangan room:\n\n'+d.inviteCode+'\n\nBagikan hanya ke orang yang kamu undang.');
 toast(action==='unlock'?'Room dibuka, semua orang bisa masuk':'Room terkunci dengan kode undangan');heartbeat()}
@@ -907,13 +911,13 @@ function closeAuth(){$('authWrap').classList.remove('on')}
 function showForgot(){$('authMain').style.display='none';$('authForgot').style.display='block';$('authTitle').textContent='Lupa Kata Sandi'}
 function backAuth(){$('authMain').style.display='block';$('authForgot').style.display='none';$('authTitle').textContent='Masuk Kopdar.id'}
 function applyMe(){const name=me.name||'Teman Kopdar',email=me.email||'';
-$('greetName').textContent=name;const av=me.picture||'https://randomuser.me/api/portraits/men/32.jpg';
+$('greetName').textContent=name;const av=me.picture||'icon-192.png';
 $('meAvatar').src=av;const pa=$('profilAvatar');if(pa)pa.src=av;
 $('profilName').textContent=name;$('profilEmail').textContent=email||'Belum masuk akun'}
 function saveMe(name,email,picture){me={name,email,picture:picture||me.picture||''};
 if(email)saveSession(me,null,savedSession&&savedSession.provider);
 else try{localStorage.setItem('kopdar_me',JSON.stringify(me))}catch(e){}
-applyMe();heartbeat();syncProfilePhoto()}
+applyMe();heartbeat();syncProfilePhoto();if(email)api('/api/users/register',{name,email,picture:me.picture||''})}
 function clearSession(){savedSession=null;
 try{localStorage.removeItem('kopdar_session');localStorage.removeItem('kopdar_token');
 localStorage.setItem('kopdar_me',JSON.stringify({name:'Teman Kopdar',email:'',picture:''}))}catch(e){}
@@ -964,17 +968,20 @@ $('newPass').value='';saveSession({name:users[email].name,email,picture:me.pictu
 saveMe(users[email].name,email);closeAuth();backAuth();toast('Kata sandi diganti, berhasil masuk. Login tersimpan otomatis.')}
 async function logout(){try{await fetch(API_BASE+'/api/auth/logout',{method:'POST',credentials:'include'})}catch(e){}
 clearSession();heartbeat();toast('Sudah keluar akun')}
-$('videoGrid').innerHTML=VIDEOS.map(v=>`<div class="roomCard small" onclick="joinRoom(ROOMS[0])">
-<img class="bg" src="${v.img}" alt="" loading="lazy" onerror="this.remove()"><span class="liveBadge">${ic('play')} VIDEO</span>
-<div class="roomMeta"><h3>${v.t}</h3></div><span class="freeTag">GRATIS</span></div>`).join('');
+$('videoGrid').innerHTML='<div class="empty">Memuat video postingan…</div>';
 
 /* live WebRTC antar peserta: semua yang online bisa ikut live */
 let peers={},remoteStreams={},pendingIce={},lastSignal=0,tileSig='';
-async function ensureStream(){if(camStream)return camStream;
- camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:true});
+async function ensureStream(){
+ if(camStream&&camStream.getTracks().some(t=>t.readyState==='live'))return camStream;
+ camStream=null;
+ const gum=c=>navigator.mediaDevices.getUserMedia(c);
+ try{camStream=await gum({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:true})}
+ catch(e){try{camStream=await gum({audio:true});toast('Kamera tidak tersedia, mic tetap menyala')}
+  catch(e2){camStream=await gum({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}}});toast('Mic tidak tersedia, kamera tetap menyala')}}
  camStream.getVideoTracks().forEach(t=>t.enabled=camOn);
  camStream.getAudioTracks().forEach(t=>t.enabled=micOn);
- $('camBtn').classList.add('on');return camStream}
+ syncCtlButtons();return camStream}
 function pcFor(peerId){if(peers[peerId])return peers[peerId];
  const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443'],username:'openrelayproject',credential:'openrelayproject'}]});
  peers[peerId]=pc;
@@ -984,8 +991,10 @@ function pcFor(peerId){if(peers[peerId])return peers[peerId];
   if(e.track){e.track.onmute=()=>{tileSig='';heartbeat()};e.track.onunmute=()=>{tileSig='';heartbeat()};
    e.track.onended=()=>{delete remoteStreams[peerId];tileSig='';heartbeat()}}
   heartbeat()};
- pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState)){delete remoteStreams[peerId];tileSig=''}};
+ pc.onconnectionstatechange=()=>{if(['failed','closed'].includes(pc.connectionState)){try{pc.close()}catch(e){}delete peers[peerId];delete remoteStreams[peerId];tileSig='';heartbeat()}};
  return pc}
+async function renegotiate(peerId,pc){try{const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+ (wsSend({type:'signal',to:peerId,data:{sdp:pc.localDescription}})||api('/api/signal',{room:curRoom.id,from:ME_ID,to:peerId,data:{sdp:pc.localDescription},joinToken:roomToken(curRoom.id)}))}catch(e){}}
 async function connectPeers(inRoom){if(!curRoom)return;const allowed=new Set(inRoom.map(p=>p.id));Object.keys(peers).forEach(id=>{if(!allowed.has(id)){try{peers[id].close()}catch(e){}delete peers[id];delete remoteStreams[id]}});
  const videoPeers=[...inRoom].filter(p=>p.id!==ME_ID).sort((a,b)=>(a.id===hostId?-1:b.id===hostId?1:(b.hand-a.hand)||((a.joinedAt||0)-(b.joinedAt||0)))).slice(0,11);
  for(const p of videoPeers){
@@ -1004,11 +1013,14 @@ function closePeers(){Object.values(peers).forEach(pc=>{try{pc.close()}catch(e){
 /* masuk Google ASLI (pola Cgife: GIS redirect + verifikasi server) */
 let authCfg=null;
 function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector('script[src="'+src+'"]'))return res();
-const sc=document.createElement('script');sc.src=src;sc.async=true;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+const sc=document.createElement('script');sc.src=src;sc.async=true;sc.onload=res;sc.onerror=()=>{sc.remove();rej(new Error('gagal memuat'))};document.head.appendChild(sc)})}
 async function initGoogle(){const wrap=$('gbtnWrap'),note=$('gNote');if(!wrap)return;
 try{if(!authCfg)authCfg=await api('/api/auth/config')}catch(e){}
 if(authCfg&&authCfg.google&&authCfg.google.configured){
+ if(/; wv\)/.test(navigator.userAgent)){wrap.innerHTML='';
+  note.textContent='Di aplikasi APK, masuk Google dibuka lewat browser HP. Di sini pakai email, atau buka heri502.github.io/kopdar di Chrome untuk masuk Google.';return}
  try{await loadScript('https://accounts.google.com/gsi/client');
+  if(!window.google||!google.accounts)throw new Error('GIS tidak siap');
   const ret=location.hostname.includes('github.io')?'github':'workers';
   google.accounts.id.initialize({client_id:authCfg.google.client_id,ux_mode:'redirect',
    login_uri:API_BASE+'/api/auth/google/redirect/'+ret,auto_select:false,cancel_on_tap_outside:true});
@@ -1040,14 +1052,14 @@ function adCard(ad){if(!ad)return '';
   <div class="adHead"><span class="adPill">Bersponsor</span><small>Iklan</small></div>
   ${ad.image?`<img class="adImg" src="${esc(ad.image)}" alt="" loading="lazy" onerror="this.remove()">`:''}
   <h3>${esc(ad.title)}</h3>${ad.body?`<p>${esc(ad.body)}</p>`:''}
-  <button class="adCta" onclick="adClick('${esc(ad.id)}')">${esc(ad.cta||'Lihat')} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <button class="adCta" onclick="adClick('${qid(ad.id)}')">${esc(ad.cta||'Lihat')} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
  </div>`}
 async function loadAds(){try{const d=await api('/api/ads');ADS=(d&&d.ads)||[];
  if(d&&d.admob&&d.admob.enabled){ADMOB.appId=d.admob.appId||ADMOB.appId;ADMOB.nativeUnitId=d.admob.nativeUnitId||ADMOB.nativeUnitId;ADMOB.bannerUnitId=d.admob.bannerUnitId||ADMOB.bannerUnitId}
  }catch(e){ADS=[]}ADS_LOADED=true}
 function adClick(id){const ad=ADS.find(a=>a.id===id);if(!ad)return;
  fetch(API_BASE+'/api/ads/'+id+'/click',{method:'POST'}).catch(()=>{});
- if(ad.url)window.open(ad.url,'_blank','noopener')}
+ if(ad.url){if(/; wv\)/.test(navigator.userAgent))location.href=ad.url;else window.open(ad.url,'_blank','noopener')}}
 const adSeen=new Set();
 function watchAdImpressions(){if(!('IntersectionObserver'in window))return;
  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;
@@ -1067,11 +1079,12 @@ function closeAdsAdmin(){$('adsWrap').classList.remove('on')}
 function adsKeyVal(){return $('adsKey').value.trim()}
 async function loadAdsAdmin(){const key=adsKeyVal();if(!key)return toast('Isi kunci admin iklan dulu');
  try{const r=await fetch(API_BASE+'/api/ads?all=1',{headers:{'X-Ads-Key':key}});const d=await r.json();
-  const list=(d&&d.ads)||[];
+  if(!r.ok||!d||!d.ads){$('adsAdminList').innerHTML='<div class="empty">'+esc((d&&d.error)||'Kunci admin iklan salah')+'</div>';return}
+  const list=d.ads;
   $('adsAdminList').innerHTML=list.length?list.map(a=>`<div class="adAdminRow"><div style="flex:1;min-width:0"><b>${esc(a.title)}</b>
    <p>${a.active!==false?'Aktif':'Nonaktif'} • ${a.views||0} tayang • ${a.clicks||0} klik</p></div>
-   <button onclick="toggleAd('${esc(a.id)}',${a.active!==false?'false':'true'})">${a.active!==false?'Matikan':'Aktifkan'}</button>
-   <button onclick="deleteAd('${esc(a.id)}')">Hapus</button></div>`).join('')
+   <button onclick="toggleAd('${qid(a.id)}',${a.active!==false?'false':'true'})">${a.active!==false?'Matikan':'Aktifkan'}</button>
+   <button onclick="deleteAd('${qid(a.id)}'">Hapus</button></div>`).join('')
    :'<div class="empty">Belum ada iklan. Pasang di bawah.</div>';
   window._adsAdmin=list;
  }catch(e){toast('Gagal memuat iklan')}}
@@ -1099,6 +1112,7 @@ function closeCreate(){$('createWrap').classList.remove('on')}
 function openPost(){$('postWrap').classList.add('on')}
 function closePost(){$('postWrap').classList.remove('on')}
 function postFilePicked(){const f=$('postVideo').files[0];if(!f)return;
+ if(!/^video\//.test(f.type||'')){toast('Pilih file video dari galeri');$('postVideo').value='';return}
  if(f.size>25*1024*1024){toast('Video maksimal 25 MB');$('postVideo').value='';return}
  $('postFileName').textContent=f.name+' ('+(f.size/1048576).toFixed(1)+' MB)';
  const v=$('postPreview');v.src=URL.createObjectURL(f);v.style.display='block'}
@@ -1124,6 +1138,8 @@ inp.value='';await loadPosts(true);toast('Komentar tampil untuk semua orang');
 inp.disabled=false}
 async function loadPosts(force){const typing=[...document.querySelectorAll('.commentRow input')].some(i=>i.value.trim()||document.activeElement===i);
 if(typing&&!force)return;
+const watching=[...document.querySelectorAll('#postList video')].some(v=>!v.paused&&!v.ended);
+if(watching&&!force)return;
 try{const d=await api('/api/posts?limit=20'+(force?'&t='+Date.now():''));const list=(d&&d.posts)||[];
  if(!ADS_LOADED)await loadAds();
  $('postList').innerHTML=list.length?feedWithAds(list.map(p=>{const comments=p.comments||[];return `<div class="postCard">
@@ -1135,9 +1151,14 @@ try{const d=await api('/api/posts?limit=20'+(force?'&t='+Date.now():''));const l
   ${comments.length?comments.map(c=>`<div class="comment">${c.picture?`<img src="${esc(c.picture)}" alt="">`:`<div class="initial">${initialOf(c.name)}</div>`}
   <div><p><b>${esc(c.name)}</b> ${esc(c.text)}</p><small>${new Date(c.ts).toLocaleString('id-ID')}</small></div></div>`).join('')
   :'<p style="color:#999;font-size:13px;margin:4px 0">Belum ada komentar. Tulis yang pertama.</p>'}
-  <div class="commentRow"><input id="comment-${p.id}" placeholder="Tulis komentar publik..." maxlength="1000" onkeydown="if(event.key==='Enter')sendComment('${p.id}')">
-  <button onclick="sendComment('${p.id}')">Kirim</button></div></div>
+  <div class="commentRow"><input id="comment-${p.id}" placeholder="Tulis komentar publik..." maxlength="1000" onkeydown="if(event.key==='Enter')sendComment('${qid(p.id)}')">
+  <button onclick="sendComment('${qid(p.id)}')">Kirim</button></div></div>
  </div>`})):(ADS.length?adCard(ADS[0]):'')+'<div class="empty">Belum ada postingan. Jadi yang pertama, gratis.</div>';
+ const vids=list.filter(p=>p.video);
+ $('videoGrid').innerHTML=vids.length?vids.slice(0,4).map(p=>`<div class="postCard" style="margin:0;padding:8px">
+  <video controls playsinline preload="metadata" src="${API_BASE}/api/posts/${qid(p.id)}/video" style="width:100%;border-radius:11px;background:#111;aspect-ratio:16/10;object-fit:contain"></video>
+  <p style="margin:7px 2px 2px;font-size:12.5px;font-weight:700">${esc(p.text||p.name)}</p></div>`).join('')
+  :'<div class="empty">Belum ada video postingan. Buat postingan video pertamamu, gratis.</div>';
  watchAdImpressions();
 }catch(e){$('postList').innerHTML='<div class="empty">Postingan gagal dimuat, cek koneksi.</div>'}}
 
@@ -1147,40 +1168,40 @@ function openInfo(title,sub,html){$('infoTitle').textContent=title;$('infoSub').
  $('infoList').innerHTML=html;$('infoWrap').classList.add('on')}
 function closeInfo(){$('infoWrap').classList.remove('on')}
 function openNotif(){const rooms=ROOMS.slice(0,6);
- openInfo('Notifikasi','Room live dan kelas yang bisa kamu masuki sekarang — gratis.',
- rooms.map(r=>`<div class="sched" onclick="closeInfo();joinRoomById('${r.id}')"><div class="ic">${ic(catIcon(r.cat))}</div>
+ openInfo('Live Sekarang','Room live dan kelas yang bisa kamu masuki sekarang — gratis.',
+ rooms.map(r=>`<div class="sched" onclick="closeInfo();joinRoomById('${qid(r.id)}')"><div class="ic">${ic(catIcon(r.cat))}</div>
  <div style="flex:1;min-width:0"><h4>${esc(r.title)}${r.locked?' • Terkunci':''}</h4><p>${esc(r.sub)} • ${roomCounts[r.id]||0} peserta</p></div><span style="color:#bbb">›</span></div>`).join(''))}
 
 /* Jelajah: pengguna terdaftar asli dari server */
 let jelajahUsers=[];
 async function openJelajah(){showScr('jelajahScr');
- const d=await api('/api/users?limit=100&t='+Date.now());
+ const d=await api('/api/users?limit=100');
  if(d&&d.users){jelajahUsers=d.users;$('jelajahSub').textContent=d.total+' pengguna terdaftar di Kopdar.id. Ketuk untuk lihat profil atau masuk live-nya.'}
  renderJelajah()}
-function userStatus(u){const on=onlineCache.find(p=>p.name===u.name);
+function userStatus(u){const on=onlineCache.find(p=>(p.uid&&p.uid===u.uid)||(!p.uid&&p.name===u.name));
  if(on&&on.room){const r=ROOMS.find(x=>x.id===on.room);return{live:true,room:on.room,label:'Sedang live'+(r?' • '+r.title:'')}}
  if(on)return{online:true,label:'Sedang online'};
  return{label:'Pengguna terdaftar'}}
 function renderJelajah(){const el=$('jelajahList');if(!el)return;
  const q=($('jelajahQ').value||'').toLowerCase();
  const list=jelajahUsers.filter(u=>u.name.toLowerCase().includes(q));
- el.innerHTML=list.length?list.map(u=>{const st=userStatus(u);return `<div class="userRow" onclick="openUserProfile('${u.uid}')">
+ el.innerHTML=list.length?list.map(u=>{const st=userStatus(u);return `<div class="userRow" onclick="openUserProfile('${qid(u.uid)}')">
  <div class="uWrap">${u.picture?`<img src="${esc(u.picture)}" alt="" onerror="imgFallback(this,'initial','${initialOf(u.name)}')">`:`<div class="initial">${initialOf(u.name)}</div>`}${st.live||st.online?'<span class="dot"></span>':''}</div>
  <div style="flex:1;min-width:0"><b>${esc(u.name)}</b><p>${esc(st.label)}</p></div>
  <button class="uBtn ${st.live?'live':''}">${st.live?'Gabung':'Lihat'}</button></div>`}).join('')
  :'<div class="empty">Belum ada pengguna terdaftar yang cocok. Ajak teman daftar Kopdar.id, gratis.</div>'}
 function openUserProfile(uid){const u=jelajahUsers.find(x=>x.uid===uid);if(!u)return;const st=userStatus(u);
  openInfo(u.name,st.label,`<div style="text-align:center;padding:6px 0 14px">
- ${u.picture?`<img class="avatar" width="84" height="84" src="${esc(u.picture)}" alt="" onerror="this.remove()">`:`<div class="initial" style="width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#fff1e6;color:var(--or);font-weight:900;font-size:34px;margin:0 auto">${initialOf(u.name)}</div>`}
+ ${u.picture?`<img class="avatar" width="84" height="84" src="${esc(u.picture)}" alt="" onerror="imgFallback(this,'initial','${initialOf(u.name)}')">`:`<div class="initial" style="width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#fff1e6;color:var(--or);font-weight:900;font-size:34px;margin:0 auto">${initialOf(u.name)}</div>`}
  <p style="color:#555;font-size:13.5px;line-height:1.6;margin:12px 0 0">Pengguna terdaftar Kopdar.id. ${st.live?'Sedang live sekarang, kamu bisa langsung bergabung.':st.online?'Sedang online di Kopdar.id.':'Belum online saat ini.'}</p></div>
- ${st.live?`<button class="primary" onclick="closeInfo();joinRoomById('${st.room}')">Masuk Live ${esc(u.name)}</button>`
+ ${st.live?`<button class="primary" onclick="closeInfo();joinRoomById('${qid(st.room)}')">Masuk Live ${esc(u.name)}</button>`
  :`<button class="primary" onclick="closeInfo();startClassNow()">Mulai Live Sendiri — Gratis</button>`}`)}
 
 function openOnlineList(){const real=onlineCache.filter(p=>p.id!==ME_ID);
  openInfo('Sedang Online ('+real.length+')','Ketuk nama untuk masuk room yang sama.',
- real.length?real.map(p=>`<div class="partRow" onclick="closeInfo();joinRoomById('${p.room||ROOMS[0].id}')" style="cursor:pointer">
+ real.length?real.map(p=>`<div class="partRow" ${p.room?`onclick="closeInfo();joinRoomById('${qid(p.room)}')" style="cursor:pointer"`:''}>
  ${p.picture?`<img src="${esc(p.picture)}" alt="" onerror="imgFallback(this,'initial','${initialOf(p.name)}')">`:`<div class="initial">${initialOf(p.name)}</div>`}
- <div><b>${esc(p.name)}</b><p>${p.room?'Sedang live':'Online'} • ketuk untuk bergabung</p></div></div>`).join('')
+ <div><b>${esc(p.name)}</b><p>${p.room?'Sedang live • ketuk untuk bergabung':'Sedang online, belum masuk live'}</p></div></div>`).join('')
  :'<div class="empty">Belum ada orang lain online. Ajak teman masuk Kopdar.id.</div>')}
 function openLiveMore(){const own=curRoom&&ownerRooms[curRoom.id]&&ownerRooms[curRoom.id].ownerToken;
 openInfo('Lainnya','Semua gratis untuk peserta ruangan.',
@@ -1192,8 +1213,10 @@ async function shareScreen(){if(!navigator.mediaDevices||!navigator.mediaDevices
   return toast('Berbagi layar tidak didukung browser HP ini');
  try{const ds=await navigator.mediaDevices.getDisplayMedia({video:true});
   const track=ds.getVideoTracks()[0];
-  Object.values(peers).forEach(pc=>{const sender=pc.getSenders().find(x=>x.track&&x.track.kind==='video');
-   if(sender)sender.replaceTrack(track).catch(()=>{})});
+  if(!Object.keys(peers).length){track.stop();return toast('Belum ada peserta lain, layar belum dibagikan')}
+  for(const [pid,pc] of Object.entries(peers)){const sender=pc.getSenders().find(x=>x.track&&x.track.kind==='video');
+   if(sender)await sender.replaceTrack(track).catch(()=>{});
+   else{pc.addTrack(track,ds);await renegotiate(pid,pc)}}
   track.onended=()=>{const vt=camStream&&camStream.getVideoTracks()[0];
    Object.values(peers).forEach(pc=>{const sender=pc.getSenders().find(x=>x.track&&x.track.kind==='video');
     if(sender&&vt)sender.replaceTrack(vt).catch(()=>{})});toast('Berbagi layar selesai')};
@@ -1203,6 +1226,7 @@ async function shareScreen(){if(!navigator.mediaDevices||!navigator.mediaDevices
 let deferredInstall=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
 async function installApp(){
+ if(/; wv\)/.test(navigator.userAgent))return toast('Kopdar.id sudah terpasang sebagai aplikasi');
  if(deferredInstall){deferredInstall.prompt();
   const choice=await deferredInstall.userChoice.catch(()=>null);
   if(choice&&choice.outcome==='accepted')toast('Kopdar.id terpasang di HP');
@@ -1210,7 +1234,7 @@ async function installApp(){
  if(window.matchMedia('(display-mode: standalone)').matches)
   return toast('Kopdar.id sudah terpasang sebagai aplikasi');
  openInfo('Download Aplikasi Kopdar.id','Dua cara pasang, dua-duanya gratis.',
- `<button class="menuChoice" onclick="closeInfo();document.querySelector('a[href=\'kopdar.apk\']').click()">Unduh APK Kopdar.id<small>File aplikasi Android, pasang langsung di HP</small></button>
+ `<button class="menuChoice" onclick="closeInfo();document.querySelector('a[href$="kopdar.apk"]').click()">Unduh APK Kopdar.id<small>File aplikasi Android, pasang langsung di HP</small></button>
   <div class="noteCard"><b>Pasang dari browser</b><p style="font-size:13.5px;color:#555;line-height:1.6">
   Ketuk menu titik tiga di Chrome, lalu <b>Tambahkan ke layar utama</b> / <b>Instal aplikasi</b>.
   Ikon Kopdar.id muncul di HP seperti aplikasi asli.</p></div>`)}
