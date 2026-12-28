@@ -663,17 +663,18 @@ $('roomList').innerHTML=list.length?roomCard(list[0])+'<div class="grid2">'+list
 function renderSched(el){$(el).innerHTML=SCHED.map(s=>`<div class="sched" onclick="joinRoom(ROOMS[${s.room}])">
 <div class="ic">${ic(s.ic)}</div><div style="flex:1"><h4>${s.t}</h4><p>${s.p}</p></div><span style="color:#bbb">›</span></div>`).join('')}
 function esc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function imgFallback(el,cls,letter){const d=document.createElement('div');d.className=cls;d.textContent=letter||'T';el.replaceWith(d)}
 function initialOf(n){return esc((String(n||'T').trim()[0]||'T').toUpperCase())}
 function renderOnline(){const real=onlineCache.filter(p=>p.id!==ME_ID);
 $('onlineRow').innerHTML=real.length?real.slice(0,30).map(p=>`<div class="person" onclick="joinRoomById('${p.room||ROOMS[0].id}')">
-<div class="wrap">${p.picture?`<img class="avatar" src="${esc(p.picture)}" alt="" onerror="this.outerHTML='<div class=\'moreBubble\'>${initialOf(p.name)}</div>'">`:`<div class="moreBubble">${initialOf(p.name)}</div>`}<span class="dot"></span></div><p>${esc(p.name)}</p></div>`).join('')
+<div class="wrap">${p.picture?`<img class="avatar" src="${esc(p.picture)}" alt="" onerror="imgFallback(this,'moreBubble','${initialOf(p.name)}')">`:`<div class="moreBubble">${initialOf(p.name)}</div>`}<span class="dot"></span></div><p>${esc(p.name)}</p></div>`).join('')
 +(real.length>30?`<div class="person"><div class="moreBubble">+${real.length-30}</div><p>lainnya</p></div>`:'')
 :'<div class="empty">Belum ada orang lain online. Ajak teman masuk Kopdar.id.</div>';
 const cls=curRoom&&curRoom.cat==='Pembelajaran'?participantsCache:onlineCache.filter(p=>p.room==='belajar-uiux');
 $('classParts').textContent='Peserta ('+cls.length+')';
 $('classViewers').innerHTML=ic('eye')+' '+cls.length;
 $('classRow').innerHTML=cls.length?cls.slice(0,30).map(p=>`<div class="person" onclick="joinRoom(curRoom&&curRoom.cat==='Pembelajaran'?curRoom:ROOMS[2])">
-<div class="wrap">${p.picture?`<img class="avatar" src="${esc(p.picture)}" alt="" onerror="this.outerHTML='<div class=\'moreBubble\'>${initialOf(p.name)}</div>'">`:`<div class="moreBubble">${initialOf(p.name)}</div>`}</div><p>${esc(p.name)}</p></div>`).join('')
+<div class="wrap">${p.picture?`<img class="avatar" src="${esc(p.picture)}" alt="" onerror="imgFallback(this,'moreBubble','${initialOf(p.name)}')">`:`<div class="moreBubble">${initialOf(p.name)}</div>`}</div><p>${esc(p.name)}</p></div>`).join('')
 +(cls.length>30?`<div class="person"><div class="moreBubble">+${cls.length-30}</div><p>lainnya</p></div>`:'')
 :'<div class="empty">Belum ada peserta kelas. Ketuk video untuk masuk live.</div>'}
 const API_BASE='https://kopdar.temandekat62.workers.dev';
@@ -751,7 +752,7 @@ async function heartbeat(forceDir){
  const st=await api('/api/home-sync',presenceBody());
  if(st)applyState(st);
 }
-function joinRoomById(id){joinRoom(ROOMS.find(r=>r.id===id)||ROOMS[0])}
+async function joinRoomById(id){let r=ROOMS.find(x=>x.id===id);if(!r){const st=await api('/api/home-sync',presenceBody());if(st)applyState(st);r=ROOMS.find(x=>x.id===id)}if(!r)return toast('Room belum tampil, tunggu sebentar lalu coba lagi');joinRoom(r)}
 async function ensureRoomAccess(r){
  if(!r.locked)return true;
  if(roomToken(r.id))return true;
@@ -795,7 +796,7 @@ const cp=$('classTilePager');if(cp){cp.className='pager'+(pages>1?' on':'');$('c
 $('meshNote').style.display=sorted.length>12?'block':'none';
 const tilesHtml=pageItems.map(p=>{const isMe=p.id===ME_ID;
 const camOff=p.cam===false&&!isMe;
-const base=p.picture?`<img class="tilePic" src="${esc(p.picture)}" alt="" onerror="this.outerHTML='<div class=\'initial\'>${initialOf(p.name)}</div>'">`:`<div class="initial">${initialOf(p.name)}${camOff?'<small>Kamera mati</small>':''}</div>`;
+const base=p.picture?`<img class="tilePic" src="${esc(p.picture)}" alt="" onerror="imgFallback(this,'initial','${initialOf(p.name)}')">`:`<div class="initial">${initialOf(p.name)}${camOff?'<small>Kamera mati</small>':''}</div>`;
 const vid=isMe&&camStream&&camOn?'<video class="myVideo" autoplay muted playsinline></video>':(!isMe&&remoteStreams[p.id]&&p.cam!==false?'<video data-peer="'+p.id+'" autoplay playsinline></video>':'');
 return `<div class="tile">${base}${vid}
 ${p.id===hostId?'<span class="crown">'+ic('crown')+'</span>':''}${p.hand?'<span class="handTag">'+ic('hand')+' Tangan</span>':''}
@@ -816,7 +817,7 @@ function attachVideo(v,stream){if(v.srcObject!==stream){v.srcObject=stream;v.cla
   else if(tries>20)clearInterval(v._chk)},400)}
 function addChat(name,text){const b=$('chatBox');b.innerHTML+=`<p><b>${name}:</b> ${text.replace(/</g,'&lt;')}</p>`;b.scrollTop=b.scrollHeight}
 async function sendChat(){const inp=$('chatInp'),text=inp.value.trim();if(!text||!curRoom)return;inp.value='';
-addChat(me.name,text);if(!wsSend({type:'chat',text}))if(!wsSend({type:'chat',text}))await api('/api/chat',{room:curRoom.id,id:ME_ID,name:me.name,text,joinToken:roomToken(curRoom.id)})}
+addChat(me.name,text);if(!wsSend({type:'chat',text}))await api('/api/chat',{room:curRoom.id,id:ME_ID,name:me.name,text,joinToken:roomToken(curRoom.id)});heartbeat(true)}
 async function toggleMic(){micOn=!micOn;if(micOn&&curRoom&&!camStream){try{await ensureStream()}catch(e){toast('Izin mic/kamera ditolak')}}if(camStream)camStream.getAudioTracks().forEach(t=>t.enabled=micOn);$('micBtn').className='ctl '+(micOn?'on':'off');tileSig='';toast(micOn?'Mic menyala':'Mic mati');heartbeat()}
 async function toggleCam(){
  if(camStream&&camOn){camOn=false;camStream.getVideoTracks().forEach(t=>t.enabled=false);
@@ -829,7 +830,7 @@ async function toggleCam(){
   $('camBtn').classList.add('on');const cb=$('classCamBtn');if(cb)cb.classList.add('on');
   tileSig='';toast('Kamera menyala');heartbeat()}
  catch(e){toast('Izin kamera ditolak di browser ini')}}
-function toggleHand(){hand=!hand;$('handBtn').classList.toggle('on',hand);toast(hand?'Tangan diangkat <span class="icSvg" data-ic="hand"></span>':'Tangan diturunkan');heartbeat()}
+function toggleHand(){hand=!hand;$('handBtn').classList.toggle('on',hand);toast(hand?'Tangan diangkat':'Tangan diturunkan');heartbeat(true)}
 function classTab(note){$('tabNote').classList.toggle('on',note);$('tabMat').classList.toggle('on',!note);
 $('notePane').style.display=note?'block':'none';$('matPane').style.display=note?'none':'block'}
 function addNote(){const t=prompt('Tulis catatan kelas:');if(!t)return;const li=document.createElement('li');li.textContent=t;$('noteList').appendChild(li);toast('Catatan tersimpan')}
@@ -859,7 +860,7 @@ $('classParts').textContent='Peserta ('+inRoom.length+')';
 $('classViewers').innerHTML=ic('eye')+' '+inRoom.length}
 async function sendClassChat(){const inp=$('classChatInp'),text=inp.value.trim();if(!text||!curRoom)return;inp.value='';
 const b=$('classChatBox');b.innerHTML+=`<p><b>${esc(me.name)}:</b> ${esc(text)}</p>`;b.scrollTop=b.scrollHeight;
-if(!wsSend({type:'chat',text}))await api('/api/chat',{room:curRoom.id,id:ME_ID,name:me.name,text,joinToken:roomToken(curRoom.id)})}
+if(!wsSend({type:'chat',text}))await api('/api/chat',{room:curRoom.id,id:ME_ID,name:me.name,text,joinToken:roomToken(curRoom.id)});heartbeat(true)}
 function createRoomPrompt(){const sel=$('roomCat');
 sel.innerHTML=CATS.slice(1).map(c=>`<option value="${c}">${c}</option>`).join('');
 if(filter!=='Semua')sel.value=filter;
@@ -1123,7 +1124,7 @@ inp.value='';await loadPosts(true);toast('Komentar tampil untuk semua orang');
 inp.disabled=false}
 async function loadPosts(force){const typing=[...document.querySelectorAll('.commentRow input')].some(i=>i.value.trim()||document.activeElement===i);
 if(typing&&!force)return;
-try{const d=await api('/api/posts?limit=20');const list=(d&&d.posts)||[];
+try{const d=await api('/api/posts?limit=20'+(force?'&t='+Date.now():''));const list=(d&&d.posts)||[];
  if(!ADS_LOADED)await loadAds();
  $('postList').innerHTML=list.length?feedWithAds(list.map(p=>{const comments=p.comments||[];return `<div class="postCard">
   <div class="postHead">${p.picture?`<img class="avatar" width="38" height="38" src="${esc(p.picture)}" alt="">`:`<div class="initial" style="width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff1e6;color:var(--or);font-weight:900">${initialOf(p.name)}</div>`}
@@ -1153,7 +1154,7 @@ function openNotif(){const rooms=ROOMS.slice(0,6);
 /* Jelajah: pengguna terdaftar asli dari server */
 let jelajahUsers=[];
 async function openJelajah(){showScr('jelajahScr');
- const d=await api('/api/users?limit=100');
+ const d=await api('/api/users?limit=100&t='+Date.now());
  if(d&&d.users){jelajahUsers=d.users;$('jelajahSub').textContent=d.total+' pengguna terdaftar di Kopdar.id. Ketuk untuk lihat profil atau masuk live-nya.'}
  renderJelajah()}
 function userStatus(u){const on=onlineCache.find(p=>p.name===u.name);
@@ -1164,7 +1165,7 @@ function renderJelajah(){const el=$('jelajahList');if(!el)return;
  const q=($('jelajahQ').value||'').toLowerCase();
  const list=jelajahUsers.filter(u=>u.name.toLowerCase().includes(q));
  el.innerHTML=list.length?list.map(u=>{const st=userStatus(u);return `<div class="userRow" onclick="openUserProfile('${u.uid}')">
- <div class="uWrap">${u.picture?`<img src="${esc(u.picture)}" alt="" onerror="this.outerHTML='<div class=\'initial\'>${initialOf(u.name)}</div>'">`:`<div class="initial">${initialOf(u.name)}</div>`}${st.live||st.online?'<span class="dot"></span>':''}</div>
+ <div class="uWrap">${u.picture?`<img src="${esc(u.picture)}" alt="" onerror="imgFallback(this,'initial','${initialOf(u.name)}')">`:`<div class="initial">${initialOf(u.name)}</div>`}${st.live||st.online?'<span class="dot"></span>':''}</div>
  <div style="flex:1;min-width:0"><b>${esc(u.name)}</b><p>${esc(st.label)}</p></div>
  <button class="uBtn ${st.live?'live':''}">${st.live?'Gabung':'Lihat'}</button></div>`}).join('')
  :'<div class="empty">Belum ada pengguna terdaftar yang cocok. Ajak teman daftar Kopdar.id, gratis.</div>'}
@@ -1178,7 +1179,7 @@ function openUserProfile(uid){const u=jelajahUsers.find(x=>x.uid===uid);if(!u)re
 function openOnlineList(){const real=onlineCache.filter(p=>p.id!==ME_ID);
  openInfo('Sedang Online ('+real.length+')','Ketuk nama untuk masuk room yang sama.',
  real.length?real.map(p=>`<div class="partRow" onclick="closeInfo();joinRoomById('${p.room||ROOMS[0].id}')" style="cursor:pointer">
- ${p.picture?`<img src="${esc(p.picture)}" alt="" onerror="this.outerHTML='<div class=\'initial\'>${initialOf(p.name)}</div>'">`:`<div class="initial">${initialOf(p.name)}</div>`}
+ ${p.picture?`<img src="${esc(p.picture)}" alt="" onerror="imgFallback(this,'initial','${initialOf(p.name)}')">`:`<div class="initial">${initialOf(p.name)}</div>`}
  <div><b>${esc(p.name)}</b><p>${p.room?'Sedang live':'Online'} • ketuk untuk bergabung</p></div></div>`).join('')
  :'<div class="empty">Belum ada orang lain online. Ajak teman masuk Kopdar.id.</div>')}
 function openLiveMore(){const own=curRoom&&ownerRooms[curRoom.id]&&ownerRooms[curRoom.id].ownerToken;
